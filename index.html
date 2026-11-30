@@ -40,7 +40,7 @@
       <h1><span class="accent">◉</span> SUPERPATRÓN LIVE · EUR/JPY M5</h1>
       <p class="note" style="margin:2px 0">BB 10/2 · EMA 150 · Estocástico 21/3/3 · CCI 20 · Mecha · ATR bajo · 3 min</p>
     </div>
-    <span class="tag">V2.6 LIVE · RECONEXIÓN PRO · SOLO DEMO</span>
+    <span class="tag">V2.7 LIVE · ESTABLE · SOLO DEMO</span>
   </header>
 
   <div class="stats">
@@ -109,7 +109,7 @@
       <label>Chat ID<input id="tg-chat" placeholder="Ej. 987654321" style="width:150px"></label>
       <button id="btn-tg-test">Probar alerta</button>
     </div>
-    <p class="note" id="tg-status">Opcional: guarda tu Token y Chat ID localmente para recibir avisos de entradas, cierres y desconexiones.</p>
+    <p class="note" id="tg-status">Opcional: avisa de entradas, cierres y solo de caídas que duren más de 60 segundos.</p>
   </div>
 
   <!-- 4. HISTORIAL Y LOGS -->
@@ -140,13 +140,14 @@ function log(msg) {
   $('sys-log').textContent = logs.slice(-20).join('\n');
 }
 
-// --- TELEGRAM ---
-$('tg-token').value = localStorage.getItem('sp25_tg_token') \vert{}\vert{} '';$('tg-chat').value = localStorage.getItem('sp25_tg_chat') || '';
-$('tg-token').onchange = () => localStorage.setItem('sp25_tg_token',$('tg-token').value.trim());
-$('tg-chat').onchange = () => localStorage.setItem('sp25_tg_chat',$('tg-chat').value.trim());
+// --- TELEGRAM (CON FILTRO ANTI-SPAM DE 60s PARA DESCONEXIONES) ---
+$('tg-token').value = localStorage.getItem('sp25_tg_token') || '';
+$('tg-chat').value = localStorage.getItem('sp25_tg_chat') || '';
+$('tg-token').onchange = () => localStorage.setItem('sp25_tg_token', $('tg-token').value.trim());
+$('tg-chat').onchange = () => localStorage.setItem('sp25_tg_chat', $('tg-chat').value.trim());
 
 async function sendTelegram(text) {
-  const token = $('tg-token').value.trim(), chat =$('tg-chat').value.trim();
+  const token = $('tg-token').value.trim(), chat = $('tg-chat').value.trim();
   if (!token || !chat) return;
   try {
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -157,8 +158,29 @@ async function sendTelegram(text) {
   } catch (e) { log('Error Telegram: ' + e.message); }
 }
 
-$('btn-tg-test').onclick = async () => {$('tg-status').textContent = 'Enviando mensaje de prueba…';
-  await sendTelegram('🤖 *SuperPatrón LIVE V2.6* conectado correctamente a Telegram.');
+let tgDropTimer = null, tgDropSent = false;
+function scheduleDropAlert(channel, reason) {
+  if (tgDropSent || tgDropTimer) return;
+  tgDropTimer = setTimeout(() => {
+    tgDropTimer = null;
+    if (!pubOpen() || !demoOpen()) {
+      tgDropSent = true;
+      sendTelegram(`⚠️ *DESCONEXIÓN PROLONGADA (${channel})*\nMás de 60s sin conexión.\nMotivo: ${reason}\nSigo intentando reconectar…`);
+    }
+  }, 60000);
+}
+
+function clearDropAlert(origen, notifyIfSent = true) {
+  if (tgDropTimer) { clearTimeout(tgDropTimer); tgDropTimer = null; }
+  if (tgDropSent) {
+    tgDropSent = false;
+    if (notifyIfSent) sendTelegram(`✅ *RECONECTADO*\n${origen}\nCompras DEMO reanudadas automáticamente.`);
+  }
+}
+
+$('btn-tg-test').onclick = async () => {
+  $('tg-status').textContent = 'Enviando mensaje de prueba…';
+  await sendTelegram('🤖 *SuperPatrón LIVE V2.7* conectado correctamente a Telegram (sin spam de microcortes).');
   $('tg-status').textContent = 'Prueba enviada. Revisa tu Telegram.';
 };
 
@@ -190,7 +212,7 @@ const workerBlob = new Blob([`
 `], {type: 'application/javascript'});
 const clockWorker = new Worker(URL.createObjectURL(workerBlob));
 
-// --- MOTOR DE INDICADORES (IDÉNTICO: LENTO M5 + ATR BAJO) ---
+// --- MOTOR DE INDICADORES (LENTO M5 + ATR BAJO) ---
 const PROFILE = Object.freeze({bb: 10, ema: 150, k: 21, smooth: 3, d: 3, cci: 20});
 const BASE_VARIANTS = {
   A: {onlyCall: false, session: false},
@@ -286,7 +308,7 @@ function evaluateM5(candlesM1, boundary) {
   return {ready: true, side, call, put, reason: ''};
 }
 
-// --- CANAL PÚBLICO DERIV (BAJO CONSUMO + RECONEXIÓN ILIMITADA) ---
+// --- CANAL PÚBLICO DERIV (PING CADA 25s + RECONEXIÓN ILIMITADA) ---
 const PUB_URL = 'wss://api.derivws.com/trading/v1/options/ws/public';
 const PUB = {ws: null, req: 0, pending: new Map(), wanted: false, running: false, busy: false, symbol: null, bars: [], lastBoundary: 0, attempt: 0, retry: null, offset: 0, lastSync: 0};
 
@@ -305,3 +327,374 @@ async function syncPubClock() {
   const t = Number((await pubReq({time: 1})).time);
   PUB.offset = t - Math.floor(Date.now() / 1000);
   PUB.lastSync = Date.now();
+  return t;
+}
+
+async function pubConnect() {
+  if (PUB.ws || !PUB.wanted) return;
+  $('pub-status').textContent = 'Conectando a datos públicos Deriv…';
+  try {
+    const ws = new WebSocket(PUB_URL);
+    PUB.ws = ws;
+    await new Promise((res, rej) => {
+      const t = setTimeout(() => rej(Error('Timeout apertura público')), 15000);
+      ws.onopen = () => { clearTimeout(t); res(); };
+      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('Error WebSocket público')); };
+    });
+    ws.onmessage = e => {
+      let r; try { r = JSON.parse(e.data); } catch { return; }
+      const p = PUB.pending.get(r.req_id); if (!p) return;
+      PUB.pending.delete(r.req_id); clearTimeout(p.to);
+      r.error ? p.reject(Error(r.error.message || r.error.code)) : p.resolve(r);
+    };
+    ws.onclose = e => pubDrop(`Conexión pública cerrada (código ${e.code})`);
+    ws.onerror = () => pubDrop('Error transporte público');
+
+    const syms = await pubReq({active_symbols: 'brief'});
+    const match = (syms.active_symbols || []).find(x => /FRXEURJPY|EUR\/JPY/i.test(x.symbol || x.underlying_symbol || x.display_name || ''));
+    if (!match) throw Error('EUR/JPY no disponible en catálogo Deriv');
+    PUB.symbol = match.underlying_symbol || match.symbol;
+    PUB.attempt = 0; PUB.running = true;
+
+    const now = await syncPubClock();
+    const hist = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 2500, end: 'latest'});
+    PUB.bars = normalize(hist.candles || [], now);
+    log(`Público conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 cargadas.`);
+    $('pub-status').textContent = `Conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 en memoria.`;
+    clockWorker.postMessage('start');
+    keepAwake(true);
+    tryAutoResume('Radar público reconectado.');
+    updateUI();
+  } catch (e) {
+    pubDrop(e.message);
+  }
+}
+
+function pubDrop(reason) {
+  if (PUB.ws) { try { PUB.ws.close(); } catch {} PUB.ws = null; }
+  for (const p of PUB.pending.values()) { clearTimeout(p.to); p.reject(Error(reason)); }
+  PUB.pending.clear();
+  PUB.running = false;
+  clockWorker.postMessage('stop');
+  if (DEMO.armed) {
+    DEMO.wasArmed = true;
+    demoStop('Radar público desconectado. Compras en espera de reconexión.', false);
+    scheduleDropAlert('RADAR PÚBLICO', reason);
+  }
+  $('pub-status').textContent = reason + (PUB.wanted ? ' · Reconectando…' : '');
+  log('[PÚBLICO] ' + reason);
+  updateUI();
+  if (PUB.wanted && !PUB.retry) {
+    const wait = Math.min(30000, 2000 * 2 ** Math.min(PUB.attempt++, 4));
+    PUB.retry = setTimeout(() => { PUB.retry = null; pubConnect(); }, wait);
+  }
+}
+
+clockWorker.onmessage = async () => {
+  if (!PUB.running || PUB.busy || !pubOpen()) return;
+  const now = Math.floor(Date.now() / 1000) + PUB.offset;
+  const boundary = Math.floor(now / 300) * 300;
+  const phase = now - boundary;
+  $('live-clock').textContent = `Reloj Deriv: ${utc(now)} UTC · Fase M5: ${phase}s · Velas M1: ${PUB.bars.length}`;
+
+  const needsSync = Date.now() - PUB.lastSync >= 25000;
+  const needsEval = phase >= 2 && phase <= 25 && boundary > PUB.lastBoundary;
+  if (!needsSync && !needsEval) return;
+
+  PUB.busy = true;
+  try {
+    if (needsSync) await syncPubClock();
+    if (needsEval) {
+      const serverNow = Math.floor(Date.now() / 1000) + PUB.offset;
+      const r = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 15, end: 'latest'});
+      PUB.bars = normalize([...PUB.bars, ...(r.candles || [])], serverNow).slice(-2500);
+      const validBars = PUB.bars.filter(x => x.epoch + 60 <= boundary);
+      if (validBars.at(-1)?.epoch + 60 === boundary) {
+        PUB.lastBoundary = boundary;
+        const d = evaluateM5(validBars, boundary);
+        const failTxt = v => FILTER_NAMES.filter((_, i) => !v[i]).join(', ') || 'OK';
+        $('diag-row').innerHTML = `<tr><td>EUR/JPY</td><td>${utc(boundary)}</td><td>${d.call.filter(Boolean).length}/7</td><td>${d.put.filter(Boolean).length}/7</td><td style="white-space:normal">${d.ready ? (d.side ? `<b class="${d.side==='CALL'?'green':'red'}">SEÑAL ${d.side}</b>` : `CALL falta: ${failTxt(d.call)} | PUT falta: ${failTxt(d.put)}`) : esc(d.reason)}</td></tr>`;
+        if (d.ready && d.side) {
+          log(`SEÑAL M5 DETECTADA: ${d.side} en ${utc(boundary)} UTC`);
+          void demoSignal(PUB.symbol, boundary, d.side);
+        }
+      }
+    }
+  } catch (e) {
+    log('[PÚBLICO] Error ciclo M5: ' + e.message);
+    if (/Timeout|Sin conexión/i.test(e.message)) pubDrop(e.message);
+  } finally {
+    PUB.busy = false;
+  }
+};
+
+// --- CANAL DEMO DERIV (API OFICIAL OTP + RECONEXIÓN ILIMITADA) ---
+const DEMO = {ws: null, req: 0, pending: new Map(), account: '', key: '', rows: [], armed: false, wasArmed: false, busy: false, balance: null, release: null, beat: null, secret: null, retry: null, attempt: 0, lastPing: 0};
+const demoOpen = () => DEMO.ws?.readyState === WebSocket.OPEN;
+const demoUnknown = () => DEMO.rows.some(r => ['ENVIANDO', 'INCIERTA'].includes(r.status));
+const demoPending = () => DEMO.rows.find(r => r.status === 'ABIERTA');
+
+function demoSave() { try { localStorage.setItem(DEMO.key, JSON.stringify(DEMO.rows)); return true; } catch { return false; } }
+
+function tryAutoResume(origen) {
+  if (DEMO.wasArmed && !DEMO.armed && $('chk-autoresume').checked && demoOpen() && pubOpen() && !demoUnknown() && $('chk-eligible').checked) {
+    DEMO.armed = true;
+    DEMO.wasArmed = false;
+    $('demo-status').textContent = `${origen} Compras DEMO reanudadas automáticamente.`;
+    log(`[AUTO] ${origen} Compras DEMO reanudadas.`);
+    clearDropAlert(origen, true);
+    updateUI();
+  }
+}
+
+function demoReq(body) {
+  return new Promise((resolve, reject) => {
+    if (!demoOpen()) return reject(Error('Canal DEMO cerrado'));
+    const req_id = ++DEMO.req;
+    const to = setTimeout(() => { DEMO.pending.delete(req_id); reject(Error('Timeout DEMO')); }, 15000);
+    DEMO.pending.set(req_id, {resolve, reject, to});
+    DEMO.ws.send(JSON.stringify({...body, req_id}));
+  });
+}
+
+function demoStop(msg, clearIntent = true) {
+  DEMO.armed = false;
+  if (clearIntent) { DEMO.wasArmed = false; clearDropAlert('', false); }
+  if (msg) { $('demo-status').textContent = msg; log('[DEMO] ' + msg); }
+  updateUI();
+}
+
+function demoDrop(msg, recover = false) {
+  if (!recover) { clearTimeout(DEMO.retry); DEMO.retry = null; DEMO.secret = null; DEMO.attempt = 0; DEMO.wasArmed = false; }
+  const wasActive = DEMO.armed;
+  if (wasActive && recover) DEMO.wasArmed = true;
+  demoStop(msg, !recover);
+  clearInterval(DEMO.beat); DEMO.beat = null;
+  if (DEMO.ws) { try { DEMO.ws.close(); } catch {} DEMO.ws = null; }
+  for (const p of DEMO.pending.values()) { clearTimeout(p.to); p.reject(Error(msg)); }
+  DEMO.pending.clear();
+  if (DEMO.release) { DEMO.release(); DEMO.release = null; }
+  DEMO.balance = null;
+  if (wasActive) {
+    if (recover && $('chk-auto').checked) {
+      scheduleDropAlert('CANAL DEMO', msg);
+    } else {
+      sendTelegram(`⚠️ *DESCONEXIÓN DEMO*\n${msg}\nRequiere reconexión manual.`);
+    }
+  }
+  updateUI();
+  if (recover && DEMO.secret && $('chk-auto').checked && $('chk-eligible').checked && !demoUnknown() && !DEMO.retry) {
+    const wait = Math.min(30000, 3000 * 2 ** Math.min(DEMO.attempt++, 3));
+    $('demo-status').textContent = `${msg} · Reintentando en ${wait / 1000}s…`;
+    DEMO.retry = setTimeout(() => { DEMO.retry = null; demoConnect(DEMO.secret); }, wait);
+  }
+}
+
+async function demoConnect(rec = null) {
+  if (DEMO.ws || DEMO.busy) return;
+  const app = rec ? rec.app : $('appid').value.trim();
+  const reqId = rec ? rec.id : $('demoid').value.trim();
+  let token = rec ? rec.token : $('pat').value.trim();
+  if (!rec) $('pat').value = '';
+  try {
+    if (!$('chk-eligible').checked) throw Error('Marca la casilla de autorización de residencia.');
+    if (!app || !token) throw Error('Ingresa App ID y Token PAT.');
+    $('demo-status').textContent = rec ? 'Reconectando cuenta DEMO…' : 'Buscando cuenta DEMO USD…';
+
+    const accResp = await fetch('https://api.derivws.com/trading/v1/options/accounts', {
+      headers: {Authorization: 'Bearer ' + token, 'Deriv-App-ID': app}
+    });
+    if (!accResp.ok) throw Error(`Error cuentas HTTP ${accResp.status}`);
+    const accData = (await accResp.json()).data || [];
+    const demos = accData.filter(a => a.account_type === 'demo' && a.status === 'active' && a.currency === 'USD').map(a => a.account_id);
+    if (!demos.length) throw Error('No se encontró cuenta DEMO USD activa.');
+    const id = reqId ? (demos.includes(reqId) ? reqId : (() => { throw Error('ID DEMO no válido'); })()) : demos[0];
+    $('demoid').value = id;
+
+    if (navigator.locks) {
+      await new Promise((res, rej) => {
+        navigator.locks.request('sp25-demo-' + id, {ifAvailable: true}, lock => {
+          if (!lock) return rej(Error('Esta cuenta DEMO ya está abierta en otra pestaña.'));
+          return new Promise(rel => { DEMO.release = rel; res(); });
+        }).catch(rej);
+      });
+    }
+
+    DEMO.account = id;
+    DEMO.key = 'superpatron-v25-demo-' + id;
+    DEMO.rows = JSON.parse(localStorage.getItem(DEMO.key) || '[]');
+
+    const otpResp = await fetch(`https://api.derivws.com/trading/v1/options/accounts/${encodeURIComponent(id)}/otp`, {
+      method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Deriv-App-ID': app}
+    });
+    if (!otpResp.ok) throw Error(`Error OTP HTTP ${otpResp.status}`);
+    const wsUrl = (await otpResp.json()).data?.url;
+    const u = new URL(wsUrl);
+    if (u.pathname !== '/trading/v1/options/ws/demo') throw Error('URL bloqueada: no es canal DEMO.');
+
+    const ws = new WebSocket(wsUrl);
+    DEMO.ws = ws;
+    await new Promise((res, rej) => {
+      const t = setTimeout(() => rej(Error('Timeout canal DEMO')), 15000);
+      ws.onopen = () => { clearTimeout(t); res(); };
+      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('No abrió canal DEMO')); };
+    });
+    ws.onmessage = e => {
+      let r; try { r = JSON.parse(e.data); } catch { return; }
+      const p = DEMO.pending.get(r.req_id); if (!p) return;
+      DEMO.pending.delete(r.req_id); clearTimeout(p.to);
+      r.error ? p.reject(Error(r.error.message || r.error.code)) : p.resolve(r);
+    };
+    ws.onclose = e => demoDrop(`Canal DEMO cerrado (código ${e.code})`, true);
+    ws.onerror = () => demoDrop('Error transporte DEMO', true);
+
+    const bal = (await demoReq({balance: 1})).balance;
+    DEMO.balance = Number(bal.balance);
+    if ($('chk-auto').checked) { DEMO.secret = {app, token, id}; DEMO.attempt = 0; }
+    token = '';
+    DEMO.lastPing = Date.now();
+    DEMO.beat = setInterval(demoMonitor, 5000);
+    $('demo-status').textContent = `Conectado a DEMO (${id}) · Saldo: $${DEMO.balance.toFixed(2)}.`;
+    log(`[DEMO] Conectado: ${id} ($${DEMO.balance.toFixed(2)})`);
+    tryAutoResume('Sesión DEMO reconectada.');
+    updateUI();
+  } catch (e) {
+    token = '';
+    const canRetry = !!rec && !/HTTP 401|HTTP 403|otra pestaña|no válido/.test(e.message);
+    demoDrop(e.message, canRetry);
+  }
+}
+
+async function demoMonitor() {
+  if (!demoOpen() || DEMO.busy) return;
+  try {
+    const open = demoPending();
+    if (open) {
+      const poc = (await demoReq({proposal_open_contract: 1, contract_id: open.contract})).proposal_open_contract;
+      if (poc && Number(poc.is_sold) === 1) {
+        open.status = 'CERRADA';
+        open.profit = Number(poc.profit);
+        open.closed = Number(poc.sell_time || Date.now() / 1000);
+        open.note = 'Confirmada por Deriv';
+        demoSave();
+        DEMO.balance = Number((await demoReq({balance: 1})).balance.balance);
+        const emoji = open.profit > 0 ? '✅ GANADA' : '❌ PERDIDA';
+        log(`[DEMO] Cierre #${open.contract}: ${emoji} (${money(open.profit)})`);
+        sendTelegram(`🏁 *CIERRE EUR/JPY (${open.side})*\n• Resultado: *${emoji}*\n• P/L: *${money(open.profit)}*\n• Saldo DEMO: *$${DEMO.balance.toFixed(2)}*`);
+        updateUI();
+      }
+      DEMO.lastPing = Date.now();
+    } else if (Date.now() - DEMO.lastPing >= 20000) {
+      await demoReq({ping: 1});
+      DEMO.lastPing = Date.now();
+    }
+  } catch (e) {
+    demoDrop('Fallo monitor DEMO: ' + e.message, true);
+  }
+}
+
+async function demoSignal(symbol, boundary, side) {
+  if (!DEMO.armed || DEMO.busy || !demoOpen() || demoUnknown() || demoPending()) return;
+  if (DEMO.rows.some(r => r.boundary === boundary)) return;
+
+  const vKey = $('variant').value, v = BASE_VARIANTS[vKey];
+  const hour = new Date(boundary * 1000).getUTCHours();
+  if (v.session && (hour < 8 || hour >= 16)) return log(`Señal ${side} filtrada (fuera de 08–16 UTC).`);
+  if (v.onlyCall && side !== 'CALL') return log(`Señal PUT filtrada (Variante ${vKey} solo CALL).`);
+
+  const today = new Date().toISOString().slice(0, 10);
+  const todayRows = DEMO.rows.filter(r => new Date(r.boundary * 1000).toISOString().slice(0, 10) === today);
+  const todayPnl = todayRows.filter(r => r.status === 'CERRADA').reduce((s, r) => s + r.profit, 0);
+  if (todayRows.length >= 10 || todayPnl - 1 < -5) {
+    demoStop('Límite diario alcanzado (10 compras o -$5 UTC).', true);
+    sendTelegram('🛑 *LÍMITE DIARIO ALCANZADO*. Compras DEMO detenidas por hoy.');
+    return;
+  }
+
+  DEMO.busy = true;
+  let row = null;
+  try {
+    const q = await demoReq({proposal: 1, amount: 1, basis: 'stake', contract_type: side, currency: 'USD', duration: 3, duration_unit: 'm', underlying_symbol: symbol});
+    const p = q.proposal;
+    const price = Number(p.ask_price), payout = Number(p.payout);
+    const netPct = 100 * (payout - price) / price;
+    const minPay = Number($('min-payout').value) || 75;
+
+    if (netPct < minPay) {
+      log(`Señal ${side} descartada: Payout ${netPct.toFixed(1)}% < mínimo ${minPay}%.`);
+      return;
+    }
+
+    row = {boundary, variant: vKey, side, net: netPct.toFixed(1) + '%', status: 'ENVIANDO', note: 'Enviando orden…'};
+    DEMO.rows.push(row); demoSave(); updateUI();
+
+    const b = (await demoReq({buy: String(p.id), price: 1})).buy;
+    row.contract = String(b.contract_id);
+    row.status = 'ABIERTA';
+    row.note = 'Confirmada';
+    demoSave();
+    log(`[DEMO] COMPRA #${row.contract} | ${side} | Payout ${row.net}`);
+    sendTelegram(`🚀 *NUEVA OPERACIÓN DEMO*\n• Par: *EUR/JPY* (M5)\n• Dirección: *${side}* (Var. ${vKey})\n• Expiración: *3 min*\n• Importe: *$1.00* (Payout ${row.net})`);
+  } catch (e) {
+    if (row && row.status === 'ENVIANDO') { row.status = 'INCIERTA'; row.note = e.message; demoSave(); }
+    demoStop('Error en compra: ' + e.message, true);
+  } finally {
+    DEMO.busy = false; updateUI();
+  }
+}
+
+function updateUI() {
+  const closed = DEMO.rows.filter(r => r.status === 'CERRADA');
+  const today = new Date().toISOString().slice(0, 10);
+  const daily = closed.filter(r => new Date(r.closed * 1000).toISOString().slice(0, 10) === today).reduce((s, r) => s + r.profit, 0);
+  const w = closed.filter(r => r.profit > 0).length, l = closed.filter(r => r.profit <= 0).length;
+
+  $('st-bal').textContent = DEMO.balance === null ? '—' : '$' + DEMO.balance.toFixed(2);
+  $('st-pnl').textContent = money(daily);
+  $('st-pnl').className = daily >= 0 ? 'green' : 'red';
+  $('st-wl').textContent = `${w} / ${l}`;
+  $('st-armed').textContent = DEMO.armed ? 'ACTIVAS' : (DEMO.wasArmed ? 'RECONECTANDO…' : 'DETENIDAS');
+  $('st-armed').className = DEMO.armed ? 'green' : 'warn';
+
+  $('btn-pub-conn').disabled = PUB.wanted || pubOpen();
+  $('btn-pub-disc').disabled = !PUB.wanted && !pubOpen();
+  $('btn-demo-conn').disabled = !!DEMO.ws || DEMO.busy;
+  $('btn-demo-disc').disabled = !DEMO.ws && !DEMO.retry;
+  $('btn-arm').disabled = !demoOpen() || !pubOpen() || DEMO.armed || DEMO.busy || demoUnknown() || !$('chk-eligible').checked;
+  $('btn-stop').disabled = !DEMO.armed && !DEMO.wasArmed;
+  $('variant').disabled = DEMO.armed;
+
+  $('demo-rows').innerHTML = DEMO.rows.slice(-40).reverse().map(r => `
+    <tr>
+      <td>${utc(r.boundary)}</td><td>${esc(r.variant)}</td><td class="${r.side==='CALL'?'green':'red'}">${esc(r.side)}</td>
+      <td>${esc(r.net||'—')}</td><td>${esc(r.contract||'—')}</td><td>${esc(r.status)}</td>
+      <td class="${r.profit>0?'green':r.profit<0?'red':''}">${r.profit==null?'—':money(r.profit)}</td><td>${esc(r.note)}</td>
+    </tr>`).join('') || '<tr><td colspan="8" class="note">Sin operaciones registradas.</td></tr>';
+}
+
+// --- RECONEXIÓN INMEDIATA AL VOLVER INTERNET ---
+window.addEventListener('online', () => {
+  log('Internet restaurado. Verificando conexiones…');
+  if (PUB.wanted && !pubOpen()) { clearTimeout(PUB.retry); PUB.retry = null; PUB.attempt = 0; pubConnect(); }
+  if (DEMO.secret && !demoOpen() && $('chk-auto').checked) { clearTimeout(DEMO.retry); DEMO.retry = null; DEMO.attempt = 0; demoConnect(DEMO.secret); }
+});
+
+// --- BOTONES ---
+$('btn-pub-conn').onclick = () => { PUB.wanted = true; PUB.attempt = 0; pubConnect(); };
+$('btn-pub-disc').onclick = () => { PUB.wanted = false; clearTimeout(PUB.retry); PUB.retry = null; clearDropAlert('', false); pubDrop('Desconectado por usuario'); keepAwake(false); };
+$('btn-demo-conn').onclick = () => demoConnect();
+$('btn-demo-disc').onclick = () => demoDrop('Desconectado manualmente', false);
+$('btn-arm').onclick = () => { if (confirm('¿Habilitar compras DEMO de $1 en EUR/JPY?')) { DEMO.armed = true; DEMO.wasArmed = false; $('demo-status').textContent = 'Compras DEMO ACTIVAS esperando señal M5.'; log('Compras DEMO habilitadas.'); updateUI(); } };
+$('btn-stop').onclick = () => demoStop('Compras detenidas manualmente.', true);
+$('btn-csv').onclick = () => {
+  const lines = ['senal_utc,variante,direccion,payout,contrato,estado,profit_usd,nota', ...DEMO.rows.map(r => [utc(r.boundary), r.variant, r.side, r.net, r.contract, r.status, r.profit, r.note].map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(','))];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = 'superpatron_live_demo.csv'; a.click();
+};
+$('btn-log').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([logs.join('\n') || 'Sin eventos'], {type: 'text/plain'})); a.download = 'superpatron_log.txt'; a.click();
+};
+window.addEventListener('pagehide', () => { keepAwake(false); if (DEMO.ws) DEMO.ws.close(); if (PUB.ws) PUB.ws.close(); });
+updateUI();
+</script>
+</body>
+</html>
