@@ -1,700 +1,404 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SuperPatrón LIVE · EUR/JPY M5 (Deriv DEMO)</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0c101b;--panel:#151c2c;--line:#2c3549;--muted:#a7b2c8;--accent:#a78bfa;--green:#63e5b1;--red:#ff8b9a;--warn:#fbbf24}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:#f2f4ff;font:14px system-ui,sans-serif}
-    main{max-width:1100px;margin:auto;padding:20px}
-    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-    h1{font-size:24px;margin:0} h2{font-size:16px;margin:0 0 12px;color:#e2e8f0}
-    .tag{font-size:12px;border:1px solid #6b56a0;color:#d7c8ff;padding:6px 12px;border-radius:20px}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
-    .controls label{display:grid;gap:4px;color:var(--muted);font-size:12px}
-    button,input,select{font:inherit;color:inherit;background:#202a3e;border:1px solid #414c65;border-radius:8px;padding:8px 12px}
-    button{cursor:pointer;font-weight:600}
-    button.primary{background:#7650db;border-color:#7650db;color:#fff}
-    button.danger{background:#991b1b;border-color:#b91c1c;color:#fff}
-    button:disabled{opacity:.45;cursor:not-allowed}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
-    .stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-    .stats small{color:var(--muted);font-size:12px}
-    .stats b{display:block;font-size:20px;margin-top:6px;font-variant-numeric:tabular-nums}
-    .scroll{overflow:auto}
-    table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
-    td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-    th{color:var(--muted);font-weight:500}
-    .note{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0}
-    .green{color:var(--green)} .red{color:var(--red)} .warn{color:var(--warn)} .accent{color:var(--accent)}
-    pre{background:#0f1523;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;max-height:160px;overflow:auto;margin:8px 0 0;color:#cbd5e1}
-  </style>
-</head>
-<body>
-<main>
-  <header>
-    <div>
-      <h1><span class="accent">◉</span> SUPERPATRÓN LIVE · EUR/JPY M5</h1>
-      <p class="note" style="margin:2px 0">BB 10/2 · EMA 150 · Estocástico 21/3/3 · CCI 20 · Mecha · ATR bajo · 3 min</p>
-    </div>
-    <span class="tag">V2.7 LIVE · ESTABLE · SOLO DEMO</span>
-  </header>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>SuperPatrón Forex V3.0</title><style>
+:root{color-scheme:dark;--bg:#0c101b;--panel:#151c2c;--line:#2c3549;--muted:#a7b2c8;--accent:#a78bfa;--green:#63e5b1;--red:#ff8b9a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f4ff;font:15px system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:28px;margin:0;letter-spacing:-.7px}h2{font-size:17px;margin:0 0 14px}p{line-height:1.6}small,.muted{color:var(--muted)}.tag{font-size:12px;border:1px solid #6b56a0;color:#d7c8ff;padding:7px 12px;border-radius:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.stats b{display:block;font-size:25px;margin-top:8px;font-variant-numeric:tabular-nums}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.controls label{display:grid;gap:5px;color:var(--muted);font-size:12px}button,input,select{font:inherit;color:inherit;background:#202a3e;border:1px solid #414c65;border-radius:8px;padding:10px}button{cursor:pointer;font-weight:600}button.primary{background:#7650db;border-color:#7650db;color:white}button:disabled{opacity:.45;cursor:not-allowed}input{width:95px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td.num{font-variant-numeric:tabular-nums}.scroll{overflow:auto}.green{color:var(--green)}.red{color:var(--red)}.accent{color:var(--accent)}#procontracts{white-space:pre-wrap;overflow-wrap:anywhere}#status{white-space:pre-wrap;overflow-wrap:anywhere}#markets{display:flex;flex-wrap:wrap;gap:8px}#markets label{border:1px solid var(--line);border-radius:7px;padding:8px;color:#d7def0}#markets input{width:auto;vertical-align:middle}.note{font-size:13px;color:var(--muted)}@media(max-width:650px){main{padding:14px}.stats{grid-template-columns:1fr 1fr}h1{font-size:24px}}
 
-  <div class="stats">
-    <div><small>Saldo DEMO</small><b id="st-bal">—</b></div>
-    <div><small>P/L Hoy (UTC)</small><b id="st-pnl">—</b></div>
-    <div><small>Operaciones (G/P)</small><b id="st-wl">0 / 0</b></div>
-    <div><small>Estado Compras</small><b id="st-armed" class="warn">DETENIDAS</b></div>
-  </div>
+main{max-width:1000px} .fold{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;color:inherit}.fold>summary{cursor:pointer;font-weight:650;color:var(--accent);font-size:14px}.fold[open]>summary{margin-bottom:12px}.fold .panel{margin-top:12px}.v30stats b{font-size:clamp(16px,2.5vw,24px)} #v30tgtoken,#appid,#pat{width:min(260px,72vw)}#v30tgchat,#demoid{width:min(190px,72vw)} input[type=checkbox]{width:auto}.check{display:flex!important;align-items:center;gap:8px!important}#d24stats{font-size:13px} #v30simple{font-weight:600;color:#e1d7ff}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px} .controls{margin:8px 0} #d24panel .scroll{max-height:340px}</style></head><body><main><header><div><h1><span class="accent">◉</span> SUPERPATRÓN IA · FOREX</h1><p class="muted" style="margin:5px 0">EUR/JPY · M5 · contratos DEMO de 3 minutos</p></div><span class="tag">V3.0 · SOLO DEMO Y SIMULACIÓN</span></header><div class="stats v30stats"><div><small>Saldo DEMO</small><b id="v30bal">—</b></div><div><small>P/L confirmado hoy (UTC)</small><b id="v30profit">—</b></div><div><small>Ganadas / perdidas DEMO</small><b id="v30wl">0 / 0</b></div><div><small>Compras DEMO</small><b id="v30armed">Detenidas</b></div></div><p class="note" id="v30wake">Mantén Chrome abierto y el equipo sin suspensión. El temporizador no sustituye un servidor.</p>
+<div class="panel"><h2>1. Mercado y conexión</h2><div class="controls" id="v30netbuttons"><button class="primary" id="connect">Conectar datos Deriv</button><button disabled="" id="netdisconnect">Desconectar / cancelar reconexión</button></div><p class="note" id="netstatus" role="status">Conexión no iniciada · reconexión automática al conectar.</p><details class="fold"><summary>Configuración y diagnóstico de conexión</summary><div class="controls"><label>Mercado<select disabled="" id="market"><option selected="" value="forex">Forex (24/5)</option></select></label><label>Regla Bollinger<select id="variant"><option value="wick">Perforación por mecha</option><option value="close">Cierre fuera de banda</option></select></label><label>Período histórico<select id="count"><option value="1000">1.000 velas</option><option value="2000">2.000 velas</option><option value="5000">5.000 velas</option><option value="d7">7 días</option><option value="d15">15 días</option><option value="d30">30 días</option><option selected="" value="d90">90 días</option></select></label><label>Último día UTC (inclusive)<input id="histend" style="width:155px" type="date"/></label><label>Importe virtual ($)<input id="stake" max="100" min="0.01" step="0.01" type="number" value="1"/></label><label>Pago neto supuesto (%)<input id="payout" max="100" min="1" type="number" value="85"/></label><button id="sample">Probar datos ficticios</button></div><p class="note">BB 6/2 · EMA 100 · Estocástico 13/3/3 (20/80) · CCI 14 (±100). Se exige pendiente EMA, precio del lado de la tendencia y los dos osciladores en zona extrema. Sin martingala.</p><div id="markets"></div><p class="note" id="status" role="status">Sin conexión. Puedes probar la interfaz sin internet con datos ficticios.</p><div class="controls"><button disabled="" id="netcsv">Exportar registro de conexión</button></div><pre class="note" id="netlog" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><div class="controls"><button disabled="" id="backtest">Evaluar histórico</button><button disabled="" id="live">Iniciar radar</button><button disabled="" id="stop">Detener</button><button disabled="" id="export">Exportar CSV (ambas reglas)</button><button disabled="" id="cancel">Cancelar descarga</button><button id="restore">Recuperar último análisis</button></div></details></div>
+<div class="panel"><h2>2. Laboratorio en directo</h2><div class="controls" id="v30probuttons"><button class="primary" disabled="" id="prostart">Iniciar las 16 pruebas EUR/JPY</button><button disabled="" id="prostop">Detener prueba</button></div><p class="note" id="v30simple">Esperando inicio.</p><p class="note" id="prostatus" role="status">Conecta datos Deriv; no necesitas descargar 90 días para iniciar.</p><p class="note" id="problock" role="status"></p><details class="fold"><summary>Detalles de las 16 variantes, velas, filtros y exportaciones</summary><p class="note">Configuración fija: M5, BB 10/2, EMA 150, estocástico 21/3/3, CCI 20, mecha, ATR bajo, duración 3 min. A: CALL y PUT todo el día; B: solo CALL; C: CALL y PUT de 08:00 a 16:00 UTC; D: solo CALL de 08:00 a 16:00 UTC. Horario aplicado al cierre de señal (08:00 incluido, 16:00 excluido). Las hipótesis B/C/D se eligieron después de examinar el histórico; no están validadas. Señales nuevas posteriores al inicio y al histórico terminado el 28/11/2026 UTC. Importe inicial simulado de $1; MG0/1/2/3 duplican en la siguiente señal válida tras pérdida o empate, hasta 1/2/4/8 USD. Tras ganar o perder en el último nivel, reinicia a $1. Se usa la proporción de pago de una cotización pública de $1, extrapolada a cada importe; no garantiza el pago para importes mayores. Las operaciones no evaluadas no cambian saldo ni nivel. Si el saldo no cubre el próximo importe, esa variante omite nuevas entradas. No hay recargas. Las variantes coincidentes comparten cotización de entrada y salida; no son resultados independientes. Empate = pérdida. Las 16 variantes son simuladas; el módulo DEMO separado puede ejecutar una sola variante autorizada, sin dinero real.</p><div class="controls"><select disabled="" hidden="" id="proasset"></select><button disabled="" hidden="" id="procheck">Comprobar contratos Rise/Fall</button><label>Alcance prospectivo<select disabled="" id="fxscope"><option selected="" value="focus">EUR/JPY · A/B/C/D × MG0–3</option></select></label><button disabled="" id="protemp">Habilitar simulación temporal</button><button disabled="" id="procsv">Exportar CSV prospectivo</button><button disabled="" id="fx22summary">Exportar resumen 16 pruebas</button><button disabled="" hidden="" id="prohist">Evaluar EUR/JPY desde 14 octubre</button><button disabled="" hidden="" id="prohistcsv">Exportar CSV exploratorio</button></div><p class="note" id="procontracts" role="status">Registro de simulación V2.4.3 (conserva claves de V2.4). Cada variante comienza con $100 virtuales independientes; no es saldo de Deriv. Se impide simular una entrada si el saldo no alcanza. La selección superior solo afecta al radar general e histórico.</p><p class="note" hidden="" id="prohiststatus">El análisis exploratorio requiere el histórico anterior completo.</p><p class="note" id="live242" role="status">Esperando inicio: se preparan las velas en memoria antes de cada cierre M5.</p><p id="procount"></p><div class="scroll"><table><thead><tr><th>Par / regla</th><th>Cierre UTC</th><th>Evaluaciones</th><th>Omitidas / errores</th><th>G/P/E</th><th>Pend./No eval.</th><th>Filtradas</th><th>Aciertos</th><th>P/L virtual</th><th>Saldo virtual</th><th>Nivel actual</th><th>Próx. importe</th><th>Ciclos agotados</th><th>Caída máx.</th><th>Racha sin ganar</th><th>CALL filtros</th><th>PUT filtros</th><th>Condiciones que faltan</th></tr></thead><tbody id="multirows"></tbody></table></div><p class="note">Se muestran los 7 filtros M5 por dirección. G/P/E: ganadas/perdidas/empates. Las señales filtradas, ventanas omitidas y errores no cuentan como pérdidas. El saldo virtual es $100 + resultado acumulado; no se permite superar el saldo. MG3 puede perder $15 en un ciclo de cuatro pérdidas. Ganar en el último nivel no garantiza recuperar el ciclo. No equivale a una cartera combinada. Las cotizaciones son indicativas, no contratos ejecutados. Exporta regularmente: si se agota el almacenamiento local la prueba se detiene.</p><div class="scroll"><table><thead><tr><th>Activo</th><th>Señal UTC</th><th>Dirección</th><th>Entrada</th><th>Importe virtual</th><th>Nivel</th><th>Pago neto cotizado</th><th>Expiración UTC</th><th>Salida</th><th>Resultado</th><th>P/L virtual</th><th>Nota</th></tr></thead><tbody id="prorows"></tbody></table></div><p class="note" id="proevents" style="white-space:pre-wrap"></p><p class="note">Deja Chrome abierto, sin suspensión y con conexión estable. El registro local depende del navegador y la ruta; exporta respaldo. No se recuperan señales perdidas como si fueran prospectivas. Detener o cerrar invalida operaciones pendientes. La prueba de cuenta demo heredada solo consulta saldo.</p></details></div><div class="panel" id="d24panel"><h2>3. Cuenta DEMO</h2><label><input id="d24eligible" type="checkbox"/> Confirmo que Deriv autoriza mi acceso a la cuenta DEMO desde mi residencia.</label><p><label><input id="d242auto" type="checkbox"/> Reconectar sesión DEMO automáticamente (PAT solo en memoria; compras permanecen detenidas).</label></p><div class="controls"><label>App ID<input autocomplete="off" id="appid"/></label><label>ID cuenta DEMO (automático)<input autocomplete="off" id="demoid" placeholder="Dejar vacío"/></label><label>Token PAT<input autocomplete="off" id="pat" type="password"/></label><button id="democonnect">Detectar y conectar cuenta DEMO automáticamente</button><button disabled="" id="d24disconnect">Desconectar DEMO</button></div><div class="controls"><label>Variante DEMO<select id="d24variant"><option value="A">A · CALL/PUT</option><option value="B">B · solo CALL</option><option value="C">C · CALL/PUT 08–16 UTC</option><option value="D">D · solo CALL 08–16 UTC</option></select></label><label>Pago neto mínimo DEMO (%)<input id="v30min" max="100" min="0" step="1" type="number" value="75"/></label><button class="primary" disabled="" id="d24arm">Habilitar compras DEMO</button><button disabled="" id="d24stop">Detener compras DEMO</button></div><p class="note" id="demostatus" role="status">No conectada. Primero conecta datos públicos e inicia las 16 pruebas.</p><p class="note" id="d24stats"></p><div class="scroll"><table><thead><tr><th>Señal UTC</th><th>Variante</th><th>Dirección</th><th>Contrato</th><th>Estado</th><th>P/L DEMO USD</th><th>Nota</th></tr></thead><tbody id="d24rows"></tbody></table></div><p class="note"><a href="https://developers.deriv.com/docs/intro/authentication/" rel="noopener" target="_blank">Documentación oficial de autenticación</a></p><details class="fold"><summary>Condiciones de seguridad, registro técnico y exportación</summary><p class="note">Cuenta REAL bloqueada: no existe ruta de compra real en esta versión. Las 16 pruebas virtuales continúan independientemente. Ejecuta una sola variante DEMO sin martingala, $1 por contrato, máximo 10 compras y límite neto diario de pérdida de $5 (UTC). No se promete rentabilidad. Usa únicamente una cuenta autorizada por Deriv para tu residencia. Introduce App ID y PAT; deja el ID de cuenta vacío para detectar automáticamente una cuenta DEMO USD activa. Si hay varias, se solicitará elegir una. Detectar y conectar no habilita compras. El PAT no se guarda en disco. Puedes permitir reconexión de solo sesión con el PAT en memoria hasta cerrar esta página. Tras cualquier desconexión se exige reactivar compras manualmente; jamás se repite una compra incierta. No abras dos copias. Un contrato incierto bloquea compras nuevas hasta revisión; no borres el registro.</p><p class="note" id="d242log" style="white-space:pre-wrap"></p><button id="d242logcsv">Exportar diagnóstico DEMO</button><button id="d24csv">Exportar contratos DEMO</button></details></div><div class="panel" id="v30tgpanel"><h2>4. Alertas Telegram</h2><p class="note" id="v30tgstatus">Sin configuración.</p><details class="fold" id="v30tgsettings"><summary>Configurar, guardar o cambiar Telegram</summary><p class="note">Se guarda solo en este navegador si lo eliges. No se cifra: cualquiera con acceso a este perfil puede leer el token. No lo compartas ni lo publiques. El PAT de Deriv nunca se guarda.</p><div class="controls"><label>Token del bot<input autocomplete="off" id="v30tgtoken" placeholder="Token privado" type="password"/></label><label>ID del chat<input autocomplete="off" id="v30tgchat" placeholder="Chat ID"/></label><label class="check"><input id="v30tgremember" type="checkbox"/> Recordar en este navegador</label></div><div class="controls"><button id="v30tgimport">Recuperar ajustes V2.7</button><button id="v30tgsave">Guardar / activar alertas</button><button id="v30tgtest">Probar alerta</button><button id="v30tgclear">Desactivar y borrar</button></div></details></div><details class="fold"><summary>Investigación histórica y optimización (avanzado)</summary><div class="panel"><h2>Descarga histórica recuperable · v0.7</h2><p class="note">Los bloques de 12 horas se guardan en IndexedDB de este navegador. Repite con las mismas fechas y activos para reutilizar bloques completos y solicitar los incompletos. Sin relleno artificial. La fecha UTC solo se aplica a los períodos en días. Forex: cobertura núcleo estimada de lunes a viernes; festivos y mantenimientos pueden producir bloqueos conservadores. Incluye tres días previos de calentamiento.</p><div class="controls"><button disabled="" id="histretry">Reanudar / recuperar huecos</button><button disabled="" id="histcsv">Exportar diagnóstico de cobertura</button></div><div class="scroll"><table><thead><tr><th>Activo</th><th>Bloques tratados</th><th>Velas</th><th>Bloques de caché</th><th>Faltantes / esperadas</th><th>Cobertura</th><th>Errores API</th><th>Errores disco</th><th>Último error</th></tr></thead><tbody id="histrows"></tbody></table></div></div><div class="stats"><div><small>Operaciones cerradas</small><b id="n">—</b></div><div><small>Aciertos (incl. empates)</small><b id="wr">—</b></div><div><small>Resultado virtual</small><b id="profit">—</b></div><div><small>Empates / pérdidas</small><b id="wl">—</b></div></div><div class="panel" id="fx21panel"><h2>V2.1 · Estudio especializado EUR/JPY — M5 + ATR bajo</h2><p class="note">Regla congelada: M5, BB 10/2, EMA 150, estocástico 21/3/3, CCI 20, mecha, ATR bajo, duración 3 min. Los datos históricos ya fueron examinados. El desglose es descriptivo, no valida filtros nuevos ni autoriza órdenes. Empate = pérdida. Horarios y bloques horarios fijos en UTC (no son sesiones oficiales; no ajustan horario de verano).</p><div class="controls"><button class="primary" id="fxcache">Recuperar velas EUR/JPY guardadas</button><button id="fxmem">Usar histórico de esta pestaña</button><label>Importar CSV de velas originales<input accept=".csv,text/csv" id="fxfile" type="file"/></label><button class="primary" disabled="" id="fxgo">Analizar EUR/JPY</button><button disabled="" id="fxraw">Exportar velas EUR/JPY</button><button disabled="" id="fxcsv">Exportar operaciones detalladas</button><button disabled="" id="fxsummary">Exportar estadísticas</button></div><p class="note" id="fxstatus" role="status">Selecciona el período y fecha arriba. Intenta recuperar las velas sin descargar otra vez.</p><p class="note" id="fxsource"></p><div class="stats"><div><small>Operaciones</small><b id="fxn">—</b></div><div><small>Aciertos</small><b id="fxwr">—</b></div><div><small>P/L virtual</small><b id="fxpl">—</b></div><div><small>Máx. caída / racha sin ganar</small><b id="fxrisk" style="font-size:18px">—</b></div></div><div class="scroll"><table><thead><tr><th>Grupo</th><th>Segmento UTC</th><th>Oper.</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Aciertos</th><th>P/L virtual</th><th>Wilson inferior</th><th>Caída máx.</th><th>Racha sin ganar</th></tr></thead><tbody id="fxrows"></tbody></table></div><p class="note">La caída y la racha de cada grupo se calculan solo sobre sus propias operaciones en orden de vencimiento. No sumar grupos de distintas categorías. Los intervalos cronológicos son descriptivos; los tres bloques ya fueron observados. El CSV detallado incluye todas las operaciones del período, sin filtros por horario.</p></div><div class="panel"><h2>Comparación Forex · tres reglas fijas</h2><p class="note">Ejecuta el histórico primero. Compara las reglas originales V0.3 y la referencia M5 ATR bajo en los mismos datos; resultados retrospectivos, no validación independiente. Se excluyen operaciones que atraviesen huecos. Pago e importe hipotéticos de la configuración histórica; empate como pérdida.</p><div class="controls"><button class="primary" disabled="" id="fixedgo">Comparar las tres estrategias Forex</button><button disabled="" id="fixedcsv">Exportar CSV comparación Forex</button></div><p class="note" id="fixedstatus">Esperando histórico.</p><div class="scroll"><table><thead><tr><th>Par</th><th>Regla</th><th>Operaciones</th><th>Ganadas</th><th>Perdidas</th><th>Empates</th><th>Aciertos</th><th>P/L virtual</th><th>Wilson inferior</th><th>Cobertura núcleo</th></tr></thead><tbody id="fixedrows"></tbody></table></div></div><div class="panel"><h2>Radar de señales</h2><div class="scroll"><table><thead><tr><th>Activo</th><th>Apertura vela cerrada (UTC)</th><th>Precio</th><th>EMA 100</th><th>Estocástico K/D</th><th>CCI</th><th>Estado</th></tr></thead><tbody id="radar"><tr><td class="muted" colspan="7">Sin datos.</td></tr></tbody></table></div></div><div class="panel"><h2>Comparación de reglas · misma muestra</h2><p class="note" id="coverage">Sin análisis.</p><div class="scroll"><table><thead><tr><th>Regla</th><th>Operaciones</th><th>Ganadas</th><th>Pérdidas</th><th>Empates</th><th>Aciertos</th><th>P/L virtual</th><th>Caída máxima</th><th>Racha sin ganar</th></tr></thead><tbody id="comparison"></tbody></table></div></div><div class="panel"><h2>Desglose por activo · ambas reglas</h2><div class="scroll"><table><thead><tr><th>Activo</th><th>Regla</th><th>Operaciones</th><th>Aciertos</th><th>P/L</th><th>Velas recibidas</th><th>Desde UTC</th><th>Hasta UTC</th><th>Huecos &gt;1 min</th><th>Cobertura</th></tr></thead><tbody id="byasset"></tbody></table></div></div><div class="panel"><h2>Desglose por horario UTC</h2><p class="note">Frecuencias descriptivas; no selecciona ni optimiza horarios automáticamente. Una muestra pequeña no demuestra ventaja.</p><div class="scroll"><table><thead><tr><th>Hora de entrada</th><th>Regla</th><th>Operaciones</th><th>Aciertos</th><th>P/L virtual</th></tr></thead><tbody id="byhour"></tbody></table></div></div><div class="panel"><h2>Motor adaptativo · 792 configuraciones por activo</h2><p class="note">Tres perfiles de períodos (original, rápido, lento), M1/M5/M15, dos reglas, cuatro expiraciones y once filtros individuales. Ajuste 50% y tres bloques cronológicos posteriores de igual duración. Una candidata fija por activo, escogida solo en ajuste (≥60 operaciones, beneficio positivo y Wilson inferior superior al equilibrio); referencia original por cierre M1/5 min. Cada avance exige ≥20 operaciones y resultado positivo. Cobertura parcial bloquea todas las candidatas. Ninguna habilita órdenes.</p><p class="note">Cobertura de control: Forex UTC 01–21 (viernes 01–20). No es calendario oficial. Se exige ≥98% y rango alcanzado; festivos o cierres pueden producir falsos bloqueos.</p><div class="controls"><button class="primary" disabled="" id="adaptgo">Ejecutar motor adaptativo</button><button disabled="" id="adaptcsv">Exportar CSV adaptativo</button><button disabled="" id="rawcsv">Exportar velas originales</button></div><p class="note" id="adaptstatus" role="status">Primero ejecuta Evaluar histórico.</p><p class="note" id="adaptwindows"></p><h2>Integridad de cotizaciones</h2><div class="scroll"><table><thead><tr><th>Activo</th><th>Velas</th><th>Desde UTC</th><th>Hasta UTC</th><th>Faltantes / esperadas</th><th>Cobertura núcleo</th><th>Estado</th></tr></thead><tbody id="adaptcov"></tbody></table></div><h2>Validación por activo · operaciones / aciertos / P/L</h2><div class="scroll"><table><thead><tr><th>Activo</th><th>Configuración</th><th>Ajuste</th><th>Avance 1</th><th>Avance 2</th><th>Avance 3</th><th>Estado</th></tr></thead><tbody id="adaptrows"></tbody></table></div></div><div class="panel"><h2>Laboratorio de optimización · 80 configuraciones</h2><p class="note">Compara dos reglas, cuatro expiraciones (3/5/10/15 min) y diez filtros fijos. Ajuste cronológico 60%, validación 20%, reserva 20%. Selección únicamente en ajuste: ≥50 operaciones, beneficio medio positivo y límite Wilson inferior descriptivo superior al equilibrio. Si no hay candidata, no fuerza una selección. Los bloques de validación y reserva no cambian la selección. Se muestran además las dos referencias originales de 5 min. El intervalo Wilson supone independencia y aquí no es una prueba estadística formal: las señales pueden estar correlacionadas y se ensayan múltiples configuraciones.</p><div class="controls"><button class="primary" disabled="" id="optgo">Ejecutar optimizador</button><button disabled="" id="optcsv">Exportar CSV optimizador</button></div><p class="note" id="optstatus" role="status">Primero ejecuta Evaluar histórico.</p><p class="note" id="optperiods"></p><h2>Validación y reserva · candidata y referencias</h2><div class="scroll"><table><thead><tr><th>Configuración</th><th>Bloque</th><th>Operaciones</th><th>Aciertos</th><th>P/L virtual</th><th>P/L medio</th><th>Wilson inf.</th><th>Caída máxima</th><th>P/L pago 70%</th><th>P/L pago 95%</th></tr></thead><tbody id="optdetail"></tbody></table></div><h2 style="margin-top:20px">Clasificación exploratoria · solo ajuste</h2><div class="scroll" style="max-height:420px"><table><thead><tr><th>Configuración</th><th>Operaciones</th><th>Aciertos</th><th>P/L virtual</th><th>P/L medio</th><th>Wilson inf.</th><th>Caída máxima</th></tr></thead><tbody id="optrows"></tbody></table></div><p class="note">Filtros: ADX 14 de Wilder ≥25; ATR 14 frente a su media de 60 velas previas; EMA20 en M5/M15 solo con bloques completos y cerrados; giro K en dirección de señal; ADX+M5; tres franjas UTC fijas. Son hipótesis nuevas, no reglas del autor. Máximo una operación simultánea por activo y variante; liquidaciones agrupadas por hora de cierre para la caída máxima. Precios aproximados, pago fijo, empate como pérdida. No hay ejecución demo ni real. Los bloques de fechas consultados se conservan localmente si IndexedDB funciona; para reutilizarlos repite la descarga con las mismas fechas. Un CSV anterior de operaciones no permite reconstruir las velas. Los 90 días ya vistos no son una prueba externa nueva.</p></div><div class="panel"><h2>Historial de simulación</h2><div class="scroll"><table><thead><tr><th>Activo</th><th>Entrada UTC</th><th>Dirección</th><th>Entrada</th><th>Salida</th><th>Resultado</th><th>P/L virtual</th></tr></thead><tbody id="history"><tr><td class="muted" colspan="7">Sin operaciones.</td></tr></tbody></table></div><p class="note">El historial visible presenta las últimas 200 operaciones de la regla elegida; el CSV exporta ambas reglas completas. El histórico usa la apertura de la vela siguiente a la señal y el cierre de la quinta vela consecutiva como aproximación al contrato. Los empates se modelan como pérdida (Rise/Fall estricto). El pago es hipotético, no una cotización de Deriv. No se envía ninguna orden. El radar muestra señales de velas cerradas; no coloca contratos ni simula fills en vivo.</p></div></details>
 
-  <!-- 1. CONEXIÓN PÚBLICA Y RADAR M5 -->
-  <div class="panel">
-    <h2>1. Datos públicos Deriv (EUR/JPY)</h2>
-    <div class="controls">
-      <button id="btn-pub-conn" class="primary">Conectar y arrancar radar M5</button>
-      <button id="btn-pub-disc" disabled>Desconectar</button>
-      <label>Payout mínimo (%)<input id="min-payout" type="number" min="50" max="98" value="75" style="width:90px"></label>
-    </div>
-    <p class="note" id="pub-status">Sin conexión. Pulsa "Conectar y arrancar radar M5".</p>
-    <p class="note" id="live-clock">Reloj Deriv: esperando conexión…</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Par</th><th>Último cierre M5</th><th>CALL filtros</th><th>PUT filtros</th><th>Diagnóstico</th></tr></thead>
-        <tbody id="diag-row"><tr><td colspan="5" class="note">Esperando velas M5…</td></tr></tbody>
-      </table>
-    </div>
-  </div>
 
-  <!-- 2. EJECUCIÓN DEMO DERIV -->
-  <div class="panel">
-    <h2>2. Ejecución DEMO Deriv (API Oficial OTP)</h2>
-    <p class="note">Cuenta REAL bloqueada. Importe fijo $1, sin martingala, máx. 10 compras/día, Stop Loss diario $5 UTC.</p>
-    <div style="margin-bottom:10px">
-      <label class="note"><input id="chk-eligible" type="checkbox"> Confirmo que Deriv autoriza mi acceso a la cuenta DEMO desde mi residencia.</label><br>
-      <label class="note"><input id="chk-auto" type="checkbox" checked> Reconectar sesión DEMO automáticamente (PAT solo en memoria).</label><br>
-      <label class="note"><input id="chk-autoresume" type="checkbox" checked> Reanudar compras DEMO automáticamente tras reconectar (si no hay contratos inciertos).</label>
-    </div>
-    <div class="controls">
-      <label>App ID<input id="appid" autocomplete="off" style="width:110px"></label>
-      <label>ID cuenta DEMO (opcional)<input id="demoid" autocomplete="off" placeholder="Automático" style="width:140px"></label>
-      <label>Token PAT<input id="pat" type="password" autocomplete="off" style="width:180px"></label>
-      <button id="btn-demo-conn" class="primary">Detectar y conectar DEMO</button>
-      <button id="btn-demo-disc" disabled>Desconectar DEMO</button>
-    </div>
-    <div class="controls">
-      <label>Variante
-        <select id="variant">
-          <option value="A">A · CALL/PUT todo el día</option>
-          <option value="B">B · Solo CALL todo el día</option>
-          <option value="C">C · CALL/PUT 08–16 UTC</option>
-          <option value="D">D · Solo CALL 08–16 UTC</option>
-        </select>
-      </label>
-      <button id="btn-arm" class="primary" disabled>Habilitar compras DEMO</button>
-      <button id="btn-stop" class="danger" disabled>Detener compras</button>
-      <button id="btn-csv">Exportar Operaciones CSV</button>
-      <button id="btn-log">Exportar Log de Conexión</button>
-    </div>
-    <p class="note" id="demo-status">No conectada.</p>
-  </div>
 
-  <!-- 3. ALERTAS TELEGRAM -->
-  <div class="panel">
-    <h2>3. Alertas por Telegram (Opcional)</h2>
-    <div class="controls">
-      <label>Bot Token<input id="tg-token" type="password" placeholder="123456:ABC..." style="width:240px"></label>
-      <label>Chat ID<input id="tg-chat" placeholder="Ej. 987654321" style="width:150px"></label>
-      <button id="btn-tg-test">Probar alerta</button>
-    </div>
-    <p class="note" id="tg-status">Opcional: avisa de entradas, cierres y solo de caídas que duren más de 60 segundos.</p>
-  </div>
 
-  <!-- 4. HISTORIAL Y LOGS -->
-  <div class="panel">
-    <h2>4. Operaciones DEMO y Registro</h2>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Señal UTC</th><th>Var.</th><th>Dir.</th><th>Payout</th><th>Contrato</th><th>Estado</th><th>P/L USD</th><th>Nota</th></tr></thead>
-        <tbody id="demo-rows"><tr><td colspan="8" class="note">Sin operaciones registradas.</td></tr></tbody>
-      </table>
-    </div>
-    <pre id="sys-log">Sistema listo.</pre>
-  </div>
-</main>
 
-<script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const valid = v => Number.isFinite(v);
-const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
-const utc = t => new Date(t * 1000).toISOString().replace('T', ' ').slice(0, 19);
-const money = n => (n >= 0 ? '+' : '−') + '$' + Math.abs(n).toFixed(2);
 
-const logs = [];
-function log(msg) {
-  logs.push(`${new Date().toISOString().replace('T', ' ').slice(0, 19)} UTC · ${msg}`);
-  if (logs.length > 500) logs.shift();
-  $('sys-log').textContent = logs.slice(-20).join('\n');
-}
+<p class="note">Datos públicos: <a href="https://developers.deriv.com/docs/data/" rel="noopener" target="_blank">Deriv API</a>. Los activos disponibles y contratos dependen del mercado y de la elegibilidad. El modo público no usa credenciales. El módulo DEMO separado puede enviar contratos virtuales si está habilitado; nunca compra en REAL.</p></main>
+<script id="engine">
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const valid=v=>Number.isFinite(v);
+function calc(c){const out=[];let ema=null;for(let i=0;i<c.length;i++){const v=c[i], prev=ema;ema=i===99?avg(c.slice(0,100).map(x=>x.close)):i>99?(v.close*2/101+ema*99/101):null;const w=c.slice(Math.max(0,i-5),i+1).map(x=>x.close), m=avg(w), sd=Math.sqrt(avg(w.map(x=>(x-m)**2)));const kWindow=c.slice(Math.max(0,i-12),i+1);let raw=null;if(i>=12){const lo=Math.min(...kWindow.map(x=>x.low)),hi=Math.max(...kWindow.map(x=>x.high));if(hi>lo)raw=100*(v.close-lo)/(hi-lo)}const raw3=[...out.slice(-2).map(x=>x.raw),raw];const k=raw3.length===3&&raw3.every(valid)?avg(raw3):null;const k3=[...out.slice(-2).map(x=>x.k),k];const d=k3.length===3&&k3.every(valid)?avg(k3):null;const tp=c.slice(Math.max(0,i-13),i+1).map(x=>(x.high+x.low+x.close)/3),tm=avg(tp),md=avg(tp.map(x=>Math.abs(x-tm)));const cci=i>=13&&md>0?(tp.at(-1)-tm)/(.015*md):null;out.push({ema,prev,upper:i>=5?m+2*sd:null,lower:i>=5?m-2*sd:null,raw,k,d,cci})}return out}
+function signal(c,a,variant){if(![a.ema,a.prev,a.upper,a.lower,a.k,a.d,a.cci].every(valid))return 'ESPERAR';const lower=variant==='wick'?c.low:c.close,upper=variant==='wick'?c.high:c.close;const down=c.close<c.open,up=c.close>c.open;if(a.ema>a.prev&&c.close>a.ema&&down&&lower<a.lower&&a.k<=20&&a.d<=20&&a.cci<=-100)return 'CALL';if(a.ema<a.prev&&c.close<a.ema&&up&&upper>a.upper&&a.k>=80&&a.d>=80&&a.cci>=100)return 'PUT';return 'ESPERAR'}
+function normalize(rows,now){const map=new Map();for(const x of rows){if(['epoch','open','high','low','close'].some(k=>x[k]===null||x[k]===undefined||x[k]===''))continue;const a={epoch:Number(x.epoch),open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close)};if(Object.values(a).every(valid)&&a.epoch%60===0&&a.epoch+60<=now&&a.low<=Math.min(a.open,a.close)&&a.high>=Math.max(a.open,a.close))map.set(a.epoch,a)}return [...map.values()].sort((a,b)=>a.epoch-b.epoch)}
+function evaluate(c,symbol,variant,stake,payout,from=-Infinity){const a=calc(c), trades=[];for(let i=100;i+5<c.length;i++){if(c[i+1].epoch<from)continue;const side=signal(c[i],a[i],variant);if(side==='ESPERAR')continue;if(![1,2,3,4,5].every(j=>c[i+j].epoch===c[i].epoch+j*60))continue;const entry=c[i+1].open,exit=c[i+5].close,tie=entry===exit,win=side==='CALL'?exit>entry:exit<entry;trades.push({symbol,time:c[i+1].epoch,side,entry,exit,result:tie?'EMPATE':win?'GANADA':'PERDIDA',pl:win?stake*payout/100:-stake});i+=4}return trades}
+function metrics(t){let p=0,peak=0,dd=0,w=0,l=0,e=0,run=0,maxRun=0;const ordered=[...t].sort((a,b)=>a.time-b.time);for(let i=0;i<ordered.length;i++){const x=ordered[i];if(x.result==='GANADA'){w++;run=0}else{if(x.result==='EMPATE')e++;else l++;maxRun=Math.max(maxRun,++run)}p+=x.pl;if(i===ordered.length-1||ordered[i+1].time!==x.time){peak=Math.max(peak,p);dd=Math.max(dd,peak-p)}}return {n:t.length,w,l,e,p,dd,maxRun,wr:t.length?100*w/t.length:null}}
+async function paginate(fetchPage,now,from,onProgress=()=>{},cancelled=()=>false){const all=new Map();let end=Math.floor(now/60)*60-1,covered=false,reason='',pages=0;const warm=from-3*86400;while(pages<180&&!cancelled()){let rows;try{rows=await fetchPage(end)}catch(e){reason=e.message;break}pages++;const c=normalize(rows,now).filter(x=>x.epoch<=end);if(!c.length){const d=new Date(end*1000),day=d.getUTCDay();if(day===0||day===6){const previous=Number(historicalEnd(end));if(previous<end){end=previous;continue}}reason='Respuesta vacía o sin progreso';break}for(const v of c)all.set(v.epoch,v);onProgress(pages,all.size,c[0].epoch);if(c[0].epoch<=warm){covered=true;break}const next=c[0].epoch-1;if(next>=end){reason='Sin progreso';break}end=next}if(cancelled())reason='Cancelado';if(!covered&&!reason)reason='Límite de páginas';const candles=[...all.values()].sort((a,b)=>a.epoch-b.epoch);return {candles,covered,reason,pages}}
 
-// --- TELEGRAM (CON FILTRO ANTI-SPAM DE 60s PARA DESCONEXIONES) ---
-$('tg-token').value = localStorage.getItem('sp25_tg_token') || '';
-$('tg-chat').value = localStorage.getItem('sp25_tg_chat') || '';
-$('tg-token').onchange = () => localStorage.setItem('sp25_tg_token', $('tg-token').value.trim());
-$('tg-chat').onchange = () => localStorage.setItem('sp25_tg_chat', $('tg-chat').value.trim());
+// Laboratory only. All calculations are causal; no broker orders.
+function wilderFeatures(c,n=14){let tr=0,plus=0,minus=0,adx=null,dxSum=0,dxN=0;return c.map((v,i)=>{if(!i)return {atr:null,adx:null};const p=c[i-1],up=v.high-p.high,dn=p.low-v.low;const t=Math.max(v.high-v.low,Math.abs(v.high-p.close),Math.abs(v.low-p.close)),a=up>dn&&up>0?up:0,b=dn>up&&dn>0?dn:0;if(i<=n){tr+=t;plus+=a;minus+=b}else{tr=tr-tr/n+t;plus=plus-plus/n+a;minus=minus-minus/n+b}if(i<n)return {atr:null,adx:null};const dx=plus+minus?100*Math.abs(plus-minus)/(plus+minus):0;if(dxN<n){dxSum+=dx;dxN++;if(dxN===n)adx=dxSum/n}else adx=(adx*(n-1)+dx)/n;return {atr:tr/n,adx}})}
+function higherTrend(c,minutes){const step=minutes*60, result=new Int8Array(c.length);let group=null,ema=null,sum=0,n=0,lastEnd=-Infinity,trend=0;for(let i=0;i<c.length;i++){const x=c[i],start=Math.floor(x.epoch/step)*step;if(!group||group.start!==start)group={start,count:0,first:x.epoch,last:x.epoch,ok:true};else{group.ok=group.ok&&x.epoch===group.last+60;group.last=x.epoch}group.count++;if(x.epoch+60===start+step&&group.ok&&group.first===start&&group.count===minutes){const prev=ema;if(n<20){sum+=x.close;n++;if(n===20)ema=sum/20}else ema=x.close*2/21+ema*19/21;trend=prev===null?0:ema>prev&&x.close>ema?1:ema<prev&&x.close<ema?-1:0;lastEnd=x.epoch+60}result[i]=x.epoch+60-lastEnd<step?trend:0}return result}
+const optFilters=[['base','Original sin filtro'],['adx','ADX(14) ≥ 25'],['atr','ATR(14) ≥ media previa 60'],['m5','Tendencia M5 · EMA20'],['m15','Tendencia M15 · EMA20'],['turn','Estocástico K gira'],['adx_m5','ADX ≥ 25 + M5'],['asia','Sesión 00–08 UTC'],['europe','Sesión 08–16 UTC'],['america','Sesión 16–24 UTC']];
+function optConfigs(){return ['wick','close'].flatMap(rule=>[3,5,10,15].flatMap(minutes=>optFilters.map(([filter,label])=>({id:rule+'-'+minutes+'-'+filter,rule,minutes,filter,label}))))}
+function optFeatures(c){const a=calc(c),w=wilderFeatures(c),m5=higherTrend(c,5),m15=higherTrend(c,15),masks=[];let sum=0,count=0;const candidates=[];for(let i=0;i<c.length;i++){const x=w[i],mean=count===60?sum/60:null;let mask=1;if(x.adx!==null&&x.adx>=25)mask|=2;if(mean!==null&&x.atr!==null&&x.atr>=mean&&mean>0)mask|=4;const add=x.atr;if(add!==null){sum+=add;count++}if(i>=60&&w[i-60].atr!==null){sum-=w[i-60].atr;count--}if(i<100)continue;const wick=signal(c[i],a[i],'wick'),close=signal(c[i],a[i],'close');if(wick==='ESPERAR'&&close==='ESPERAR')continue;const s=wick!=='ESPERAR'?wick:close,dir=s==='CALL'?1:-1;let mm=mask;if(m5[i]===dir)mm|=8;if(m15[i]===dir)mm|=16;if(valid(a[i-1].k)&&dir*(a[i].k-a[i-1].k)>0)mm|=32;if((mm&2)&&(mm&8))mm|=64;const hour=new Date((c[i].epoch+60)*1000).getUTCHours();mm|=128<<(Math.floor(hour/8));candidates.push({i,wick,close,mask:mm})}return candidates}
+function optTrades(c,features,cfg,from,to,stake,payout,symbol){const out=[];let next=-Infinity;const bit=1<<optFilters.findIndex(x=>x[0]===cfg.filter);for(const f of features){const i=f.i,side=f[cfg.rule],start=c[i].epoch+60,end=start+cfg.minutes*60;if(side==='ESPERAR'||!(f.mask&bit)||start<from||start<next||end>to||i+cfg.minutes>=c.length)continue;let ok=true;for(let j=1;j<=cfg.minutes;j++)if(c[i+j].epoch!==c[i].epoch+j*60){ok=false;break}if(!ok)continue;const entry=c[i+1].open,exit=c[i+cfg.minutes].close,win=side==='CALL'?exit>entry:exit<entry;out.push({symbol,time:start,end,side,entry,exit,result:entry===exit?'EMPATE':win?'GANADA':'PERDIDA',pl:win?stake*payout/100:-stake});next=end}return out}
+function optMetrics(t,stake,payout){const m=metrics(t.map(x=>({...x,time:x.end})));return {...m,avg:m.n?m.p/m.n:null,p70:m.w*stake*.7-(m.n-m.w)*stake,p95:m.w*stake*.95-(m.n-m.w)*stake,lo:optWilson(m.w,m.n)}}
+function optWilson(w,n){if(!n)return null;const p=w/n,z=1.96;return 100*(p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n)}
+function optWindows(from,to){const a=Math.floor((from+.6*(to-from))/60)*60,b=Math.floor((from+.8*(to-from))/60)*60;return [[from,a],[a,b],[b,to]]}
+function optAggregate(data,cfg,window,stake,payout){return data.flatMap(({id,c,features})=>optTrades(c,features,cfg,...window,stake,payout,id)).sort((a,b)=>a.end-b.end)}
+function optChoose(rows,stake,payout,min=50){return rows.filter(x=>x.train.n>=min&&x.train.avg>0&&x.train.lo>100/(1+payout/100)).sort((a,b)=>b.train.lo-a.train.lo||b.train.avg-a.train.avg||a.cfg.id.localeCompare(b.cfg.id))[0]||null}
+// Exploratory only; all indicators use closed bars. No orders.
+const adaptProfiles=[{id:'original',bb:6,ema:100,k:13,smooth:3,d:3,cci:14},{id:'rapido',bb:5,ema:50,k:9,smooth:3,d:3,cci:10},{id:'lento',bb:10,ema:150,k:21,smooth:3,d:3,cci:20}];
+const adaptFilters=['todos','asia','europa','america','alcista','bajista','lateral','call','put','vol_alta','vol_baja'];
+function adaptBars(c,tf){const step=tf*60,groups=[];let b=null;for(let i=0;i<c.length;i++){const x=c[i],start=Math.floor(x.epoch/step)*step;if(!b||b.epoch!==start)b={epoch:start,open:x.open,high:x.high,low:x.low,close:x.close,n:0,ok:x.epoch===start,last:x.epoch-60};b.ok=b.ok&&x.epoch===b.last+60;b.last=x.epoch;b.n++;b.high=Math.max(b.high,x.high);b.low=Math.min(b.low,x.low);b.close=x.close;if(b.ok&&b.n===tf&&x.epoch+60===start+step)groups.push({...b,i});}return groups}
+function adaptCalc(c,p){let ema=null,seed=0;const out=[];for(let i=0;i<c.length;i++){const x=c[i],prev=ema;if(i<p.ema){seed+=x.close;if(i===p.ema-1)ema=seed/p.ema}else ema+=(x.close-ema)*2/(p.ema+1);let upper=null,lower=null,raw=null,k=null,d=null,cci=null;if(i>=p.bb-1){const a=c.slice(i-p.bb+1,i+1).map(y=>y.close),m=avg(a),s=Math.sqrt(avg(a.map(y=>(y-m)**2)));upper=m+2*s;lower=m-2*s}if(i>=p.k-1){const a=c.slice(i-p.k+1,i+1),hi=Math.max(...a.map(y=>y.high)),lo=Math.min(...a.map(y=>y.low));if(hi>lo)raw=100*(x.close-lo)/(hi-lo)}const kr=[...out.slice(-(p.smooth-1)).map(y=>y.raw),raw];if(kr.length===p.smooth&&kr.every(valid))k=avg(kr);const dr=[...out.slice(-(p.d-1)).map(y=>y.k),k];if(dr.length===p.d&&dr.every(valid))d=avg(dr);if(i>=p.cci-1){const a=c.slice(i-p.cci+1,i+1).map(y=>(y.high+y.low+y.close)/3),m=avg(a),md=avg(a.map(y=>Math.abs(y-m)));if(md>0)cci=(a.at(-1)-m)/(.015*md)}out.push({ema,prev,upper,lower,raw,k,d,cci})}return out}
+function adaptFeatures(c,tf,p,prepared=null){const b=prepared?.b??adaptBars(c,tf),a=prepared?.a??adaptCalc(b,p),w=prepared?.w??wilderFeatures(b),out=[];let sum=0,n=0,run=0;for(let j=0;j<b.length;j++){const x=b[j],f=a[j],atr=w[j].atr,mean=n===60?sum/60:null;if(j&&x.epoch-b[j-1].epoch!==tf*60)run=0;run++;if(atr!==null){sum+=atr;n++}if(j>=60&&w[j-60].atr!==null){sum-=w[j-60].atr;n--}if(j<p.ema||run<Math.max(p.bb,p.k+4,p.cci,28))continue;const wick=signal(x,f,'wick'),close=signal(x,f,'close');if(wick==='ESPERAR'&&close==='ESPERAR')continue;const s=wick==='ESPERAR'?close:wick;const hour=new Date((c[x.i].epoch+60)*1000).getUTCHours();let mask=1|(1<<(1+Math.floor(hour/8)));if(w[j].adx!==null){if(w[j].adx<20)mask|=1<<6;else if(j>=5&&valid(a[j-5].ema)&&f.ema!==a[j-5].ema)mask|=1<<(f.ema>a[j-5].ema?4:5)}mask|=1<<(s==='CALL'?7:8);if(mean!==null&&mean>0&&atr!==null)mask|=1<<(atr>=mean?9:10);out.push({i:x.i,wick,close,mask})}return out}
+function adaptConfigs(){return adaptProfiles.flatMap(p=>[1,5,15].flatMap(tf=>['wick','close'].flatMap(rule=>[3,5,10,15].flatMap(minutes=>adaptFilters.map((filter,bit)=>({id:[p.id,tf,rule,minutes,filter].join('-'),profile:p.id,tf,rule,minutes,filter,bit}))))))}
+function adaptTrades(c,features,cfg,from,to,stake,payout,symbol){let next=-Infinity;const out=[];for(const f of features){const i=f.i,s=f[cfg.rule],start=c[i].epoch+60,end=start+cfg.minutes*60;if(s==='ESPERAR'||!(f.mask&(1<<cfg.bit))||start<from||start<next||end>to||i+cfg.minutes>=c.length)continue;if(c[i+cfg.minutes].epoch!==c[i].epoch+cfg.minutes*60)continue;const entry=c[i+1].open,exit=c[i+cfg.minutes].close,win=s==='CALL'?exit>entry:exit<entry;out.push({symbol,time:start,end,side:s,entry,exit,result:entry===exit?'EMPATE':win?'GANADA':'PERDIDA',pl:win?stake*payout/100:-stake});next=end}return out}
+function adaptWindows(from,to){const cuts=[0,.5,2/3,5/6,1].map(f=>Math.floor((from+f*(to-from))/60)*60);return cuts.slice(1).map((v,i)=>[cuts[i],v])}
+function adaptChoose(rows,payout){return rows.filter(x=>x.train.n>=60&&x.train.p>0&&x.train.lo>100/(1+payout/100)).sort((a,b)=>b.train.lo-a.train.lo||b.train.avg-a.train.avg||a.cfg.id.localeCompare(b.cfg.id))[0]||null}
+const forexWanted=['EUR/USD','EUR/JPY','AUD/USD','EUR/AUD','USD/JPY','AUD/JPY'];
+function chooseAssets(raw){const norm=s=>String(s).replace(/[^a-z0-9]/gi,'').toUpperCase();const list=raw.map(x=>({id:x.underlying_symbol??x.symbol,name:x.underlying_symbol_name??x.display_name??x.symbol})).filter(x=>typeof x.id==='string'&&typeof x.name==='string');return forexWanted.flatMap(name=>{const match=list.find(x=>norm(x.name)===norm(name)||norm(x.id)===norm(name)||norm(x.id)==='FRX'+norm(name));return match?[{...match,name}]:[];});}
+function proWindow(now,boundary){return now-boundary<=25&&now>=boundary;}
+function quotedContract(r){const p=r?.proposal;return !!p&&p.ask_price!==null&&p.payout!==null&&Number.isFinite(Number(p.ask_price))&&Number.isFinite(Number(p.payout))&&Number(p.ask_price)>0&&Number(p.payout)>Number(p.ask_price);}
+function adaptCoverage(c,from,to,report,mode,id=report?.id){let expected=0,received=0;const set=new Set(c.map(x=>x.epoch));for(let t=Math.ceil(from/60)*60;t+60<=to;t+=60){const d=new Date(t*1000),day=d.getUTCDay(),hour=d.getUTCHours();if(day>=1&&day<=5&&hour>=1&&hour<(day===5?20:21)){expected++;if(set.has(t))received++}}const ratio=expected?received/expected:null;const eligible=c.filter(x=>x.epoch>=from&&x.epoch+60<=to);return {expected,received,ratio,missing:expected-received,first:eligible[0]?.epoch,last:eligible.at(-1)?.epoch,n:eligible.length,ok:mode==='real'&&!!report?.complete&&ratio!==null&&ratio>=.98}}
+function adaptVerdict(candidate,parts,cov,partial,mode){if(!candidate)return 'SIN CANDIDATA';if(mode!=='real'||partial||!cov.ok)return 'BLOQUEADA: cobertura/fuente';if(!parts.slice(1).every(m=>m.n>=20&&m.p>0))return 'NO SUPERA VALIDACIÓN';return 'CANDIDATA EXPLORATORIA; requiere datos futuros'}
 
-async function sendTelegram(text) {
-  const token = $('tg-token').value.trim(), chat = $('tg-chat').value.trim();
-  if (!token || !chat) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: chat, text, parse_mode: 'Markdown'})
-    });
-  } catch (e) { log('Error Telegram: ' + e.message); }
-}
 
-let tgDropTimer = null, tgDropSent = false;
-function scheduleDropAlert(channel, reason) {
-  if (tgDropSent || tgDropTimer) return;
-  tgDropTimer = setTimeout(() => {
-    tgDropTimer = null;
-    if (!pubOpen() || !demoOpen()) {
-      tgDropSent = true;
-      sendTelegram(`⚠️ *DESCONEXIÓN PROLONGADA (${channel})*\nMás de 60s sin conexión.\nMotivo: ${reason}\nSigo intentando reconectar…`);
-    }
-  }, 60000);
-}
-
-function clearDropAlert(origen, notifyIfSent = true) {
-  if (tgDropTimer) { clearTimeout(tgDropTimer); tgDropTimer = null; }
-  if (tgDropSent) {
-    tgDropSent = false;
-    if (notifyIfSent) sendTelegram(`✅ *RECONECTADO*\n${origen}\nCompras DEMO reanudadas automáticamente.`);
+// Fixed UTC blocks, exact range, no adjustment, no fabricated bars.
+const HIST_BLOCK=43200;
+function histBlocks(from,to){const a=[];for(let t=Math.floor(from/HIST_BLOCK)*HIST_BLOCK;t<to;t+=HIST_BLOCK)a.push([t,Math.min(t+HIST_BLOCK,to)]);return a}
+function coreMinute(t){const d=new Date(t*1000),day=d.getUTCDay(),h=d.getUTCHours();return day>=1&&day<=5&&h>=1&&h<(day===5?20:21)}
+function histMissing(c,start,end,id){const set=new Set(c.map(x=>x.epoch));let expected=0,missing=0;for(let t=start;t<end;t+=60)if(coreMinute(t)){expected++;if(!set.has(t))missing++}return {expected,missing}}
+function histMerge(a,b,start,end){return normalize([...a,...b],end).filter(x=>x.epoch>=start&&x.epoch+60<=end)}
+function histKey(id,start,end){return 'deriv-public-m1-v1:'+id+':'+start+':'+end}
+function histRequest(id,start,end){return {ticks_history:id,style:'candles',granularity:60,count:1000,start,end:String(end-1)}}
+function histCutoff(server,date){const latest=Math.floor(server/60)*60;if(!date)return latest;const end=Date.parse(date+'T00:00:00Z')/1000+86400;if(!Number.isFinite(end)||end>latest)throw Error('Elige un día UTC ya terminado.');return end}
+async function downloadBlocks({id,from,to,read,write,fetchPage,cancelled=()=>false,progress=()=>{},connected=()=>true}){
+ const blocks=histBlocks(from-3*86400,to), all=[], reports=[];
+ let stopped=false;
+ for(let i=0;i<blocks.length;i++){
+  if(cancelled()||!connected()){stopped=true;break}
+  const [start,end]=blocks[i],key=histKey(id,start,end);let cached=null,storage='',error='',calls=0;
+  try{cached=await read(key)}catch(e){storage='Lectura: '+e.message}
+  let c=histMerge([],Array.isArray(cached?.candles)?cached.candles:[],start,end), got=!!cached?.answered;
+  const initial=c.length;let gap=histMissing(c,start,end,id);
+  // A successfully answered complete core block is reusable, including closed-market blocks.
+  if(!got||gap.missing){
+   for(let attempt=0;attempt<2;attempt++){
+    if(cancelled()||!connected()){stopped=true;break}
+    calls++;progress({i:i+1,total:blocks.length,start,end,phase:attempt?'Recuperando huecos':'Descargando',cached:initial});
+    try{const r=await fetchPage(start,end);if(!Array.isArray(r))throw Error('Respuesta sin arreglo de velas');c=histMerge(c,r,start,end);got=true;error='';gap=histMissing(c,start,end,id)}catch(e){error=e.message;gap=histMissing(c,start,end,id)}
+    try{if(got||c.length)await write(key,{candles:c,answered:got})}catch(e){storage='Escritura: '+e.message}
+    if(got&&!error&&!gap.missing)break;
+    // Stop retrying a failed connection, but preserve all completed blocks.
+    if(!connected()||cancelled()){stopped=true;break}
+   }
   }
+  all.push(c);reports.push({id,start,end,received:c.length,expected:gap.expected,missing:gap.missing,cached:initial,calls,answered:got,error,storage});
+  progress({i:i+1,total:blocks.length,start,end,phase:stopped?'Interrumpido':calls?'Consultado':'Desde caché',cached:initial,received:c.length,missing:gap.missing});
+  if(stopped)break;
+ }
+ const candles=all.flat(), gap=histMissing(candles,Math.ceil(from/60)*60,to,id);
+ const unresolved=reports.filter(x=>x.expected&&(!x.answered||x.error)).length;
+ const warm=candles.filter(x=>x.epoch<from).length;
+ const covered=!stopped&&reports.length===blocks.length&&unresolved===0&&warm>=100&&gap.expected>0&&(gap.expected-gap.missing)/gap.expected>=.98;
+ return {candles,covered,reason:stopped?'Interrumpido; reanuda con las mismas fechas':covered?'':'Cobertura núcleo insuficiente, errores o calentamiento insuficiente',reports,gap,stopped};
 }
 
-$('btn-tg-test').onclick = async () => {
-  $('tg-status').textContent = 'Enviando mensaje de prueba…';
-  await sendTelegram('🤖 *SuperPatrón LIVE V2.7* conectado correctamente a Telegram (sin spam de microcortes).');
-  $('tg-status').textContent = 'Prueba enviada. Revisa tu Telegram.';
-};
 
-// --- WAKE LOCK ---
-let wakeLock = null;
-async function keepAwake(enable) {
-  try {
-    if (enable && 'wakeLock' in navigator && !wakeLock) {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => { wakeLock = null; });
-    } else if (!enable && wakeLock) {
-      await wakeLock.release(); wakeLock = null;
-    }
-  } catch {}
-}
-document.addEventListener('visibilitychange', () => { if (!document.hidden && PUB.running) keepAwake(true); });
+// Fixed exploratory candidate. Public data only. No contract purchase.
+const PRO_CFG=Object.freeze({id:'lento-5-wick-3-vol_baja',profile:'lento',tf:5,rule:'wick',minutes:3,filter:'vol_baja',bit:10});
+const PRO_CUTOFF=Date.UTC(2026,10,29,0)/1000;
+function proSignal(c,boundary,prepared=null){const last=c.at(-1);if(!last||last.epoch+60!==boundary||boundary%300)return null;const f=adaptFeatures(c,5,adaptProfiles.find(p=>p.id==='lento'),prepared).at(-1);return f&&f.i===c.length-1&&f.wick!=='ESPERAR'&&(f.mask&(1<<10))?f.wick:null;}
+function proProposal(symbol,side,minutes=3){return {proposal:1,amount:1,basis:'stake',contract_type:side,currency:'USD',duration:minutes,duration_unit:'m',underlying_symbol:symbol};}
+function proQuote(r,server,boundary){const p=r?.proposal||{},price=Number(p.ask_price),payout=Number(p.payout),spot=Number(p.spot),epoch=Number(p.spot_time);if([p.ask_price,p.payout,p.spot,p.spot_time].some(x=>x===null||x===undefined||x==='')||![price,payout,spot,epoch].every(Number.isFinite)||price<=0||payout<=price||spot<=0||!Number.isInteger(epoch)||epoch<boundary||epoch>server+2||server-epoch>15||server-boundary>30)throw Error('Cotización ausente, antigua o inválida');return {price,payout,spot,epoch,net:100*(payout-price)/price};}
+function proExit(r,target){const times=r?.history?.times,prices=r?.history?.prices;if(!Array.isArray(times)||!Array.isArray(prices)||times.length!==prices.length)throw Error('Historial de ticks inválido');return times.map((t,i)=>({epoch:Number(t),quote:prices[i]===null||prices[i]===''?NaN:Number(prices[i])})).filter(x=>Number.isInteger(x.epoch)&&Number.isFinite(x.quote)&&x.quote>0&&x.epoch>=target&&x.epoch<=target+30).sort((a,b)=>a.epoch-b.epoch)[0]||null;}
+function proSettle(t,x){const result=x.quote===t.entry?'EMPATE':(t.side==='CALL'?x.quote>t.entry:x.quote<t.entry)?'GANADA':'PERDIDA';return {...t,exit:x.quote,exitTime:x.epoch,result,pl:result==='GANADA'?t.payout-t.price:-t.price};}
+function proHistorical(c,from,to,id){const f=adaptFeatures(c,5,adaptProfiles.find(p=>p.id==='lento'));return adaptTrades(c,f,PRO_CFG,from,to,1,85,id);}
 
-// --- WEB WORKER TIMER ---
-const workerBlob = new Blob([`
-  let timer = null;
-  self.onmessage = e => {
-    if (e.data === 'start') {
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => self.postMessage('tick'), 1000);
-    } else if (e.data === 'stop') {
-      clearInterval(timer); timer = null;
-    }
-  };
-`], {type: 'application/javascript'});
-const clockWorker = new Worker(URL.createObjectURL(workerBlob));
-
-// --- MOTOR DE INDICADORES (LENTO M5 + ATR BAJO) ---
-const PROFILE = Object.freeze({bb: 10, ema: 150, k: 21, smooth: 3, d: 3, cci: 20});
-const BASE_VARIANTS = {
-  A: {onlyCall: false, session: false},
-  B: {onlyCall: true, session: false},
-  C: {onlyCall: false, session: true},
-  D: {onlyCall: true, session: true}
-};
-const FILTER_NAMES = ['Pendiente EMA', 'Precio vs EMA', 'Color vela', 'Perforación BB', 'Estocástico K/D', 'CCI', 'ATR bajo'];
-
-function normalize(rows, now) {
-  const map = new Map();
-  for (const x of rows) {
-    if (['epoch', 'open', 'high', 'low', 'close'].some(k => x[k] == null || x[k] === '')) continue;
-    const a = {epoch: Number(x.epoch), open: Number(x.open), high: Number(x.high), low: Number(x.low), close: Number(x.close)};
-    if (Object.values(a).every(valid) && a.epoch % 60 === 0 && a.epoch + 60 <= now && a.low <= Math.min(a.open, a.close) && a.high >= Math.max(a.open, a.close)) {
-      map.set(a.epoch, a);
-    }
-  }
-  return [...map.values()].sort((a, b) => a.epoch - b.epoch);
-}
-
-function adaptBars(c, tf = 5) {
-  const step = tf * 60, groups = [];
-  let b = null;
-  for (let i = 0; i < c.length; i++) {
-    const x = c[i], start = Math.floor(x.epoch / step) * step;
-    if (!b || b.epoch !== start) b = {epoch: start, open: x.open, high: x.high, low: x.low, close: x.close, n: 0, ok: x.epoch === start, last: x.epoch - 60};
-    b.ok = b.ok && x.epoch === b.last + 60;
-    b.last = x.epoch; b.n++;
-    b.high = Math.max(b.high, x.high); b.low = Math.min(b.low, x.low); b.close = x.close;
-    if (b.ok && b.n === tf && x.epoch + 60 === start + step) groups.push({...b, i});
-  }
-  return groups;
-}
-
-function wilderATR(c, n = 14) {
-  let tr = 0;
-  return c.map((v, i) => {
-    if (!i) return null;
-    const p = c[i - 1];
-    const t = Math.max(v.high - v.low, Math.abs(v.high - p.close), Math.abs(v.low - p.close));
-    if (i <= n) tr += t; else tr = tr - tr / n + t;
-    return i < n ? null : tr / n;
-  });
-}
-
-function adaptCalc(c, p) {
-  let ema = null, seed = 0;
-  const out = [];
-  for (let i = 0; i < c.length; i++) {
-    const x = c[i], prev = ema;
-    if (i < p.ema) { seed += x.close; if (i === p.ema - 1) ema = seed / p.ema; }
-    else ema += (x.close - ema) * 2 / (p.ema + 1);
-    let upper = null, lower = null, raw = null, k = null, d = null, cci = null;
-    if (i >= p.bb - 1) {
-      const a = c.slice(i - p.bb + 1, i + 1).map(y => y.close), m = avg(a), s = Math.sqrt(avg(a.map(y => (y - m) ** 2)));
-      upper = m + 2 * s; lower = m - 2 * s;
-    }
-    if (i >= p.k - 1) {
-      const a = c.slice(i - p.k + 1, i + 1), hi = Math.max(...a.map(y => y.high)), lo = Math.min(...a.map(y => y.low));
-      if (hi > lo) raw = 100 * (x.close - lo) / (hi - lo);
-    }
-    const kr = [...out.slice(-(p.smooth - 1)).map(y => y.raw), raw];
-    if (kr.length === p.smooth && kr.every(valid)) k = avg(kr);
-    const dr = [...out.slice(-(p.d - 1)).map(y => y.k), k];
-    if (dr.length === p.d && dr.every(valid)) d = avg(dr);
-    if (i >= p.cci - 1) {
-      const a = c.slice(i - p.cci + 1, i + 1).map(y => (y.high + y.low + y.close) / 3), m = avg(a), md = avg(a.map(y => Math.abs(y - m)));
-      if (md > 0) cci = (a.at(-1) - m) / (0.015 * md);
-    }
-    out.push({ema, prev, upper, lower, raw, k, d, cci});
-  }
-  return out;
-}
-
-function evaluateM5(candlesM1, boundary) {
-  const b = adaptBars(candlesM1, 5);
-  const j = b.length - 1, x = b[j];
-  if (!x || x.epoch + 300 !== boundary) return {ready: false, side: null, reason: 'Esperando vela M5 completa', call: [], put: []};
-  let run = 1;
-  for (let i = j; i > 0 && b[i].epoch - b[i - 1].epoch === 300; i--) run++;
-  const f = adaptCalc(b, PROFILE)[j];
-  const atrs = wilderATR(b, 14);
-  const atr = atrs[j], prev60 = atrs.slice(Math.max(0, j - 60), j);
-  const mean = prev60.length === 60 && prev60.every(valid) ? avg(prev60) : null;
-  const ready = j >= PROFILE.ema && run >= 28 && [f.ema, f.prev, f.upper, f.lower, f.k, f.d, f.cci].every(valid) && valid(atr) && valid(mean) && mean > 0;
-  if (!ready) return {ready: false, side: null, reason: `Calentamiento: ${b.length}/151 M5 (${run}/28 consec.)`, call: [], put: []};
-
-  const atrLow = atr < mean;
-  const call = [f.ema > f.prev, x.close > f.ema, x.close < x.open, x.low < f.lower, f.k <= 20 && f.d <= 20, f.cci <= -100, atrLow];
-  const put  = [f.ema < f.prev, x.close < f.ema, x.close > x.open, x.high > f.upper, f.k >= 80 && f.d >= 80, f.cci >= 100, atrLow];
-  const side = call.every(Boolean) ? 'CALL' : put.every(Boolean) ? 'PUT' : null;
-  return {ready: true, side, call, put, reason: ''};
-}
-
-// --- CANAL PÚBLICO DERIV (PING CADA 25s + RECONEXIÓN ILIMITADA) ---
-const PUB_URL = 'wss://api.derivws.com/trading/v1/options/ws/public';
-const PUB = {ws: null, req: 0, pending: new Map(), wanted: false, running: false, busy: false, symbol: null, bars: [], lastBoundary: 0, attempt: 0, retry: null, offset: 0, lastSync: 0};
-
-function pubOpen() { return PUB.ws?.readyState === WebSocket.OPEN; }
-function pubReq(body) {
-  return new Promise((resolve, reject) => {
-    if (!pubOpen()) return reject(Error('Sin conexión pública'));
-    const req_id = ++PUB.req;
-    const to = setTimeout(() => { PUB.pending.delete(req_id); reject(Error('Timeout público')); }, 15000);
-    PUB.pending.set(req_id, {resolve, reject, to});
-    PUB.ws.send(JSON.stringify({...body, req_id}));
-  });
-}
-
-async function syncPubClock() {
-  const t = Number((await pubReq({time: 1})).time);
-  PUB.offset = t - Math.floor(Date.now() / 1000);
-  PUB.lastSync = Date.now();
-  return t;
-}
-
-async function pubConnect() {
-  if (PUB.ws || !PUB.wanted) return;
-  $('pub-status').textContent = 'Conectando a datos públicos Deriv…';
-  try {
-    const ws = new WebSocket(PUB_URL);
-    PUB.ws = ws;
-    await new Promise((res, rej) => {
-      const t = setTimeout(() => rej(Error('Timeout apertura público')), 15000);
-      ws.onopen = () => { clearTimeout(t); res(); };
-      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('Error WebSocket público')); };
-    });
-    ws.onmessage = e => {
-      let r; try { r = JSON.parse(e.data); } catch { return; }
-      const p = PUB.pending.get(r.req_id); if (!p) return;
-      PUB.pending.delete(r.req_id); clearTimeout(p.to);
-      r.error ? p.reject(Error(r.error.message || r.error.code)) : p.resolve(r);
-    };
-    ws.onclose = e => pubDrop(`Conexión pública cerrada (código ${e.code})`);
-    ws.onerror = () => pubDrop('Error transporte público');
-
-    const syms = await pubReq({active_symbols: 'brief'});
-    const match = (syms.active_symbols || []).find(x => /FRXEURJPY|EUR\/JPY/i.test(x.symbol || x.underlying_symbol || x.display_name || ''));
-    if (!match) throw Error('EUR/JPY no disponible en catálogo Deriv');
-    PUB.symbol = match.underlying_symbol || match.symbol;
-    PUB.attempt = 0; PUB.running = true;
-
-    const now = await syncPubClock();
-    const hist = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 2500, end: 'latest'});
-    PUB.bars = normalize(hist.candles || [], now);
-    log(`Público conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 cargadas.`);
-    $('pub-status').textContent = `Conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 en memoria.`;
-    clockWorker.postMessage('start');
-    keepAwake(true);
-    tryAutoResume('Radar público reconectado.');
-    updateUI();
-  } catch (e) {
-    pubDrop(e.message);
-  }
-}
-
-function pubDrop(reason) {
-  if (PUB.ws) { try { PUB.ws.close(); } catch {} PUB.ws = null; }
-  for (const p of PUB.pending.values()) { clearTimeout(p.to); p.reject(Error(reason)); }
-  PUB.pending.clear();
-  PUB.running = false;
-  clockWorker.postMessage('stop');
-  if (DEMO.armed) {
-    DEMO.wasArmed = true;
-    demoStop('Radar público desconectado. Compras en espera de reconexión.', false);
-    scheduleDropAlert('RADAR PÚBLICO', reason);
-  }
-  $('pub-status').textContent = reason + (PUB.wanted ? ' · Reconectando…' : '');
-  log('[PÚBLICO] ' + reason);
-  updateUI();
-  if (PUB.wanted && !PUB.retry) {
-    const wait = Math.min(30000, 2000 * 2 ** Math.min(PUB.attempt++, 4));
-    PUB.retry = setTimeout(() => { PUB.retry = null; pubConnect(); }, wait);
-  }
-}
-
-clockWorker.onmessage = async () => {
-  if (!PUB.running || PUB.busy || !pubOpen()) return;
-  const now = Math.floor(Date.now() / 1000) + PUB.offset;
-  const boundary = Math.floor(now / 300) * 300;
-  const phase = now - boundary;
-  $('live-clock').textContent = `Reloj Deriv: ${utc(now)} UTC · Fase M5: ${phase}s · Velas M1: ${PUB.bars.length}`;
-
-  const needsSync = Date.now() - PUB.lastSync >= 25000;
-  const needsEval = phase >= 2 && phase <= 25 && boundary > PUB.lastBoundary;
-  if (!needsSync && !needsEval) return;
-
-  PUB.busy = true;
-  try {
-    if (needsSync) await syncPubClock();
-    if (needsEval) {
-      const serverNow = Math.floor(Date.now() / 1000) + PUB.offset;
-      const r = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 15, end: 'latest'});
-      PUB.bars = normalize([...PUB.bars, ...(r.candles || [])], serverNow).slice(-2500);
-      const validBars = PUB.bars.filter(x => x.epoch + 60 <= boundary);
-      if (validBars.at(-1)?.epoch + 60 === boundary) {
-        PUB.lastBoundary = boundary;
-        const d = evaluateM5(validBars, boundary);
-        const failTxt = v => FILTER_NAMES.filter((_, i) => !v[i]).join(', ') || 'OK';
-        $('diag-row').innerHTML = `<tr><td>EUR/JPY</td><td>${utc(boundary)}</td><td>${d.call.filter(Boolean).length}/7</td><td>${d.put.filter(Boolean).length}/7</td><td style="white-space:normal">${d.ready ? (d.side ? `<b class="${d.side==='CALL'?'green':'red'}">SEÑAL ${d.side}</b>` : `CALL falta: ${failTxt(d.call)} | PUT falta: ${failTxt(d.put)}`) : esc(d.reason)}</td></tr>`;
-        if (d.ready && d.side) {
-          log(`SEÑAL M5 DETECTADA: ${d.side} en ${utc(boundary)} UTC`);
-          void demoSignal(PUB.symbol, boundary, d.side);
-        }
-      }
-    }
-  } catch (e) {
-    log('[PÚBLICO] Error ciclo M5: ' + e.message);
-    if (/Timeout|Sin conexión/i.test(e.message)) pubDrop(e.message);
-  } finally {
-    PUB.busy = false;
-  }
-};
-
-// --- CANAL DEMO DERIV (API OFICIAL OTP + RECONEXIÓN ILIMITADA) ---
-const DEMO = {ws: null, req: 0, pending: new Map(), account: '', key: '', rows: [], armed: false, wasArmed: false, busy: false, balance: null, release: null, beat: null, secret: null, retry: null, attempt: 0, lastPing: 0};
-const demoOpen = () => DEMO.ws?.readyState === WebSocket.OPEN;
-const demoUnknown = () => DEMO.rows.some(r => ['ENVIANDO', 'INCIERTA'].includes(r.status));
-const demoPending = () => DEMO.rows.find(r => r.status === 'ABIERTA');
-
-function demoSave() { try { localStorage.setItem(DEMO.key, JSON.stringify(DEMO.rows)); return true; } catch { return false; } }
-
-function tryAutoResume(origen) {
-  if (DEMO.wasArmed && !DEMO.armed && $('chk-autoresume').checked && demoOpen() && pubOpen() && !demoUnknown() && $('chk-eligible').checked) {
-    DEMO.armed = true;
-    DEMO.wasArmed = false;
-    $('demo-status').textContent = `${origen} Compras DEMO reanudadas automáticamente.`;
-    log(`[AUTO] ${origen} Compras DEMO reanudadas.`);
-    clearDropAlert(origen, true);
-    updateUI();
-  }
-}
-
-function demoReq(body) {
-  return new Promise((resolve, reject) => {
-    if (!demoOpen()) return reject(Error('Canal DEMO cerrado'));
-    const req_id = ++DEMO.req;
-    const to = setTimeout(() => { DEMO.pending.delete(req_id); reject(Error('Timeout DEMO')); }, 15000);
-    DEMO.pending.set(req_id, {resolve, reject, to});
-    DEMO.ws.send(JSON.stringify({...body, req_id}));
-  });
-}
-
-function demoStop(msg, clearIntent = true) {
-  DEMO.armed = false;
-  if (clearIntent) { DEMO.wasArmed = false; clearDropAlert('', false); }
-  if (msg) { $('demo-status').textContent = msg; log('[DEMO] ' + msg); }
-  updateUI();
-}
-
-function demoDrop(msg, recover = false) {
-  if (!recover) { clearTimeout(DEMO.retry); DEMO.retry = null; DEMO.secret = null; DEMO.attempt = 0; DEMO.wasArmed = false; }
-  const wasActive = DEMO.armed;
-  if (wasActive && recover) DEMO.wasArmed = true;
-  demoStop(msg, !recover);
-  clearInterval(DEMO.beat); DEMO.beat = null;
-  if (DEMO.ws) { try { DEMO.ws.close(); } catch {} DEMO.ws = null; }
-  for (const p of DEMO.pending.values()) { clearTimeout(p.to); p.reject(Error(msg)); }
-  DEMO.pending.clear();
-  if (DEMO.release) { DEMO.release(); DEMO.release = null; }
-  DEMO.balance = null;
-  if (wasActive) {
-    if (recover && $('chk-auto').checked) {
-      scheduleDropAlert('CANAL DEMO', msg);
-    } else {
-      sendTelegram(`⚠️ *DESCONEXIÓN DEMO*\n${msg}\nRequiere reconexión manual.`);
-    }
-  }
-  updateUI();
-  if (recover && DEMO.secret && $('chk-auto').checked && $('chk-eligible').checked && !demoUnknown() && !DEMO.retry) {
-    const wait = Math.min(30000, 3000 * 2 ** Math.min(DEMO.attempt++, 3));
-    $('demo-status').textContent = `${msg} · Reintentando en ${wait / 1000}s…`;
-    DEMO.retry = setTimeout(() => { DEMO.retry = null; demoConnect(DEMO.secret); }, wait);
-  }
-}
-
-async function demoConnect(rec = null) {
-  if (DEMO.ws || DEMO.busy) return;
-  const app = rec ? rec.app : $('appid').value.trim();
-  const reqId = rec ? rec.id : $('demoid').value.trim();
-  let token = rec ? rec.token : $('pat').value.trim();
-  if (!rec) $('pat').value = '';
-  try {
-    if (!$('chk-eligible').checked) throw Error('Marca la casilla de autorización de residencia.');
-    if (!app || !token) throw Error('Ingresa App ID y Token PAT.');
-    $('demo-status').textContent = rec ? 'Reconectando cuenta DEMO…' : 'Buscando cuenta DEMO USD…';
-
-    const accResp = await fetch('https://api.derivws.com/trading/v1/options/accounts', {
-      headers: {Authorization: 'Bearer ' + token, 'Deriv-App-ID': app}
-    });
-    if (!accResp.ok) throw Error(`Error cuentas HTTP ${accResp.status}`);
-    const accData = (await accResp.json()).data || [];
-    const demos = accData.filter(a => a.account_type === 'demo' && a.status === 'active' && a.currency === 'USD').map(a => a.account_id);
-    if (!demos.length) throw Error('No se encontró cuenta DEMO USD activa.');
-    const id = reqId ? (demos.includes(reqId) ? reqId : (() => { throw Error('ID DEMO no válido'); })()) : demos[0];
-    $('demoid').value = id;
-
-    if (navigator.locks) {
-      await new Promise((res, rej) => {
-        navigator.locks.request('sp25-demo-' + id, {ifAvailable: true}, lock => {
-          if (!lock) return rej(Error('Esta cuenta DEMO ya está abierta en otra pestaña.'));
-          return new Promise(rel => { DEMO.release = rel; res(); });
-        }).catch(rej);
-      });
-    }
-
-    DEMO.account = id;
-    DEMO.key = 'superpatron-v25-demo-' + id;
-    DEMO.rows = JSON.parse(localStorage.getItem(DEMO.key) || '[]');
-
-    const otpResp = await fetch(`https://api.derivws.com/trading/v1/options/accounts/${encodeURIComponent(id)}/otp`, {
-      method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Deriv-App-ID': app}
-    });
-    if (!otpResp.ok) throw Error(`Error OTP HTTP ${otpResp.status}`);
-    const wsUrl = (await otpResp.json()).data?.url;
-    const u = new URL(wsUrl);
-    if (u.pathname !== '/trading/v1/options/ws/demo') throw Error('URL bloqueada: no es canal DEMO.');
-
-    const ws = new WebSocket(wsUrl);
-    DEMO.ws = ws;
-    await new Promise((res, rej) => {
-      const t = setTimeout(() => rej(Error('Timeout canal DEMO')), 15000);
-      ws.onopen = () => { clearTimeout(t); res(); };
-      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('No abrió canal DEMO')); };
-    });
-    ws.onmessage = e => {
-      let r; try { r = JSON.parse(e.data); } catch { return; }
-      const p = DEMO.pending.get(r.req_id); if (!p) return;
-      DEMO.pending.delete(r.req_id); clearTimeout(p.to);
-      r.error ? p.reject(Error(r.error.message || r.error.code)) : p.resolve(r);
-    };
-    ws.onclose = e => demoDrop(`Canal DEMO cerrado (código ${e.code})`, true);
-    ws.onerror = () => demoDrop('Error transporte DEMO', true);
-
-    const bal = (await demoReq({balance: 1})).balance;
-    DEMO.balance = Number(bal.balance);
-    if ($('chk-auto').checked) { DEMO.secret = {app, token, id}; DEMO.attempt = 0; }
-    token = '';
-    DEMO.lastPing = Date.now();
-    DEMO.beat = setInterval(demoMonitor, 5000);
-    $('demo-status').textContent = `Conectado a DEMO (${id}) · Saldo: $${DEMO.balance.toFixed(2)}.`;
-    log(`[DEMO] Conectado: ${id} ($${DEMO.balance.toFixed(2)})`);
-    tryAutoResume('Sesión DEMO reconectada.');
-    updateUI();
-  } catch (e) {
-    token = '';
-    const canRetry = !!rec && !/HTTP 401|HTTP 403|otra pestaña|no válido/.test(e.message);
-    demoDrop(e.message, canRetry);
-  }
-}
-
-async function demoMonitor() {
-  if (!demoOpen() || DEMO.busy) return;
-  try {
-    const open = demoPending();
-    if (open) {
-      const poc = (await demoReq({proposal_open_contract: 1, contract_id: open.contract})).proposal_open_contract;
-      if (poc && Number(poc.is_sold) === 1) {
-        open.status = 'CERRADA';
-        open.profit = Number(poc.profit);
-        open.closed = Number(poc.sell_time || Date.now() / 1000);
-        open.note = 'Confirmada por Deriv';
-        demoSave();
-        DEMO.balance = Number((await demoReq({balance: 1})).balance.balance);
-        const emoji = open.profit > 0 ? '✅ GANADA' : '❌ PERDIDA';
-        log(`[DEMO] Cierre #${open.contract}: ${emoji} (${money(open.profit)})`);
-        sendTelegram(`🏁 *CIERRE EUR/JPY (${open.side})*\n• Resultado: *${emoji}*\n• P/L: *${money(open.profit)}*\n• Saldo DEMO: *$${DEMO.balance.toFixed(2)}*`);
-        updateUI();
-      }
-      DEMO.lastPing = Date.now();
-    } else if (Date.now() - DEMO.lastPing >= 20000) {
-      await demoReq({ping: 1});
-      DEMO.lastPing = Date.now();
-    }
-  } catch (e) {
-    demoDrop('Fallo monitor DEMO: ' + e.message, true);
-  }
-}
-
-async function demoSignal(symbol, boundary, side) {
-  if (!DEMO.armed || DEMO.busy || !demoOpen() || demoUnknown() || demoPending()) return;
-  if (DEMO.rows.some(r => r.boundary === boundary)) return;
-
-  const vKey = $('variant').value, v = BASE_VARIANTS[vKey];
-  const hour = new Date(boundary * 1000).getUTCHours();
-  if (v.session && (hour < 8 || hour >= 16)) return log(`Señal ${side} filtrada (fuera de 08–16 UTC).`);
-  if (v.onlyCall && side !== 'CALL') return log(`Señal PUT filtrada (Variante ${vKey} solo CALL).`);
-
-  const today = new Date().toISOString().slice(0, 10);
-  const todayRows = DEMO.rows.filter(r => new Date(r.boundary * 1000).toISOString().slice(0, 10) === today);
-  const todayPnl = todayRows.filter(r => r.status === 'CERRADA').reduce((s, r) => s + r.profit, 0);
-  if (todayRows.length >= 10 || todayPnl - 1 < -5) {
-    demoStop('Límite diario alcanzado (10 compras o -$5 UTC).', true);
-    sendTelegram('🛑 *LÍMITE DIARIO ALCANZADO*. Compras DEMO detenidas por hoy.');
-    return;
-  }
-
-  DEMO.busy = true;
-  let row = null;
-  try {
-    const q = await demoReq({proposal: 1, amount: 1, basis: 'stake', contract_type: side, currency: 'USD', duration: 3, duration_unit: 'm', underlying_symbol: symbol});
-    const p = q.proposal;
-    const price = Number(p.ask_price), payout = Number(p.payout);
-    const netPct = 100 * (payout - price) / price;
-    const minPay = Number($('min-payout').value) || 75;
-
-    if (netPct < minPay) {
-      log(`Señal ${side} descartada: Payout ${netPct.toFixed(1)}% < mínimo ${minPay}%.`);
-      return;
-    }
-
-    row = {boundary, variant: vKey, side, net: netPct.toFixed(1) + '%', status: 'ENVIANDO', note: 'Enviando orden…'};
-    DEMO.rows.push(row); demoSave(); updateUI();
-
-    const b = (await demoReq({buy: String(p.id), price: 1})).buy;
-    row.contract = String(b.contract_id);
-    row.status = 'ABIERTA';
-    row.note = 'Confirmada';
-    demoSave();
-    log(`[DEMO] COMPRA #${row.contract} | ${side} | Payout ${row.net}`);
-    sendTelegram(`🚀 *NUEVA OPERACIÓN DEMO*\n• Par: *EUR/JPY* (M5)\n• Dirección: *${side}* (Var. ${vKey})\n• Expiración: *3 min*\n• Importe: *$1.00* (Payout ${row.net})`);
-  } catch (e) {
-    if (row && row.status === 'ENVIANDO') { row.status = 'INCIERTA'; row.note = e.message; demoSave(); }
-    demoStop('Error en compra: ' + e.message, true);
-  } finally {
-    DEMO.busy = false; updateUI();
-  }
-}
-
-function updateUI() {
-  const closed = DEMO.rows.filter(r => r.status === 'CERRADA');
-  const today = new Date().toISOString().slice(0, 10);
-  const daily = closed.filter(r => new Date(r.closed * 1000).toISOString().slice(0, 10) === today).reduce((s, r) => s + r.profit, 0);
-  const w = closed.filter(r => r.profit > 0).length, l = closed.filter(r => r.profit <= 0).length;
-
-  $('st-bal').textContent = DEMO.balance === null ? '—' : '$' + DEMO.balance.toFixed(2);
-  $('st-pnl').textContent = money(daily);
-  $('st-pnl').className = daily >= 0 ? 'green' : 'red';
-  $('st-wl').textContent = `${w} / ${l}`;
-  $('st-armed').textContent = DEMO.armed ? 'ACTIVAS' : (DEMO.wasArmed ? 'RECONECTANDO…' : 'DETENIDAS');
-  $('st-armed').className = DEMO.armed ? 'green' : 'warn';
-
-  $('btn-pub-conn').disabled = PUB.wanted || pubOpen();
-  $('btn-pub-disc').disabled = !PUB.wanted && !pubOpen();
-  $('btn-demo-conn').disabled = !!DEMO.ws || DEMO.busy;
-  $('btn-demo-disc').disabled = !DEMO.ws && !DEMO.retry;
-  $('btn-arm').disabled = !demoOpen() || !pubOpen() || DEMO.armed || DEMO.busy || demoUnknown() || !$('chk-eligible').checked;
-  $('btn-stop').disabled = !DEMO.armed && !DEMO.wasArmed;
-  $('variant').disabled = DEMO.armed;
-
-  $('demo-rows').innerHTML = DEMO.rows.slice(-40).reverse().map(r => `
-    <tr>
-      <td>${utc(r.boundary)}</td><td>${esc(r.variant)}</td><td class="${r.side==='CALL'?'green':'red'}">${esc(r.side)}</td>
-      <td>${esc(r.net||'—')}</td><td>${esc(r.contract||'—')}</td><td>${esc(r.status)}</td>
-      <td class="${r.profit>0?'green':r.profit<0?'red':''}">${r.profit==null?'—':money(r.profit)}</td><td>${esc(r.note)}</td>
-    </tr>`).join('') || '<tr><td colspan="8" class="note">Sin operaciones registradas.</td></tr>';
-}
-
-// --- RECONEXIÓN INMEDIATA AL VOLVER INTERNET ---
-window.addEventListener('online', () => {
-  log('Internet restaurado. Verificando conexiones…');
-  if (PUB.wanted && !pubOpen()) { clearTimeout(PUB.retry); PUB.retry = null; PUB.attempt = 0; pubConnect(); }
-  if (DEMO.secret && !demoOpen() && $('chk-auto').checked) { clearTimeout(DEMO.retry); DEMO.retry = null; DEMO.attempt = 0; demoConnect(DEMO.secret); }
-});
-
-// --- BOTONES ---
-$('btn-pub-conn').onclick = () => { PUB.wanted = true; PUB.attempt = 0; pubConnect(); };
-$('btn-pub-disc').onclick = () => { PUB.wanted = false; clearTimeout(PUB.retry); PUB.retry = null; clearDropAlert('', false); pubDrop('Desconectado por usuario'); keepAwake(false); };
-$('btn-demo-conn').onclick = () => demoConnect();
-$('btn-demo-disc').onclick = () => demoDrop('Desconectado manualmente', false);
-$('btn-arm').onclick = () => { if (confirm('¿Habilitar compras DEMO de $1 en EUR/JPY?')) { DEMO.armed = true; DEMO.wasArmed = false; $('demo-status').textContent = 'Compras DEMO ACTIVAS esperando señal M5.'; log('Compras DEMO habilitadas.'); updateUI(); } };
-$('btn-stop').onclick = () => demoStop('Compras detenidas manualmente.', true);
-$('btn-csv').onclick = () => {
-  const lines = ['senal_utc,variante,direccion,payout,contrato,estado,profit_usd,nota', ...DEMO.rows.map(r => [utc(r.boundary), r.variant, r.side, r.net, r.contract, r.status, r.profit, r.note].map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(','))];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = 'superpatron_live_demo.csv'; a.click();
-};
-$('btn-log').onclick = () => {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([logs.join('\n') || 'Sin eventos'], {type: 'text/plain'})); a.download = 'superpatron_log.txt'; a.click();
-};
-window.addEventListener('pagehide', () => { keepAwake(false); if (DEMO.ws) DEMO.ws.close(); if (PUB.ws) PUB.ws.close(); });
-updateUI();
 </script>
-</body>
-</html>
+<script>
+const MARKET = "forex";
+const $=id=>document.getElementById(id), state={ws:null,pending:new Map(),req:0,assets:[],data:new Map(),diagnostics:new Map(),trades:[],timer:null,busy:false,mode:null,tradeSource:null,comparison:null,cancel:false};const endpoint='wss://api.derivws.com/trading/v1/options/ws/public';const wanted=()=>forexWanted;const fmt=(v,n=5)=>valid(v)?v.toFixed(n):'—';const utc=t=>new Date(t*1000).toISOString().replace('T',' ').slice(0,16);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(s){$('status').textContent=s}function selected(){return [...$('markets').querySelectorAll('input:checked')].map(x=>x.value)}function settings(){const stake=Number($('stake').value),payout=Number($('payout').value);if(!(stake>0&&stake<=100&&payout>=1&&payout<=100))throw Error('Importe o pago supuesto fuera de rango.');return {stake,payout,variant:$('variant').value,count:$('count').value.startsWith('d')?5000:Number($('count').value),days:$('count').value.startsWith('d')?Number($('count').value.slice(1)):0}}
+function controls(){const ready=!!state.mode&&!state.busy&&!optBusy;for(const id of ['connect','sample','variant','stake','payout','count','histend'])$(id).disabled=state.busy||optBusy||!!state.timer; $('backtest').disabled=!ready||!!state.timer;$('histretry').disabled=!ready||!!state.timer||state.mode!=='real'||!$('count').value.startsWith('d');$('live').disabled=!ready||state.mode!=='real'||!!state.timer;$('stop').disabled=!state.timer;$('export').disabled=!state.comparison;$('cancel').disabled=!state.busy||!state.historical;$('restore').disabled=state.busy||optBusy||!!state.timer;$('optgo').disabled=!optSnapshot||optSnapshot.partial||optBusy||state.busy||!!state.timer;$('adaptgo').disabled=$('optgo').disabled;$('rawcsv').disabled=!optSnapshot||optBusy||state.busy||!!state.timer;for(const e of $('markets').querySelectorAll('input'))e.disabled=state.busy||optBusy||!!state.timer}
+function list(){ $('markets').innerHTML=state.assets.map(x=>`<label><input type="checkbox" value="${esc(x.id)}" checked> ${esc(x.name)}</label>`).join(''); controls() }
+function reset(){netCancel();optReset();clearInterval(state.timer);state.timer=null;state.mode=null;state.data.clear();state.diagnostics.clear();state.trades=[];state.tradeSource=null;state.comparison=null;state.assets=[];renderComparison();if(state.ws){const old=state.ws;state.ws=null;old.close()}for(const p of state.pending.values()){clearTimeout(p.to);p.reject(Error('Conexión reiniciada'))}state.pending.clear();list();render();summary()}
+// V1.0: transporte recuperable, independiente de las reglas de señales.
+let netWanted=false,netConnecting=false,netRetry=null,netBeat=null,netAttempt=0,netResumePro=false,netLost=0,netRecoveries=0,netLast=0,netHistory=[];
+function netLog(text){netHistory.push(new Date().toISOString()+' · '+text);if(netHistory.length>500)netHistory.shift();$('netlog').textContent=netHistory.slice(-6).join('\n');}
+function netUI(text){$('netstatus').textContent=text+' · Reconexiones: '+netRecoveries;}
+function netOpen(){return state.mode==='real'&&state.ws?.readyState===WebSocket.OPEN;}
+function netSchedule(){if(!netWanted||netRetry!==null||netConnecting)return;const delay=Math.min(60000,2000*2**Math.min(netAttempt++,5));netUI('Sin conexión · reintento en '+delay/1000+' s');netRetry=setTimeout(()=>{netRetry=null;netTry()},delay);}
+function netDrop(ws,detail){if(state.ws!==ws)return;state.ws=null;state.mode=null;netLast=0;clearInterval(netBeat);netBeat=null;for(const p of state.pending.values()){clearTimeout(p.to);p.reject(Error(detail));}state.pending.clear();if(state.busy)state.cancel=true;netLost=Date.now();netLog(detail);if(proRunning){netResumePro=true;proStop('Conexión interrumpida: '+detail);if(!proStorage)netResumePro=false;}render();status(detail+' · '+(netWanted?'reconexión automática':'conexión detenida'));netUI('Desconectado');controls();try{ws.close()}catch{}netSchedule();}
+function connect(){return new Promise((resolve,reject)=>{const ws=new WebSocket(endpoint);state.ws=ws;let opened=false;const to=setTimeout(()=>{reject(Error('Tiempo de apertura agotado'));netDrop(ws,'Tiempo de apertura agotado (12 s)');},12000);ws.onopen=()=>{clearTimeout(to);if(state.ws!==ws||!netWanted){reject(Error('Conexión cancelada'));ws.close();return;}opened=true;resolve();};ws.onerror=()=>{if(state.ws!==ws)return;if(!opened)reject(Error('Falló apertura WebSocket'));netDrop(ws,'Error de transporte WebSocket');};ws.onclose=e=>{clearTimeout(to);const detail='WebSocket cerrado · código '+e.code+(e.reason?' · '+e.reason:'');if(!opened)reject(Error(detail));netDrop(ws,detail);};ws.onmessage=e=>{if(state.ws!==ws)return;let r;try{r=JSON.parse(e.data)}catch{return}const p=state.pending.get(r.req_id);if(!p)return;state.pending.delete(r.req_id);clearTimeout(p.to);r.error?p.reject(Error(r.error.message||r.error.code)):p.resolve(r);};});}
+async function netTry(){if(!netWanted||netConnecting||netOpen())return;if(state.busy||optBusy||proWorking||proChecking){netSchedule();return;}netConnecting=true;controls();netUI('Conectando a Deriv…');let ws=null;try{await connect();ws=state.ws;const p=await request({ping:1});if(p.ping!=='pong'&&p.msg_type!=='ping')throw Error('Ping inesperado');const now=await serverTime();if(!netWanted||state.ws!==ws||ws.readyState!==WebSocket.OPEN)throw Error('Conexión interrumpida');if(!state.assets.length){const r=await request({active_symbols:'brief'});if(!netWanted||state.ws!==ws)throw Error('Conexión interrumpida');if(!Array.isArray(r.active_symbols))throw Error('Catálogo inesperado');state.assets=chooseAssets(r.active_symbols,MARKET);if(!state.assets.length)throw Error('No hay activos del mercado');list();}state.mode='real';netAttempt=0;netLast=now;const recovering=!!netLost;if(recovering){netRecoveries++;netLog('Reconectado · interrupción de '+Math.round((Date.now()-netLost)/1000)+' s');netLost=0;}else netLog('Conexión pública verificada');netUI('Conectado · última comprobación '+utc(now)+' UTC');status('Conectado a datos públicos · '+state.assets.length+' activos. '+(state.timer?'Radar general reanudado.':'Selecciona Evaluar histórico o Iniciar radar.'));netBeat=setInterval(netHeartbeat,30000);if(netResumePro){netResumePro=false;if(proStorage&&proId&&!state.timer){proStart=now;proGeneration++;proRunning=true;proLastStatus='reanudado; esperando nuevo cierre';proLog('RECONEXIÓN','Nueva ventana prospectiva; sin entradas retroactivas',now);if(proRunning)proPoll();}}else if(state.timer)update(false);}catch(e){if(state.ws)netDrop(state.ws,'Conexión no disponible: '+e.message);else netLog('Intento fallido: '+e.message);}finally{netConnecting=false;controls();if(netWanted&&!netOpen())netSchedule();}}
+let netPinging=false;
+async function netHeartbeat(){if(!netWanted||!netOpen()||netPinging)return;netPinging=true;const ws=state.ws;try{const p=await request({ping:1});if(p.ping!=='pong'&&p.msg_type!=='ping')throw Error('Ping inesperado');const now=await serverTime();if(state.ws===ws&&netOpen()){netLast=now;netUI('Conectado · última comprobación '+utc(now)+' UTC');}}catch(e){netDrop(ws,'Comprobación de conexión fallida: '+e.message);}finally{netPinging=false;}}
+function netCancel(){netWanted=false;clearTimeout(netRetry);netRetry=null;clearInterval(netBeat);netBeat=null;netResumePro=false;clearInterval(state.timer);state.timer=null;if(proRunning||proWorking)proStop('Detenido por usuario');if(state.ws)netDrop(state.ws,'Conexión detenida por usuario');netLost=0;netUI('Desconectado manualmente');controls();}
+function request(body){return new Promise((resolve,reject)=>{if(state.ws?.readyState!==WebSocket.OPEN)return reject(Error('Sin conexión'));const ws=state.ws,req_id=++state.req,to=setTimeout(()=>{state.pending.delete(req_id);const detail='Deriv no respondió a '+Object.keys(body)[0];reject(Error(detail));if(netWanted&&state.ws===ws)netDrop(ws,detail)},15000);state.pending.set(req_id,{resolve,reject,to});try{ws.send(JSON.stringify({...body,req_id}))}catch(e){clearTimeout(to);state.pending.delete(req_id);reject(e);if(netWanted&&state.ws===ws)netDrop(ws,'Error de envío: '+e.message)}})}
+async function serverTime(){const r=await request({time:1});const now=Number(r.time);if(!valid(now)||now<=0)throw Error('Hora del servidor no disponible');return now}
+function historicalEnd(now){const d=new Date(now*1000),day=d.getUTCDay();if(day===0||day===6){d.setUTCDate(d.getUTCDate()-(day===0?2:1));d.setUTCHours(20,0,0,0);return String(Math.floor(d.getTime()/1000))}return null}
+async function candles(id,count,now,backtest){const details=[];let best=[];const ends=['latest'];const past=historicalEnd(now);if(backtest&&past)ends.push(past);for(const end of ends){try{const r=await request({ticks_history:id,style:'candles',granularity:60,count,end,adjust_start_time:1});if(!Array.isArray(r.candles))throw Error('Respuesta sin arreglo candles; campos: '+Object.keys(r).join(', '));const rows=r.candles,c=normalize(rows,now);const sample=rows.length?'; muestra '+JSON.stringify(rows[0]).slice(0,220):'';details.push(end+': '+rows.length+' recibidas, '+c.length+' válidas'+(rows.length!==c.length?sample:''));if(c.length>best.length)best=c;if(c.length>=101)break}catch(e){details.push(end+': '+e.message)}}state.diagnostics.set(id,details.join(' | '));return best}
+
+function assetName(id){return state.assets.find(x=>x.id===id)?.name||state.comparison?.assets.find(x=>x.id===id)?.name||id}
+function render(now=Date.now()/1000){$('radar').innerHTML=[...state.data].map(([id,c])=>{if(c.length<101)return `<tr><td>${esc(assetName(id))}</td><td colspan="6">Datos insuficientes (${c.length} velas)</td></tr>`;const v=c.at(-1),a=calc(c).at(-1),s=state.mode!=='fiction'&&!netOpen()?'SIN CONEXIÓN':state.mode==='real'&&now-v.epoch>150?'SIN VELA RECIENTE':signal(v,a,$('variant').value);return `<tr><td>${esc(assetName(id))}</td><td>${utc(v.epoch)}</td><td>${fmt(v.close)}</td><td>${fmt(a.ema)}</td><td>${fmt(a.k,1)} / ${fmt(a.d,1)}</td><td>${fmt(a.cci,1)}</td><td class="${s==='CALL'?'green':s==='PUT'?'red':'muted'}">${s}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Sin datos.</td></tr>'}
+function summary(){const t=state.trades,n=t.length,w=t.filter(x=>x.result==='GANADA').length,l=t.filter(x=>x.result==='PERDIDA').length,e=n-w-l,p=t.reduce((s,x)=>s+x.pl,0);$('n').textContent=n;$('wr').textContent=n?(100*w/n).toFixed(1)+'%':'—';$('profit').textContent=(p>=0?'+':'−')+'$'+Math.abs(p).toFixed(2);$('wl').textContent=e+' / '+l;$('history').innerHTML=t.slice(-200).reverse().map(x=>`<tr><td>${esc(assetName(x.symbol))}</td><td>${utc(x.time)}</td><td>${x.side}</td><td>${fmt(x.entry)}</td><td>${fmt(x.exit)}</td><td class="${x.result==='GANADA'?'green':'red'}">${x.result}</td><td>${fmt(x.pl,2)}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">Sin operaciones.</td></tr>';controls()}
+const rules=['wick','close'],ruleName=v=>v==='wick'?'Mecha':'Cierre';const storeKey=()=> 'superpatron-v20-last-'+MARKET;const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function money(n){return (n>=0?'+':'−')+'$'+Math.abs(n).toFixed(2)}function percent(n){return n===null?'—':n.toFixed(1)+'%'}
+function renderComparison(){const r=state.comparison;if(!r){for(const k of ['comparison','byasset','byhour'])$(k).innerHTML='';$('coverage').textContent='Sin análisis.';return}const all=r.trades;$('coverage').textContent=(r.source==='fiction'?'DATOS FICTICIOS · ':'DERIV HISTÓRICO · ')+r.label+' · '+r.assets.length+' activos · '+r.assets.reduce((n,a)=>n+a.count,0)+' velas dentro del período · '+r.assets.filter(a=>a.complete).length+'/'+r.assets.length+' alcanzaron el inicio solicitado y calentamiento; revisa fechas y huecos (incluyen cierres del mercado). Pago supuesto '+r.payout+'%; importe $'+r.stake+'. '+(r.note||'');$('comparison').innerHTML=rules.map(v=>{const m=metrics(all.filter(t=>t.variant===v));return `<tr><td>${ruleName(v)}</td><td>${m.n}</td><td>${m.w}</td><td>${m.l}</td><td>${m.e}</td><td>${percent(m.wr)}</td><td>${money(m.p)}</td><td>$${m.dd.toFixed(2)}</td><td>${m.maxRun}</td></tr>`}).join('');$('byasset').innerHTML=r.assets.flatMap(a=>rules.map(v=>{const m=metrics(all.filter(t=>t.symbol===a.id&&t.variant===v));return `<tr><td>${esc(a.name)}</td><td>${ruleName(v)}</td><td>${m.n}</td><td>${percent(m.wr)}</td><td>${money(m.p)}</td><td>${a.count}</td><td>${a.first?utc(a.first):'—'}</td><td>${a.last?utc(a.last):'—'}</td><td>${a.gaps??'—'}</td><td>${esc(a.complete?'Rango alcanzado':a.reason||'Parcial')}</td></tr>`})).join('');$('byhour').innerHTML=rules.flatMap(v=>{const by=Array.from({length:24},()=>[]);for(const t of all)if(t.variant===v)by[new Date(t.time*1000).getUTCHours()].push(t);return by.map((ts,h)=>{const m=metrics(ts);return m.n?`<tr><td>${String(h).padStart(2,'0')}:00</td><td>${ruleName(v)}</td><td>${m.n}</td><td>${percent(m.wr)}</td><td>${money(m.p)}</td></tr>`:''})}).join('')||'<tr><td colspan="5">Sin operaciones</td></tr>';state.trades=all.filter(t=>t.variant===$('variant').value);summary()}
+function saveComparison(){try{localStorage.setItem(storeKey(),JSON.stringify(state.comparison));return 'Último análisis guardado en este navegador.'}catch{return 'No se pudo guardar localmente: exporta el CSV.'}}
+async function update(backtest){if(state.busy||optBusy||(!netOpen()&&state.mode!=='fiction'))return;if(backtest)optReset();state.busy=true;state.historical=backtest;state.cancel=false;controls();try{const cfg=settings(),ids=selected();if(!ids.length)throw Error('Selecciona al menos un activo');const mode=state.mode;const server=mode==='real'?await serverTime():Date.now()/1000;const now=mode==='real'&&backtest&&cfg.days?histCutoff(server,$('histend').value):server;if(backtest){histReport=[];histDraw();histRun={from:now-cfg.days*86400,to:now}}const from=backtest&&cfg.days?now-cfg.days*86400:-Infinity;const next=new Map(),reports=[],trades=[];state.diagnostics.clear();for(let j=0;j<ids.length;j++){if(state.cancel)break;const id=ids[j];let c=[],complete=false,reason='';status('Consultando '+assetName(id)+' · '+(j+1)+'/'+ids.length+' activos');try{if(mode==='real'&&backtest&&cfg.days){const r=await histDownload(id,from,now,server,j,ids.length);c=r.candles;complete=r.covered;reason=r.reason;if(r.stopped)state.cancel=true;}else{c=mode==='real'?await candles(id,backtest?cfg.count:250,now,backtest):fiction(id,backtest&&cfg.days?(cfg.days+7)*1440:cfg.count);complete=cfg.days?mode==='fiction':c.length>=cfg.count;reason=complete?'':'Cantidad inferior a la solicitada'}}catch(e){reason=e.message}next.set(id,c);if(backtest){const eligible=c.filter(x=>x.epoch>=from);const gaps=eligible.slice(1).filter((x,i)=>x.epoch-eligible[i].epoch>60).length;reports.push({id,name:assetName(id),count:eligible.length,first:eligible[0]?.epoch,last:eligible.at(-1)?.epoch,complete,reason,gaps});for(const v of rules)trades.push(...evaluate(c,id,v,cfg.stake,cfg.payout,from).map(t=>({...t,variant:v,name:assetName(id)})))}}if(!backtest&&mode==='real'&&!netOpen())return;state.data=next;render(now);if(backtest){state.tradeSource=mode;state.comparison={source:mode,label:cfg.days?cfg.days+' días solicitados':cfg.count+' velas solicitadas por activo',stake:cfg.stake,payout:cfg.payout,assets:reports,trades:trades.sort((a,b)=>a.time-b.time),note:state.cancel?'Descarga cancelada: resultados parciales.':reports.length<ids.length?'Faltan activos.':''};renderComparison();optCapture(next,from,now,cfg,reports,mode,state.cancel||reports.length!==ids.length||reports.some(x=>!x.complete));const saved=saveComparison();status((mode==='real'?'Deriv · datos públicos':'DATOS FICTICIOS')+' · '+reports.length+'/'+ids.length+' activos consultados · '+utc(now)+' UTC\n'+saved+(state.cancel?'\nInterrumpido. Resultados parciales. Reanuda con las mismas fechas.':'')+(histReport.some(r=>r.storage)?'\nAdvertencia: hubo errores de almacenamiento local; revisa diagnóstico.':'')+(reports.some(r=>!r.complete)?'\nCobertura parcial: exporta diagnóstico antes de optimizar.':''))}else status('Deriv · radar de velas cerradas · '+utc(now)+' UTC\n'+[...next.values()].filter(c=>c.length>=101).length+'/'+ids.length+' activos con suficientes velas');}catch(e){if(netOpen()||state.mode==='fiction')status(e.message)}finally{state.busy=false;state.historical=false;controls()}}
+function fiction(id,count){let seed=1234+id.charCodeAt(0);const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/2**32};const start=Math.floor(Date.now()/60000)*60-count*60;let p=1.1;return Array.from({length:count},(_,i)=>{const open=p;p+=.00012*Math.sin(i/35)+.00007+(rand()-.5)*.0018;return {epoch:start+i*60,open,close:p,high:Math.max(open,p)+rand()*.0002,low:Math.min(open,p)-rand()*.0002}})}
+$('connect').onclick=()=>{if(netWanted||netConnecting)return;if(state.mode==='fiction')reset();netWanted=true;netAttempt=0;netTry();};
+$('sample').onclick=()=>{reset();$('count').value='1000';state.mode='fiction';state.assets=wanted().map((name,i)=>({id:String.fromCharCode(65+i),name}));list();update(true)};$('backtest').onclick=()=>update(true);$('live').onclick=()=>{if(!netOpen()||state.timer||netResumePro||proRunning)return;state.timer=setInterval(()=>update(false),30000);controls();update(false)};$('stop').onclick=()=>{clearInterval(state.timer);state.timer=null;status('Radar detenido. Una consulta en curso puede terminar.');controls()};$('count').onchange=()=>controls();$('variant').onchange=()=>{if(state.comparison)renderComparison();render()};$('cancel').onclick=()=>{state.cancel=true;status('Cancelando después de la consulta actual…')};$('restore').onclick=()=>{try{optReset();const raw=localStorage.getItem(storeKey());if(!raw)throw Error('No hay análisis guardado');const r=JSON.parse(raw);if(!Array.isArray(r.trades)||!Array.isArray(r.assets))throw Error('Registro inválido');state.comparison=r;state.tradeSource=r.source;renderComparison();status('Análisis anterior recuperado. El radar no se ha conectado.')}catch(e){status(e.message)}};
+$('export').onclick=()=>{const r=state.comparison;if(!r)return;const csv=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=['fuente,regla,activo,entrada_utc,direccion,precio_entrada,precio_salida,resultado,pl_virtual,pago_supuesto,importe_virtual,periodo',...r.trades.map(x=>[r.source==='fiction'?'FICTICIO':'DERIV_HISTORICO',ruleName(x.variant),x.name,utc(x.time),x.side,x.entry,x.exit,x.result,x.pl.toFixed(2),r.payout,r.stake,r.label].map(csv).join(','))];const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='superpatron_v20_forex_comparacion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function demoUrl(value){const u=new URL(value);if(u.protocol!=='wss:'||u.hostname!=='api.derivws.com'||u.port||u.username||u.password||u.pathname!=='/trading/v1/options/ws/demo'||!u.searchParams.get('otp'))throw Error('La URL devuelta no corresponde a una cuenta demo autorizada. Conexión bloqueada.');return u.href}
+$('democonnect').onclick=async()=>{const out=$('demostatus'),button=$('democonnect');let token=$('pat').value.trim(),ws=null;const app=$('appid').value.trim(),id=$('demoid').value.trim();$('pat').value='';button.disabled=true;try{if(!app||!token||!(/^[A-Za-z0-9_-]+$/.test(id)))throw Error('Completa App ID, ID de cuenta demo y token PAT.');out.textContent='Solicitando conexión demo oficial…';const response=await fetch('https://api.derivws.com/trading/v1/options/accounts/'+encodeURIComponent(id)+'/otp',{method:'POST',headers:{Authorization:'Bearer '+token,'Deriv-App-ID':app},signal:AbortSignal.timeout(15000)});token='';if(!response.ok)throw Error('Deriv respondió HTTP '+response.status+'. Revisa cuenta, token y permisos.');const body=await response.json();const url=demoUrl(body.data?.url);ws=new WebSocket(url);const b=await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Tiempo de conexión demo agotado')),15000);const fail=()=>{clearTimeout(t);reject(Error('No se pudo consultar el saldo demo'))};ws.onopen=()=>ws.send(JSON.stringify({balance:1,req_id:1}));ws.onerror=fail;ws.onclose=fail;ws.onmessage=e=>{let r;try{r=JSON.parse(e.data)}catch{return}if(r.req_id!==1)return;clearTimeout(t);if(r.error||!r.balance)return reject(Error('Deriv no autorizó la consulta de saldo demo.'));resolve(r.balance)}});out.textContent='Demo verificada · saldo: '+String(b.balance)+' '+String(b.currency||'')+' · sesión cerrada tras comprobación. No se enviaron órdenes.'}catch(e){out.textContent=e.message==='Failed to fetch'?'No se pudo acceder a REST desde este navegador. Puede requerirse un servidor local; no se enviaron órdenes.':e.message}finally{token='';if(ws)ws.close();button.disabled=false}};
+let optSnapshot=null,optReport=null,optBusy=false;
+function optStatus(s){$('optstatus').textContent=s}
+function optReset(){adaptReset();optSnapshot=null;optReport=null;$('optrows').innerHTML='';$('optdetail').innerHTML='';$('optperiods').textContent='';$('optcsv').disabled=true;$('optgo').disabled=true;optStatus('Primero ejecuta Evaluar histórico. El optimizador necesita las velas originales, no el CSV de operaciones.');}
+function optCapture(next,from,now,cfg,reports,mode,partial){optReset();optSnapshot={data:next,from:Number.isFinite(from)?from:Math.min(...[...next.values()].filter(c=>c.length>100).map(c=>c[100].epoch+60)),to:Math.floor(now/60)*60,stake:cfg.stake,payout:cfg.payout,reports,mode,partial};if(!Number.isFinite(optSnapshot.from)||optSnapshot.to<=optSnapshot.from||![...next.values()].some(c=>c.length>120)){optSnapshot=null;return} $('optgo').disabled=partial;optStatus(partial?'Cobertura parcial: optimizadores bloqueados. Reanuda o exporta diagnóstico.':'Velas disponibles en memoria. Pulsa Ejecutar optimizador.');$('adaptstatus').textContent=partial?'Cobertura parcial: recupera bloques faltantes antes de optimizar.':'Velas disponibles: ejecuta motor adaptativo.';}
+function optLabel(cfg){return ruleName(cfg.rule)+' · '+cfg.minutes+' min · '+cfg.label}
+function optCells(m){return `<td>${m.n}</td><td>${percent(m.wr)}</td><td>${money(m.p)}</td><td>${m.avg===null?'—':money(m.avg)}</td><td>${m.lo===null?'—':percent(m.lo)}</td><td>${money(m.dd)}</td>`}
+$('optgo').onclick=async()=>{if(!optSnapshot||optSnapshot.partial||optBusy||state.busy||state.timer)return;optBusy=true;controls();$('optcsv').disabled=true;optReport=null;$('optrows').innerHTML='';$('optdetail').innerHTML='';const s=optSnapshot;try{const windows=optWindows(s.from,s.to);$('optperiods').textContent=['Ajuste 60%','Validación 20%','Reserva 20%'].map((x,i)=>x+': '+utc(windows[i][0])+' → '+utc(windows[i][1])+' UTC').join(' | ');const data=[];for(const [id,c] of s.data){if(c.length<121)continue;optStatus('Calculando indicadores de '+assetName(id)+'…');await pause(0);data.push({id,c,features:optFeatures(c)})}const cfgs=optConfigs(),rows=[];for(let i=0;i<cfgs.length;i++){const cfg=cfgs[i],t=optAggregate(data,cfg,windows[0],s.stake,s.payout);rows.push({cfg,train:optMetrics(t,s.stake,s.payout)});if(i%5===0){optStatus('Ajuste: '+(i+1)+'/'+cfgs.length+' combinaciones');await pause(0)}}const chosen=optChoose(rows,s.stake,s.payout);rows.sort((a,b)=>(b.train.lo??-1)-(a.train.lo??-1));$('optrows').innerHTML=rows.map(x=>`<tr><td>${esc(optLabel(x.cfg))}${chosen===x?' · SELECCIONADA':''}</td>${optCells(x.train)}</tr>`).join('');const evaluated=[];const baseline=cfgs.filter(c=>c.minutes===5&&c.filter==='base');for(const cfg of [...baseline,...(chosen&&!baseline.some(x=>x.id===chosen.cfg.id)?[chosen.cfg]:[])]){const row=rows.find(r=>r.cfg.id===cfg.id),parts=[row.train,...windows.slice(1).map(w=>optMetrics(optAggregate(data,cfg,w,s.stake,s.payout),s.stake,s.payout))];evaluated.push({cfg,parts,chosen:chosen?.cfg.id===cfg.id});}$('optdetail').innerHTML=evaluated.flatMap(x=>x.parts.map((m,i)=>`<tr><td>${esc(optLabel(x.cfg))}${x.chosen?' · SELECCIONADA':''}</td><td>${['Ajuste','Validación','Reserva'][i]}</td>${optCells(m)}<td>${money(m.p70)}</td><td>${money(m.p95)}</td></tr>`)).join('');optReport={rows,evaluated,s,windows};$('optcsv').disabled=false;const best=evaluated.find(x=>x.chosen);const verdict=!best?'Ninguna candidata supera el filtro de ajuste.':best.parts.slice(1).every(m=>m.n>=30&&m.p>0)?'Candidata positiva en ambos bloques reservados, aún exploratoria.':'La candidata no supera los mínimos de validación/reserva (30 operaciones y resultado positivo en cada bloque).';optStatus((s.mode==='fiction'?'DATOS FICTICIOS. ':'DERIV HISTÓRICO. ')+(s.partial?'COBERTURA PARCIAL. ':'')+verdict+' Los 90 días ya se examinaron: requiere período futuro no visto. No se envían órdenes.');}catch(e){optStatus('Error del optimizador: '+e.message)}finally{optBusy=false;controls()}};
+$('optcsv').onclick=()=>{if(!optReport)return;const {rows,evaluated,s,windows}=optReport,quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const lines=['fuente,cobertura,regla,expiracion,filtro,bloque,desde_utc,hasta_utc,operaciones,ganadas,perdidas,empates,aciertos,pl_virtual,pl_medio,wilson_inferior,caida_maxima,pl_pago70,pl_pago95,pago_supuesto,importe,seleccionada'];function add(cfg,m,i,chosen){lines.push([s.mode,s.partial?'parcial':'rango_alcanzado',cfg.rule,cfg.minutes,cfg.filter,['ajuste','validacion','reserva'][i],utc(windows[i][0]),utc(windows[i][1]),m.n,m.w,m.l,m.e,m.wr,m.p,m.avg,m.lo,m.dd,m.p70,m.p95,s.payout,s.stake,chosen?'si':'no'].map(quote).join(','))}for(const r of rows)add(r.cfg,r.train,0,evaluated.some(x=>x.chosen&&x.cfg.id===r.cfg.id));for(const r of evaluated)for(let i=1;i<3;i++)add(r.cfg,r.parts[i],i,r.chosen);const a=document.createElement('a'),url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='superpatron_v20_forex_optimizador_80.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+let adaptReport=null;
+function adaptReset(){adaptReport=null;$('adaptrows').innerHTML='';$('adaptcov').innerHTML='';$('adaptwindows').textContent='';$('adaptstatus').textContent='Primero ejecuta Evaluar histórico.';$('adaptcsv').disabled=true;$('rawcsv').disabled=true;}
+const adaptFmt=x=>x===null?'—':(x*100).toFixed(2)+'%';
+function adaptName(cfg){return cfg?`${cfg.profile} · M${cfg.tf} · ${ruleName(cfg.rule)} · ${cfg.minutes} min · ${cfg.filter}`:'—'}
+function adaptDownload(name,lines){const a=document.createElement('a'),url=URL.createObjectURL(new Blob(lines,{type:'text/csv;charset=utf-8'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const adaptQuote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+$('adaptgo').onclick=async()=>{if(!optSnapshot||optSnapshot.partial||optBusy||state.busy||state.timer)return;const s=optSnapshot;adaptReset();optBusy=true;controls();try{const windows=adaptWindows(s.from,s.to),cfgs=adaptConfigs(),out=[];$('adaptwindows').textContent=windows.map((w,i)=>['Ajuste','Avance 1','Avance 2','Avance 3'][i]+': '+utc(w[0])+' → '+utc(w[1])+' UTC').join(' | ');for(const [id,c] of s.data){$('adaptstatus').textContent='Analizando '+assetName(id)+' · '+(out.length+1)+'/'+s.data.size;await pause(0);const cov=adaptCoverage(c,s.from,s.to,s.reports.find(r=>r.id===id),s.mode);const rows=[],fmap=new Map();for(const p of adaptProfiles)for(const tf of [1,5,15]){fmap.set(p.id+'-'+tf,adaptFeatures(c,tf,p));await pause(0)}for(let i=0;i<cfgs.length;i++){const cfg=cfgs[i],features=fmap.get(cfg.profile+'-'+cfg.tf);rows.push({cfg,train:optMetrics(adaptTrades(c,features,cfg,...windows[0],s.stake,s.payout,id),s.stake,s.payout)});if(i%100===0){$('adaptstatus').textContent=assetName(id)+' · '+(i+1)+'/'+cfgs.length+' configuraciones · activo '+(out.length+1)+'/'+s.data.size;await pause(0)}}const candidate=adaptChoose(rows,s.payout);const baseline=rows.find(x=>x.cfg.id==='original-1-close-5-todos');const evaluated=[baseline,...(candidate&&candidate!==baseline?[candidate]:[])].map(r=>({cfg:r.cfg,chosen:r===candidate,parts:[r.train,...windows.slice(1).map(w=>optMetrics(adaptTrades(c,fmap.get(r.cfg.profile+'-'+r.cfg.tf),r.cfg,...w,s.stake,s.payout,id),s.stake,s.payout))]}));const parts=evaluated.find(r=>r.chosen)?.parts||[];const verdict=adaptVerdict(candidate,parts,cov,s.partial,s.mode);out.push({id,cov,rows,evaluated,candidate,verdict});$('adaptcov').innerHTML=out.map(r=>`<tr><td>${esc(assetName(r.id))}</td><td>${r.cov.n}</td><td>${r.cov.first===undefined?'—':utc(r.cov.first)}</td><td>${r.cov.last===undefined?'—':utc(r.cov.last)}</td><td>${r.cov.missing}/${r.cov.expected}</td><td>${adaptFmt(r.cov.ratio)}</td><td>${r.cov.ok?'Criba superada':'Insuficiente/no verificable'}</td></tr>`).join('');$('adaptrows').innerHTML=out.flatMap(r=>r.evaluated.map(e=>`<tr><td>${esc(assetName(r.id))}</td><td>${esc(adaptName(e.cfg))}${e.chosen?' (candidata)':' (referencia)'}</td>${e.parts.map(m=>`<td>${m.n} · ${percent(m.wr)} · ${money(m.p)}</td>`).join('')}<td>${esc(e.chosen?r.verdict:r.candidate?'Referencia':r.verdict)}</td></tr>`)).join('')}adaptReport={s,windows,out};$('adaptcsv').disabled=false;$('adaptstatus').textContent=`Finalizado: ${out.length*cfgs.length} configuraciones por activo evaluadas en total. ${out.filter(r=>r.verdict.startsWith('CANDIDATA EXPLORATORIA')).length} candidatas exploratorias. Ninguna habilita órdenes. ${s.partial?'Descarga parcial: bloqueo de todas las candidatas. ':''}Los datos ya examinados no constituyen evidencia futura.`}catch(e){$('adaptstatus').textContent='Error: '+e.message}finally{optBusy=false;controls()}};
+$('adaptcsv').onclick=()=>{if(!adaptReport)return;const {s,windows,out}=adaptReport;const lines=['fuente,cobertura_global,activo,velas_nucleo_esperadas,velas_nucleo_faltantes,cobertura_nucleo,desde_recibido_utc,hasta_recibido_utc,perfil,temporalidad,regla,expiracion,filtro,bloque,desde_utc,hasta_utc,operaciones,ganadas,perdidas,empates,aciertos,pl_virtual,wilson_inferior,caida_maxima,pl_pago70,pl_pago95,pago_supuesto,importe,candidata,estado\n'];for(const r of out){const add=(cfg,m,i,chosen)=>lines.push([s.mode,s.partial?'parcial':'rango_alcanzado',assetName(r.id),r.cov.expected,r.cov.missing,r.cov.ratio,r.cov.first===undefined?'':utc(r.cov.first),r.cov.last===undefined?'':utc(r.cov.last),cfg.profile,cfg.tf,cfg.rule,cfg.minutes,cfg.filter,['ajuste','avance1','avance2','avance3'][i],utc(windows[i][0]),utc(windows[i][1]),m.n,m.w,m.l,m.e,m.wr,m.p,m.lo,m.dd,m.p70,m.p95,s.payout,s.stake,chosen?'si':'no',chosen?r.verdict:''].map(adaptQuote).join(',')+'\n');for(const row of r.rows)add(row.cfg,row.train,0,row===r.candidate);for(const e of r.evaluated)for(let i=1;i<4;i++)add(e.cfg,e.parts[i],i,e.chosen)}adaptDownload('superpatron_v20_forex_adaptativo.csv',lines)};
+$('rawcsv').onclick=()=>{if(!optSnapshot||optBusy||state.busy)return;const s=optSnapshot,lines=['fuente,activo,epoch,open,high,low,close\n'];for(const [id,c] of s.data){let batch=[];for(const x of c){batch.push([s.mode,id,x.epoch,x.open,x.high,x.low,x.close].map(adaptQuote).join(',')+'\n');if(batch.length>=5000){lines.push(batch.join(''));batch=[]}}lines.push(batch.join(''))}adaptDownload('superpatron_v20_forex_velas.csv',lines)};
+
+controls();
+
+let histDB=null,histReport=[],histRun=null,histLastRequest=0;
+function histOpen(){if(!histDB)histDB=new Promise((resolve,reject)=>{let q;try{q=indexedDB.open('SuperPatronDerivHistorial',1)}catch(e){reject(e);return}q.onupgradeneeded=()=>q.result.createObjectStore('blocks');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('IndexedDB no disponible'));q.onblocked=()=>reject(Error('Base local bloqueada por otra pestaña'))});return histDB}
+async function histStore(mode,key,value){const db=await histOpen();return new Promise((resolve,reject)=>{const tx=db.transaction('blocks',mode),s=tx.objectStore('blocks'),q=mode==='readonly'?s.get(key):s.put(value,key);tx.oncomplete=()=>resolve(q.result);tx.onerror=tx.onabort=()=>reject(tx.error||Error('No se pudo guardar en disco'));})}
+async function histWait(ms){const stop=Date.now()+ms;while(Date.now()<stop){if(state.cancel||state.ws?.readyState!==WebSocket.OPEN)throw Error('Descarga interrumpida');await pause(Math.min(500,stop-Date.now()))}}
+async function histFetch(id,start,end,server){const interval=start<server-60*86400?2300:400;await histWait(Math.max(0,histLastRequest+interval-Date.now()));if(state.cancel||state.ws?.readyState!==WebSocket.OPEN)throw Error('Descarga interrumpida');histLastRequest=Date.now();try{const r=await request(histRequest(id,start,end));if(!Array.isArray(r.candles))throw Error('Deriv no devolvió velas (campos: '+Object.keys(r).join(', ')+')');return r.candles}catch(e){if(/rate.?limit|too many|frequency|límite|limit exceeded/i.test(e.message)){status('Límite de solicitudes de Deriv. Pausa de recuperación de 65 segundos. Puedes cancelar sin perder lo guardado.');await histWait(65000)}else if(state.ws?.readyState===WebSocket.OPEN&&!state.cancel){await histWait(1500)}throw e}}
+function histDraw(){const ids=[...new Set(histReport.map(r=>r.id))];$('histrows').innerHTML=ids.map(id=>{const rs=histReport.filter(r=>r.id===id),n=rs.reduce((s,r)=>s+r.received,0),e=rs.reduce((s,r)=>s+r.expected,0),m=rs.reduce((s,r)=>s+r.missing,0),errors=rs.filter(r=>r.error||!r.answered),disk=rs.filter(r=>r.storage);return `<tr><td>${esc(assetName(id))}</td><td>${rs.length}</td><td>${n}</td><td>${rs.filter(r=>!r.calls).length}</td><td>${m}/${e}</td><td>${e?((e-m)*100/e).toFixed(2)+'%':'—'}</td><td>${errors.length}</td><td>${disk.length}</td><td>${esc(errors.at(-1)?.error||disk.at(-1)?.storage||'—')}</td></tr>`}).join('');$('histcsv').disabled=!histReport.length;}
+async function histDownload(id,from,to,server,j,total){const r=await downloadBlocks({id,from,to,read:key=>histStore('readonly',key),write:(key,value)=>histStore('readwrite',key,value),fetchPage:(a,b)=>histFetch(id,a,b,server),cancelled:()=>state.cancel,connected:()=>state.ws?.readyState===WebSocket.OPEN,progress:p=>{status(assetName(id)+' · '+(j+1)+'/'+total+' activos · bloque '+p.i+'/'+p.total+' · '+p.phase+' · '+utc(p.start)+' UTC'+(p.received===undefined?'':' · '+p.received+' velas, '+p.missing+' faltantes núcleo'))}});histReport.push(...r.reports);histDraw();return r}
+$('histend').value=new Date(Date.now()-86400000).toISOString().slice(0,10);
+$('histretry').onclick=()=>update(true);
+$('histcsv').onclick=()=>{const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const lines=['activo,desde_utc,hasta_utc_exclusivo,velas,esperadas_nucleo,faltantes_nucleo,velas_cache,consultas,respuesta_recibida,error,error_almacenamiento\n'];for(const r of histReport)lines.push([assetName(r.id),utc(r.start),utc(r.end),r.received,r.expected,r.missing,r.cached,r.calls,r.answered?'si':'no',r.error,r.storage].map(q).join(',')+'\n');adaptDownload('superpatron_v20_forex_cobertura.csv',lines)};
+
+controls();
+
+// V2.0: independent prospective records for each Forex pair and fixed rule. Public data only.
+let proRunning=false,proWorking=false,proChecking=false,proStorage=true,proTemporary=false,proDiskError='',proTimer=null,proStart=0,proId=null,proLastStatus='',proGeneration=0;
+const FIXED=Object.freeze([{id:'v03-mecha',label:'V0.3 mecha',tf:1,rule:'wick',minutes:5},{id:'v03-cierre',label:'V0.3 cierre',tf:1,rule:'close',minutes:5},{id:'m5-atr',label:'M5 ATR bajo',tf:5,rule:'wick',minutes:3}]);
+const BASE_VARIANTS=Object.freeze([
+{id:'A',label:'A · CALL/PUT · todo el día',onlyCall:false,session:false},
+{id:'B',label:'B · solo CALL · todo el día',onlyCall:true,session:false},
+{id:'C',label:'C · CALL/PUT · 08–16 UTC',onlyCall:false,session:true},
+{id:'D',label:'D · solo CALL · 08–16 UTC',onlyCall:true,session:true}]);
+const PRO_VARIANTS=Object.freeze(BASE_VARIANTS.flatMap(v=>[0,1,2,3].map(maxMG=>Object.freeze({...v,id:v.id+'-MG'+maxMG,label:v.label+' · MG'+maxMG,maxMG}))));
+const REF_CAPITAL=100;
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+// Management depends only on outcomes already settled; missing outcomes do not alter level.
+function mgState(a){const f=PRO_VARIANTS.find(x=>x.id===a.cfg);if(!f)throw Error('Variante desconocida');let balance=REF_CAPITAL,level=0,exhausted=0;const closed=a.rows.filter(t=>['GANADA','PERDIDA','EMPATE'].includes(t.result)).sort((x,y)=>x.exitTime-y.exitTime);for(const t of closed){balance=cents(balance+t.pl);if(t.result==='GANADA')level=0;else if(level===f.maxMG){exhausted++;level=0;}else level++;}const stake=2**level;return {balance,level,stake,exhausted,blocked:balance<stake};}
+function mgSettle(t,x){const base=proSettle(t,x);return {...base,pl:base.result==='GANADA'?cents(t.stake*t.net/100):-t.stake};}
+function variantReason(v,side,boundary){const h=new Date(boundary*1000).getUTCHours();if(v.session&&(h<8||h>=16))return 'Fuera de 08–16 UTC';if(v.onlyCall&&side!=='CALL')return 'Solo CALL';return '';}
+const multiKey='superpatron-v24-eurjpy-abcd-mg', multi=new Map();
+let multiLoaded=false;
+function proSay(s){$('prostatus').textContent=s;}
+function proSave(){if(proTemporary)return true;try{localStorage.setItem(multiKey,JSON.stringify([...multi.values()]));return true;}catch(e){proDiskError=e.message;proStorage=false;proRunning=false;netResumePro=false;proGeneration++;v30CancelPoll();for(const a of multi.values())for(const t of a.rows)if(t.result==='PENDIENTE'){t.result='NO EVALUADA';t.note='Almacenamiento interrumpido';}proSay('Almacenamiento falló. Exporta CSV; prueba detenida.');return false;}}
+function multiInit(){if(!multiLoaded){multiLoaded=true;try{const raw=localStorage.getItem(multiKey);if(raw){const items=JSON.parse(raw);if(!Array.isArray(items))throw Error('Registro inválido');for(const a of items){if(typeof a.id!=='string'||!Array.isArray(a.rows)||!Array.isArray(a.events)||!Number.isFinite(a.last))throw Error('Registro inválido');for(const t of a.rows)if(t.result==='PENDIENTE'){t.result='NO EVALUADA';t.note='Sesión anterior interrumpida';}if(PRO_VARIANTS.some(f=>f.id===a.cfg)&&a.pair==='EUR/JPY'&&a.key===a.id+'|'+a.cfg)multi.set(a.key,a);}}}catch(e){proStorage=false;proDiskError=e.message;}}
+ for(const a of state.assets.filter(x=>x.name==='EUR/JPY'))for(const f of PRO_VARIANTS){const key=a.id+'|'+f.id;if(!multi.has(key))multi.set(key,{key,id:a.id,name:a.name+' · '+f.label,pair:a.name,cfg:f.id,last:0,rows:[],events:[],diag:null});}proId=state.assets.find(a=>a.name==='EUR/JPY')?.id||null;if(proStorage&&proId)proSave();proDraw();}
+function proLog(type,detail,t){for(const a of activeMulti())a.events.push({type,detail,time:t});proSave();}
+function activeMulti(){return state.assets.filter(x=>x.name==='EUR/JPY').flatMap(x=>PRO_VARIANTS.map(f=>multi.get(x.id+'|'+f.id))).filter(Boolean);}
+function addEvent(a,type,detail,time,diag=null){a.events.push({type,detail,time,diag});}
+function proStop(reason){v30CancelPoll();proGeneration++;proRunning=false;for(const a of activeMulti()){for(const t of a.rows)if(t.result==='PENDIENTE'){t.result='NO EVALUADA';t.note=reason;}addEvent(a,'PARADA',reason,Math.floor(Date.now()/1000));}if(proSave())proSay(reason+' · Sin compras.');proDraw();controls();}
+function filterDiagnosis(c,boundary,prepared=null){const p=adaptProfiles.find(p=>p.id==='lento'),b=prepared?.b??adaptBars(c,5),j=b.length-1,x=b[j];if(!x||x.epoch+300!==boundary)return {ready:false,reason:'M5 incompleta',call:[],put:[]};const f=(prepared?.a??adaptCalc(b,p))[j],w=prepared?.w??wilderFeatures(b);let run=1;for(let i=j;i>0&&b[i].epoch-b[i-1].epoch===300;i--)run++;const atr=w[j].atr,prev=w.slice(Math.max(0,j-60),j).map(v=>v.atr),mean=prev.length===60&&prev.every(valid)?avg(prev):null;const ready=j>=p.ema&&run>=Math.max(p.bb,p.k+4,p.cci,28)&&[f.ema,f.prev,f.upper,f.lower,f.k,f.d,f.cci].every(valid)&&valid(atr)&&valid(mean)&&mean>0;const common=valid(atr)&&valid(mean)&&mean>0&&atr<mean;const call=[f.ema>f.prev,x.close>f.ema,x.close<x.open,x.low<f.lower,f.k<=20&&f.d<=20,f.cci<=-100,common],put=[f.ema<f.prev,x.close<f.ema,x.close>x.open,x.high>f.upper,f.k>=80&&f.d>=80,f.cci>=100,common];return {ready,reason:ready?'':'Histórico o indicadores insuficientes · M5 completas '+b.length+' (mín. '+(p.ema+1)+') · M5 consecutivas '+run+' (mín. '+Math.max(p.bb,p.k+4,p.cci,28)+')',call,put,k:f.k,d:f.d,cci:f.cci,atr,mean,ema:f.ema,close:x.close};}
+function fixedDiagnosis(c,boundary,f){if(f.tf===5)return filterDiagnosis(c,boundary);const x=c.at(-1);if(!x||x.epoch+60!==boundary)return {ready:false,reason:'M1 incompleta',call:[],put:[]};const a=calc(c).at(-1);const ready=c.length>=101&&[a.ema,a.prev,a.upper,a.lower,a.k,a.d,a.cci].every(valid);const lower=f.rule==='wick'?x.low:x.close,upper=f.rule==='wick'?x.high:x.close;return {ready,reason:ready?'':'Histórico insuficiente',call:[a.ema>a.prev,x.close>a.ema,x.close<x.open,lower<a.lower,a.k<=20&&a.d<=20,a.cci<=-100],put:[a.ema<a.prev,x.close<a.ema,x.close>x.open,upper>a.upper,a.k>=80&&a.d>=80,a.cci>=100]};}
+function fixedSignal(c,boundary,f){if(f.tf===5)return proSignal(c,boundary);if(c.length<101||c.at(-1)?.epoch+60!==boundary)return null;const q=signal(c.at(-1),calc(c).at(-1),f.rule);return q==='ESPERAR'?null:q;}
+const filterNames=['Pendiente EMA','Precio vs EMA','Color vela','Perforación BB','Estocástico K/D','CCI','ATR bajo'];
+function diagText(d){if(!d||!d.ready)return d?.reason||'Esperando cierre';const failed=v=>filterNames.slice(0,v.length).filter((_,i)=>!v[i]).join(', ')||'ninguno';return 'CALL falta: '+failed(d.call)+' | PUT falta: '+failed(d.put);}
+function tally(a){const closed=a.rows.filter(t=>['GANADA','PERDIDA','EMPATE'].includes(t.result));return {...metrics(closed.map(t=>({...t,time:t.exitTime}))),pending:a.rows.filter(t=>t.result==='PENDIENTE').length,unknown:a.rows.filter(t=>t.result==='NO EVALUADA').length,evals:a.events.filter(e=>e.type==='SIN SEÑAL'||e.type==='SEÑAL'||e.type==='FILTRADA'||e.type==='SALDO INSUFICIENTE').length,filtered:a.events.filter(e=>e.type==='FILTRADA').length,omitted:a.events.filter(e=>e.type==='VENTANA OMITIDA'||e.type==='ERROR DATOS').length};}
+function proDraw(){const assets=[...multi.values()],rows=assets.flatMap(a=>a.rows.map(t=>({...t,name:a.name})));$('procount').textContent='16 pruebas comparables (no independientes), no una cartera combinada. Saldo inicial $100 por variante; MG se aplica a la siguiente señal válida.';$('multirows').innerHTML=assets.map(a=>{const m=tally(a),mg=mgState(a),d=a.diag,checks=v=>v?.length?`${v.filter(Boolean).length}/${v.length}`:'—';return `<tr><td>${esc(a.name)}</td><td>${a.last?utc(a.last):'—'}</td><td>${m.evals}</td><td>${m.omitted}</td><td>${m.w}/${m.l}/${m.e}</td><td>${m.pending}/${m.unknown}</td><td>${m.filtered}</td><td>${percent(m.wr)}</td><td>${money(m.p)}</td><td>${money(mg.balance)}${mg.blocked?' · sin saldo suficiente':''}</td><td>${mg.level}</td><td>$${mg.stake}</td><td>${mg.exhausted}</td><td>${money(m.dd)}</td><td>${m.maxRun}</td><td>${checks(d?.call)}</td><td>${checks(d?.put)}</td><td style="white-space:normal;min-width:260px">${esc(diagText(d))}</td></tr>`;}).join('');$('prorows').innerHTML=rows.sort((a,b)=>b.boundary-a.boundary).slice(0,100).map(t=>`<tr><td>${esc(t.name)}</td><td>${utc(t.boundary)}</td><td>${esc(t.side)}</td><td>${t.entry??'—'}</td><td>${t.stake??'—'}</td><td>${t.mgLevel??'—'}</td><td>${t.net===undefined?'—':fmt(t.net,2)+'%'}</td><td>${t.target?utc(t.target):'—'}</td><td>${t.exit??'—'}</td><td>${esc(t.result)}</td><td>${t.pl===undefined?'—':money(t.pl)}</td><td>${esc(t.note||'')}</td></tr>`).join('');$('proevents').textContent=assets.flatMap(a=>a.events.map(e=>({...e,name:a.name}))).sort((a,b)=>b.time-a.time).slice(0,15).map(e=>utc(e.time)+' UTC · '+e.name+' · '+e.type+' · '+e.detail).join('\n');$('procsv').disabled=!assets.some(a=>a.rows.length||a.events.length);$('fx22summary').disabled=$('procsv').disabled;}
+const proBaseControls=controls;controls=function(){proBaseControls();const locked=proRunning||proWorking||proChecking||netResumePro;for(const id of ['connect','sample','backtest','live','restore','histretry','optgo','adaptgo','democonnect'])if(locked)$(id).disabled=true;if(locked)$('democonnect').dataset.proLocked='1';else if($('democonnect').dataset.proLocked){$('democonnect').disabled=false;delete $('democonnect').dataset.proLocked;}const blocked=locked||!proId||!proStorage||!netOpen()||state.busy||optBusy||!!state.timer;$('prostart').disabled=blocked;$('prostop').disabled=!proRunning&&!netResumePro&&!proWorking;$('protemp').disabled=locked||!proId||proStorage||!netOpen()||state.busy||optBusy||!!state.timer;$('proasset').disabled=true;$('procheck').disabled=true;const why=proRunning?'Prueba activa':netResumePro?'Reconectando':proWorking?'Procesando':!proId||!netOpen()?'Conecta datos Deriv':!proStorage?'Almacenamiento: '+proDiskError:state.timer?'Detén el radar general':state.busy||optBusy?'Hay otro análisis en curso':'Listo para iniciar';$('problock').textContent=why+' · '+activeMulti().length+'/16 variantes EUR/JPY'+(proTemporary?' · MODO TEMPORAL, exporta antes de cerrar':'');};
+const previousList=list;list=function(){previousList();multiInit();controls();};
+function alive(g){return proRunning&&proGeneration===g&&netOpen();}
+// V2.4.3: retain recent candles and backfill bounded past blocks, including across weekends.
+const LIVE_TARGET=5000,LIVE_BLOCK=12*3600,LIVE_LOOKBACK=14*86400;
+const liveBars={id:null,ws:null,rows:[],at:0,ms:0,latency:0,cursor:null,limit:null,pages:0,backoff:0,historyNote:'Esperando carga inicial'};
+function liveReset(){Object.assign(liveBars,{id:null,ws:null,rows:[],at:0,ms:0,latency:0,cursor:null,limit:null,pages:0,backoff:0,historyNote:'Esperando carga inicial'});}
+function mergeLiveBars(previous,incoming,now){return normalize([...previous,...incoming],now).slice(-LIVE_TARGET);}
+function liveProgress(){const b=adaptBars(liveBars.rows,5);let run=b.length?1:0;for(let i=b.length-1;i>0&&b[i].epoch-b[i-1].epoch===300;i--)run++;return liveBars.rows.length+'/'+LIVE_TARGET+' M1 · '+b.length+' M5 completas · '+run+'/28 M5 consecutivas recientes · '+liveBars.historyNote;}
+async function liveRefresh(id,now,g,force=false){
+ const ws=state.ws;if(liveBars.id!==id){liveReset();liveBars.id=id;}if(liveBars.ws!==ws){liveBars.ws=ws;liveBars.ms=0;liveBars.at=0;}
+ if(!force&&liveBars.rows.length&&performance.now()-liveBars.ms<10000&&liveBars.at)return liveBars.rows;
+ const full=!liveBars.rows.length||!liveBars.at||now-liveBars.at>600;
+ const count=full?LIVE_TARGET:Math.min(LIVE_TARGET,Math.max(12,Math.ceil((now-liveBars.at)/60)+5));
+ const started=performance.now();const r=await request({ticks_history:id,style:'candles',granularity:60,count,end:'latest'});
+ if(!alive(g)||ws!==state.ws)throw Error('Consulta cancelada');
+ if(!Array.isArray(r.candles)||!r.candles.length)throw Error('Deriv no devolvió velas');
+ const fresh=await serverTime();if(!alive(g)||ws!==state.ws)throw Error('Consulta cancelada');
+ liveBars.rows=mergeLiveBars(liveBars.rows,r.candles,fresh);liveBars.at=fresh;liveBars.ms=performance.now();liveBars.latency=Math.round(liveBars.ms-started);
+ if(liveBars.rows.length&&liveBars.cursor===null){liveBars.cursor=liveBars.rows[0].epoch;liveBars.limit=fresh-LIVE_LOOKBACK;}
+ if(liveBars.rows.length>=LIVE_TARGET)liveBars.historyNote='Histórico inicial completo';
+ return liveBars.rows;
+}
+async function liveBackfill(id,now,g){
+ if(liveBars.rows.length>=LIVE_TARGET||liveBars.cursor===null||now<liveBars.backoff)return;
+ if(liveBars.cursor<=liveBars.limit){liveBars.historyNote='Límite de recuperación alcanzado; historial incompleto';return;}
+ const ws=state.ws,end=liveBars.cursor,start=Math.max(Math.floor(liveBars.limit/60)*60,end-LIVE_BLOCK);
+ liveBars.historyNote='Recuperando bloque anterior a '+utc(end)+' UTC';
+ try{
+  const r=await request({ticks_history:id,style:'candles',granularity:60,count:1000,start,end:String(end-1)});
+  if(!alive(g)||state.ws!==ws)return;
+  if(!Array.isArray(r.candles))throw Error('Respuesta histórica sin velas');
+  const older=normalize(r.candles,now).filter(x=>x.epoch>=start&&x.epoch<end);
+  liveBars.rows=mergeLiveBars(liveBars.rows,older,now);liveBars.cursor=start;liveBars.pages++;
+  liveBars.historyNote=liveBars.rows.length>=LIVE_TARGET?'Histórico inicial completo':'Bloques revisados: '+liveBars.pages+' · último: '+older.length+' velas';
+ }catch(e){if(!alive(g)||state.ws!==ws)return;const msg=String(e.message||e);if(/no (?:historical )?(?:data|ticks|candles)|no price data|no history/i.test(msg)){liveBars.cursor=start;liveBars.pages++;liveBars.historyNote='Bloque sin cotizaciones · '+liveBars.pages+' bloques revisados';}else{liveBars.backoff=now+60;liveBars.historyNote='Error histórico; reintento en 60 s: '+msg;}}
+}
+async function liveSnapshot(id,boundary,now,g){
+ const c=(await liveRefresh(id,now,g,true)).filter(x=>x.epoch+60<=boundary);
+ const fresh=await serverTime();if(!alive(g))throw Error('Consulta cancelada');
+ const delay=fresh-boundary;
+ if(!proWindow(fresh,boundary))return {omit:'Consulta fuera de ventana: '+delay+' s desde cierre M5; sin compra'};
+ if(c.at(-1)?.epoch+60!==boundary)return {waiting:true,reason:'Sin vela M1 final del M5; última vela '+(c.length?utc(c.at(-1).epoch):'ninguna')+' UTC (mercado cerrado, datos retrasados o falta de cotización)'};
+ if(c.length<LIVE_TARGET)return {waiting:true,reason:'Calentamiento histórico: '+c.length+'/'+LIVE_TARGET+' M1; '+liveBars.historyNote};
+ const b=adaptBars(c,5),p=adaptProfiles.find(p=>p.id==='lento'),prepared={b,a:adaptCalc(b,p),w:wilderFeatures(b)};const d=filterDiagnosis(c,boundary,prepared),side=proSignal(c,boundary,prepared);return {d,side,delay};
+}
+function shared(cache,key,fn){if(!cache.has(key))cache.set(key,Promise.resolve().then(fn));return cache.get(key);}
+async function evaluateAsset(a,now,g,cache){const f=PRO_VARIANTS.find(x=>x.id===a.cfg),boundary=Math.floor(now/300)*300;
+for(const t of a.rows.filter(t=>t.result==='PENDIENTE'&&now>=t.target+30)){try{const x=await shared(cache,'exit|'+a.id+'|'+t.target,async()=>proExit(await request({ticks_history:a.id,style:'ticks',start:t.target,end:String(t.target+30),count:1000}),t.target));if(!alive(g))return;if(x)Object.assign(t,mgSettle(t,x));else{t.result='NO EVALUADA';t.note='Sin tick válido en ventana de vencimiento';}}catch(e){if(!alive(g))return;t.result='NO EVALUADA';t.note=e.message;}if(!proSave())return;}
+if(!alive(g)||boundary<=a.last||boundary<=proStart||boundary<PRO_CUTOFF)return;
+const omit=reason=>{a.last=boundary;a.diag={ready:false,reason};addEvent(a,'VENTANA OMITIDA',reason,boundary);proSave();};
+if(!proWindow(now,boundary))return omit('Fuera del margen de 25 s ('+(now-boundary)+' s); '+(a.diag?.reason||'sin entrada retroactiva'));if(a.rows.some(t=>t.result==='PENDIENTE'))return omit('Simulación pendiente');
+try{const snapshot=await shared(cache,'signal|'+a.id+'|'+boundary,()=>liveSnapshot(a.id,boundary,now,g));if(!alive(g))return;if(snapshot.omit)return omit(snapshot.omit);if(snapshot.waiting){a.diag={ready:false,reason:snapshot.reason||'Esperando vela reciente'};return;}const {d,side}=snapshot;a.diag=d;a.last=boundary;if(d.ready&&side&&a.cfg==='A-MG0')void d24Signal(a.id,boundary,side);
+if(!d.ready){addEvent(a,'ERROR DATOS',d.reason,boundary,d);proSave();return;}if(!side){addEvent(a,'SIN SEÑAL',diagText(d),boundary,d);proSave();return;}const rejected=variantReason(f,side,boundary);if(rejected){addEvent(a,'FILTRADA',side+' · '+rejected,boundary,d);proSave();return;}
+const mg=mgState(a);if(mg.blocked){addEvent(a,'SALDO INSUFICIENTE',side+' · saldo '+mg.balance.toFixed(2)+' < importe '+mg.stake,boundary,d);proSave();return;}addEvent(a,'SEÑAL',side,boundary,d);const t={boundary,side,stake:mg.stake,mgLevel:mg.level,balanceBefore:mg.balance,result:'NO EVALUADA',note:'Cotización pendiente'};a.rows.push(t);if(!proSave())return;try{const v=await shared(cache,'quote|'+a.id+'|'+boundary+'|'+side,async()=>{const q=await request(proProposal(a.id,side,3)),clock=await serverTime();return proQuote(q,clock,boundary);});if(!alive(g))return;Object.assign(t,{entry:v.spot,entryTime:v.epoch,target:v.epoch+180,price:v.price,payout:v.payout,net:v.net,result:'PENDIENTE',note:'Proporción de pago de $1 extrapolada al importe virtual; sin compra'});}catch(e){if(!alive(g))return;t.note=e.message;}proSave();
+}catch(e){if(!alive(g))return;a.last=boundary;a.diag={ready:false,reason:e.message};addEvent(a,'ERROR DATOS',e.message,boundary);proSave();}}
+async function proPoll(){
+ if(!proRunning||proWorking||!netOpen())return;const g=proGeneration;proWorking=true;controls();let delay=1000;
+ try{const now=await serverTime();if(!alive(g))return;const boundary=Math.floor(now/300)*300,phase=now-boundary;const cache=new Map();
+ // Refresh incrementally between closures; prioritize the live evaluation in the first 25 s.
+ if(!liveBars.rows.length||liveBars.ws!==state.ws||liveBars.id!==proId){await liveRefresh(proId,now,g,true);if(!alive(g))return;}
+ const clock=await serverTime();if(!alive(g))return;
+ await Promise.all(activeMulti().map(a=>evaluateAsset(a,clock,g,cache)));if(!alive(g))return;
+ const after=await serverTime();if(!alive(g))return;const phase2=after%300;
+ if(phase2>30&&phase2<245){try{await liveRefresh(proId,after,g);if(alive(g))await liveBackfill(proId,after,g);}catch(e){if(alive(g))$('live242').textContent='Preparación de velas: '+e.message;}}
+ if(!alive(g))return;
+ $('live242').textContent='Reloj Deriv: '+utc(after)+' UTC · cierre siguiente '+utc((Math.floor(after/300)+1)*300)+' UTC · '+liveProgress()+' · última M1 '+(liveBars.rows.length?utc(liveBars.rows.at(-1).epoch):'—')+' UTC · última consulta '+liveBars.latency+' ms · fase '+phase2+' s';
+ proSay('Prueba activa · '+activeMulti().length+' variantes EUR/JPY · '+utc(after)+' UTC · simulación');
+ delay=phase2>=275||phase2<=25?750:Math.min(5000,Math.max(750,(275-phase2)*1000));
+ }catch(e){if(alive(g)){$('live242').textContent='Consulta temporal fallida: '+e.message;proSay('Prueba activa · esperando datos válidos.');}}
+ finally{proWorking=false;proDraw();controls();if(proRunning&&netOpen())v30SchedulePoll(delay);}}
+$('prostart').onclick=async()=>{if($('prostart').disabled)return;proWorking=true;const g=++proGeneration;controls();try{const now=await serverTime();if(g!==proGeneration||!netOpen())return;if(now<PRO_CUTOFF)throw Error('Fecha anterior al corte');if(!activeMulti().length)throw Error('No está disponible el par de la prueba seleccionada');proStart=now;proRunning=true;proLog('INICIO','Prueba A/B/C/D × MG0–3; sin entradas retroactivas',now);if(proRunning)proSay('Prueba activa · esperando próximo cierre M5 con cotizaciones recientes.');}catch(e){proSay(e.message);}finally{proWorking=false;controls();if(proRunning)proPoll();}};
+$('prostop').onclick=()=>{netResumePro=false;proStop('Detenido por usuario');};
+$('protemp').onclick=()=>{if(!$('protemp').disabled&&confirm('Modo temporal: exporta CSV antes de cerrar. ¿Continuar?')){proTemporary=true;proStorage=true;controls();}};
+$('procsv').onclick=()=>adaptDownload('superpatron_v30_eurjpy_prospectivo.csv',['tipo,configuracion,activo,senal_epoch,direccion,entrada_epoch,entrada,vencimiento_epoch,salida_epoch,salida,precio_cotizacion_base,pago_bruto_base,pago_neto_pct,resultado,pl_virtual,nota,diagnostico,importe_virtual,nivel_mg,saldo_antes\n',...[...multi.values()].flatMap(a=>[...a.rows.map(t=>['simulacion',a.cfg,a.pair,t.boundary,t.side,t.entryTime,t.entry,t.target,t.exitTime,t.exit,t.price,t.payout,t.net,t.result,t.pl,t.note,'',t.stake,t.mgLevel,t.balanceBefore]),...a.events.map(e=>['evento',a.cfg,a.pair,e.time,'','','','','','','','','',e.type,'',e.detail,e.diag?JSON.stringify(e.diag):'','','',''])]).map(r=>r.map(adaptQuote).join(',')+'\n')]);
+// Controls and audit for the connection lifecycle.
+const netBaseControls=controls;controls=function(){netBaseControls();const waiting=netWanted&&!netOpen();$('netdisconnect').disabled=!netWanted&&!netConnecting;$('netcsv').disabled=!netHistory.length;if(netWanted||netConnecting)$('connect').disabled=true;if(waiting||netConnecting||netResumePro){for(const id of ['sample','backtest','live','restore','histretry','optgo','adaptgo','proasset','procheck','prostart','protemp','prohist'])$(id).disabled=true;for(const id of ['variant','stake','payout','count','histend'])$(id).disabled=true;for(const el of $('markets').querySelectorAll('input'))el.disabled=true;if(netResumePro){$('prostop').disabled=false;$('problock').textContent='Prueba pausada por conexión · reanudación automática pendiente.';}}};
+$('netdisconnect').onclick=netCancel;
+$('netcsv').onclick=()=>adaptDownload('superpatron_v23_'+MARKET+'_conexion.csv',['evento_utc\n',...netHistory.map(x=>adaptQuote(x)+'\n')]);
+window.addEventListener('online',()=>{if(netWanted&&!netOpen()&&!netConnecting){clearTimeout(netRetry);netRetry=null;netTry();}});
+window.addEventListener('offline',()=>{if(netWanted&&state.ws)netDrop(state.ws,'Navegador sin conexión');});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&netWanted){if(netOpen())netHeartbeat();else if(!netConnecting){clearTimeout(netRetry);netRetry=null;netTry();}}});
+multiInit();controls();
+
+
+let fixedReport=null;
+const oldOptReset=optReset;optReset=function(){oldOptReset();fixedReport=null;$('fixedrows').innerHTML='';$('fixedstatus').textContent='Esperando histórico.';$('fixedcsv').disabled=true;};
+const fixedBaseControls=controls;controls=function(){fixedBaseControls();$('fixedgo').disabled=!optSnapshot||optSnapshot.partial||optBusy||state.busy||!!state.timer||proRunning||proWorking||netResumePro;$('fixedcsv').disabled=!fixedReport;};
+function fixedHistorical(c,f,from,to,stake,payout,id){if(f.tf===1)return evaluate(c,id,f.rule,stake,payout,from).filter(t=>t.time+300<=to);const features=adaptFeatures(c,5,adaptProfiles.find(p=>p.id==='lento')).filter(x=>[1,2,3].every(j=>c[x.i+j]?.epoch===c[x.i].epoch+j*60));return adaptTrades(c,features,PRO_CFG,from,to,stake,payout,id);}
+$('fixedgo').onclick=async()=>{if($('fixedgo').disabled)return;const snap=optSnapshot;optBusy=true;fixedReport=null;controls();try{const out=[];for(const [id,c] of snap.data){$('fixedstatus').textContent='Comparando '+assetName(id);await pause(0);const cov=adaptCoverage(c,snap.from,snap.to,snap.reports.find(x=>x.id===id),snap.mode,id);for(const f of FIXED){const t=fixedHistorical(c,f,snap.from,snap.to,snap.stake,snap.payout,id);const m=optMetrics(t,snap.stake,snap.payout);out.push({pair:assetName(id),cfg:f.id,n:m.n,w:m.w,l:m.l,e:m.e,wr:m.n?100*m.w/m.n:null,p:m.p,lo:m.lo,cov:cov.ratio});}}fixedReport={source:snap.mode,from:snap.from,to:snap.to,stake:snap.stake,payout:snap.payout,rows:out};$('fixedrows').innerHTML=out.map(r=>`<tr><td>${esc(r.pair)}</td><td>${esc(r.cfg)}</td><td>${r.n}</td><td>${r.w}</td><td>${r.l}</td><td>${r.e}</td><td>${percent(r.wr)}</td><td>${money(r.p)}</td><td>${percent(r.lo)}</td><td>${r.cov===null?'—':percent(100*r.cov)}</td></tr>`).join('');$('fixedstatus').textContent='Comparación retrospectiva terminada · '+(snap.mode==='real'?'datos públicos':'DATOS FICTICIOS')+' · '+utc(snap.from)+' → '+utc(snap.to)+' UTC. No acredita ventaja futura.';}catch(e){$('fixedstatus').textContent='Error: '+e.message;}finally{optBusy=false;controls();}};
+$('fixedcsv').onclick=()=>{if(!fixedReport)return;const r=fixedReport;adaptDownload('superpatron_v20_forex_estrategias_fijas.csv',['fuente,desde_epoch,hasta_epoch,importe,pago_supuesto,par,regla,operaciones,ganadas,perdidas,empates,aciertos_pct,pl_virtual,wilson_inferior,cobertura_nucleo\n',...r.rows.map(x=>[r.source,r.from,r.to,r.stake,r.payout,x.pair,x.cfg,x.n,x.w,x.l,x.e,x.wr,x.p,x.lo,x.cov===null?'':100*x.cov].map(adaptQuote).join(',')+'\n')]);};
+controls();
+
+
+// V2.1: focused, descriptive EUR/JPY study. No rule changes or trading orders.
+let fxData=null,fxResult=null,fxBusy=false;
+const fxDate=$('histend');
+// Exact UTC period from the user's V2.0 export, if the day has already ended.
+if(Date.now()>=1795910400*1000)fxDate.value='2026-11-28';
+function fxRange(){const cfg=settings(),to=Date.parse(fxDate.value+'T00:00:00Z')/1000+86400;if(!cfg.days||!Number.isFinite(to)||to>Date.now()/1000)throw Error('Selecciona días y una fecha UTC ya terminada.');return {from:to-cfg.days*86400,to};}
+function fxIdle(){return !fxBusy&&!state.busy&&!optBusy&&!state.timer&&!proRunning&&!proWorking&&!proChecking&&!netResumePro&&!netConnecting;}
+function fxSay(msg){$('fxstatus').textContent=msg;}
+const fxOldControls=controls;controls=function(){fxOldControls();const idle=fxIdle();for(const id of ['fxcache','fxmem','fxfile'])$(id).disabled=!idle;$('fxgo').disabled=!idle||!fxData;$('fxraw').disabled=fxBusy||!fxData;$('fxcsv').disabled=fxBusy||!fxResult;$('fxsummary').disabled=fxBusy||!fxResult;$('fxscope').disabled=true; if(!activeMulti().length)$('prostart').disabled=true;};
+function fxReset(){fxData=null;fxResult=null;$('fxsource').textContent='';$('fxrows').innerHTML='';for(const id of ['fxn','fxwr','fxpl','fxrisk'])$(id).textContent='—';}
+function fxSet(rows,id,range,source){const c=normalize(rows,range.to).filter(x=>x.epoch>=range.from-3*86400);const cov=adaptCoverage(c,range.from,range.to,{complete:true},'real',id),warm=c.filter(x=>x.epoch<range.from).length;if(!cov.ok||warm<755)throw Error('Cobertura núcleo '+(cov.ratio===null?'—':percent(cov.ratio*100))+'; calentamiento '+warm+' velas. Se exige ≥98% y ≥755 velas previas M1. Recupera histórico completo.');fxData={c,id,...range,source,cov,warm};$('fxsource').textContent=source+' · '+utc(range.from)+' → '+utc(range.to)+' UTC (fin exclusivo) · cobertura núcleo '+percent(cov.ratio*100)+' · '+warm+' velas previas. Cobertura no garantiza ausencia de huecos fuera del núcleo.';fxSay('Datos listos. Pulsa Analizar EUR/JPY.');}
+async function fxLoad(fn){if(!fxIdle())return;fxReset();fxBusy=true;optBusy=true;controls();try{await fn();}catch(e){fxReset();fxSay('No disponible: '+e.message);}finally{fxBusy=false;optBusy=false;controls();}}
+function fxIsPair(id){return /^(FRX)?EURJPY$/i.test(String(id).replace(/[^a-z0-9]/gi,''))||state.assets.some(x=>x.id===id&&x.name==='EUR/JPY');}
+$('fxcache').onclick=()=>fxLoad(async()=>{const range=fxRange(),ids=[...new Set([state.assets.find(a=>a.name==='EUR/JPY')?.id,'frxEURJPY','EURJPY'].filter(Boolean))],blocks=histBlocks(range.from-3*86400,range.to);let rows=[],chosen;for(const id of ids){const parts=[];let n=0;for(const [start,end] of blocks){const v=await histStore('readonly',histKey(id,start,end));if(v?.answered&&Array.isArray(v.candles))parts.push(...histMerge([],v.candles,start,end));if(++n%20===0){fxSay('Leyendo caché '+id+' · '+n+'/'+blocks.length);await pause(0);}}if(parts.length>rows.length){rows=parts;chosen=id;}if(parts.length&&adaptCoverage(parts,range.from,range.to,{complete:true},'real',id).ok)break;}if(!chosen)throw Error('Chrome no encontró las velas en esta ruta. Usa CSV original o Evaluar histórico solo con EUR/JPY.');fxSet(rows,chosen,range,'Caché local de Deriv');});
+$('fxmem').onclick=()=>fxLoad(async()=>{const s=optSnapshot;if(!s||s.partial||s.mode!=='real')throw Error('No hay histórico real completo en esta pestaña.');const pair=[...s.data].find(([id])=>fxIsPair(id)||assetName(id)==='EUR/JPY');if(!pair)throw Error('EUR/JPY no está en el histórico.');fxSet(pair[1],pair[0],{from:s.from,to:s.to},'Histórico real en memoria');});
+$('fxfile').onchange=()=>{const file=$('fxfile').files[0];if(!file)return;fxLoad(async()=>{const range=fxRange(),lines=(await file.text()).replace(/^\uFEFF/,'').split(/\r?\n/);if(lines[0].trim()!=='fuente,activo,epoch,open,high,low,close')throw Error('Se requiere CSV de velas originales, no de operaciones o resumen.');let rows=[],id;for(let i=1;i<lines.length;i++){if(!lines[i].trim())continue;const a=lines[i].split(',').map(x=>x.trim().replace(/^"|"$/g,''));if(a.length!==7)throw Error('Fila inválida '+(i+1));if(!fxIsPair(a[1]))continue;if(a[0]!=='real'||(id&&id!==a[1]))throw Error('Fuente o símbolo inconsistente en línea '+(i+1));id=a[1];const [epoch,open,high,low,close]=a.slice(2).map(Number);if(a.slice(2).some(x=>!x)||![epoch,open,high,low,close].every(Number.isFinite)||epoch%60||low>Math.min(open,close)||high<Math.max(open,close)||low<=0)throw Error('Vela inválida en línea '+(i+1));if(epoch>=range.from-3*86400&&epoch<range.to)rows.push({epoch,open,high,low,close});if(i%20000===0)await pause(0);}if(!id)throw Error('No hay EUR/JPY en el archivo.');fxSet(rows,id,range,'CSV importado (origen declarado, no verificado)');}).finally(()=>$('fxfile').value='');};
+function fxGroup(trades,from,to,stake,payout){const hour=t=>new Date(t.time*1000).getUTCHours(),day=t=>new Date(t.time*1000).getUTCDay(),rows=[],add=(group,label,items)=>rows.push({group,label,...optMetrics(items,stake,payout)});add('Total','EUR/JPY M5 ATR bajo',trades);for(let h=0;h<24;h++)add('Hora UTC',String(h).padStart(2,'0')+':00–'+String(h).padStart(2,'0')+':59',trades.filter(t=>hour(t)===h));for(const [a,b] of [[0,8],[8,16],[16,24]])add('Franja UTC',String(a).padStart(2,'0')+':00–'+String(b).padStart(2,'0')+':00',trades.filter(t=>hour(t)>=a&&hour(t)<b));for(let i=1;i<=7;i++){const d=i%7;add('Día UTC',['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][d],trades.filter(t=>day(t)===d));}for(const side of ['CALL','PUT'])add('Dirección',side,trades.filter(t=>t.side===side));const edges=[from,from+Math.floor((to-from)*.5/60)*60,from+Math.floor((to-from)*.75/60)*60,to];for(let i=0;i<3;i++)add('Bloque retrospectivo',`${i+1}: ${utc(edges[i])} → ${utc(edges[i+1])}`,trades.filter(t=>t.time>=edges[i]&&t.time<edges[i+1]));return rows;}
+$('fxgo').onclick=async()=>{if(!fxIdle()||!fxData)return;fxBusy=true;optBusy=true;fxResult=null;controls();try{const s=fxData,{stake,payout}=settings();fxSay('Calculando estrategia fija EUR/JPY…');await pause(0);const f=FIXED.find(x=>x.id==='m5-atr'),trades=fixedHistorical(s.c,f,s.from,s.to,stake,payout,s.id).sort((a,b)=>a.end-b.end),rows=fxGroup(trades,s.from,s.to,stake,payout),m=rows[0];fxResult={s,stake,payout,trades,rows};$('fxn').textContent=m.n;$('fxwr').textContent=percent(m.wr);$('fxpl').textContent=money(m.p);$('fxrisk').textContent=money(m.dd)+' / '+m.maxRun;$('fxrows').innerHTML=rows.map(r=>`<tr><td>${esc(r.group)}</td><td>${esc(r.label)}</td><td>${r.n}</td><td>${r.w}</td><td>${r.l}</td><td>${r.e}</td><td>${percent(r.wr)}</td><td>${money(r.p)}</td><td>${percent(r.lo)}</td><td>${money(r.dd)}</td><td>${r.maxRun}</td></tr>`).join('');fxSay('Estudio terminado: '+m.n+' operaciones · '+percent(m.wr)+' · '+money(m.p)+'. Resultados retrospectivos, no validación independiente.');}catch(e){fxSay('Error: '+e.message);}finally{fxBusy=false;optBusy=false;controls();}};
+$('fxraw').onclick=()=>{if(!fxData)return;const s=fxData;adaptDownload('superpatron_v21_eurjpy_velas.csv',['fuente,activo,epoch,open,high,low,close\n',...s.c.map(x=>['real',s.id,x.epoch,x.open,x.high,x.low,x.close].map(adaptQuote).join(',')+'\n')]);};
+$('fxcsv').onclick=()=>{if(!fxResult)return;const {s,stake,payout,trades}=fxResult;let equity=0,peak=0,run=0;adaptDownload('superpatron_v21_eurjpy_operaciones.csv',['fuente,par,regla,desde_epoch,hasta_epoch,importe,pago_supuesto,entrada_epoch,entrada_utc,vencimiento_epoch,vencimiento_utc,direccion,precio_entrada,precio_salida,resultado,pl_virtual,pl_acumulado,caida,racha_sin_ganar\n',...trades.map(t=>{equity+=t.pl;peak=Math.max(peak,equity);run=t.result==='GANADA'?0:run+1;return [s.source,'EUR/JPY','m5-atr',s.from,s.to,stake,payout,t.time,utc(t.time),t.end,utc(t.end),t.side,t.entry,t.exit,t.result,t.pl,equity,peak-equity,run].map(adaptQuote).join(',')+'\n';})]);};
+$('fxsummary').onclick=()=>{if(!fxResult)return;const {s,stake,payout,rows}=fxResult;adaptDownload('superpatron_v21_eurjpy_estadisticas.csv',['fuente,desde_epoch,hasta_epoch,cobertura_nucleo,importe,pago_supuesto,grupo,segmento,operaciones,ganadas,perdidas,empates,aciertos_pct,pl_virtual,wilson_inferior,caida_maxima,racha_sin_ganar\n',...rows.map(r=>[s.source,s.from,s.to,s.cov.ratio*100,stake,payout,r.group,r.label,r.n,r.w,r.l,r.e,r.wr,r.p,r.lo,r.dd,r.maxRun].map(adaptQuote).join(',')+'\n')]);};
+$('fxscope').onchange=()=>controls();
+$('fx22summary').onclick=()=>adaptDownload('superpatron_v30_eurjpy_resumen.csv',['variante,activo,evaluaciones,filtradas,omitidas,operaciones,ganadas,perdidas,empates,pendientes,no_evaluadas,aciertos_pct,pl_virtual,capital_referencia_inicial,saldo_virtual_final,caida_maxima,racha_sin_ganar,nivel_mg_max,nivel_actual,proximo_importe,ciclos_agotados,entradas_omitidas_por_saldo\n',...[...multi.values()].map(a=>{const m=tally(a),mg=mgState(a);return [a.cfg,a.pair,m.evals,m.filtered,m.omitted,m.n,m.w,m.l,m.e,m.pending,m.unknown,m.wr,m.p,REF_CAPITAL,mg.balance,m.dd,m.maxRun,PRO_VARIANTS.find(v=>v.id===a.cfg).maxMG,mg.level,mg.stake,mg.exhausted,a.events.filter(e=>e.type==='SALDO INSUFICIENTE').length].map(adaptQuote).join(',')+'\n';})]);
+multiInit();controls();
+
+// V2.4: execution adapter restricted to official DEMO WebSocket. No real endpoint or real execution.
+const D24={ws:null,pending:new Map(),seq:0,account:'',key:'',rows:[],armed:false,busy:false,connecting:false,selected:'A',last:0,balance:null,day:'',dayStart:0,beat:null,release:null,generation:0,storage:true,monitor:false};
+const d242audit=[];let d242secret=null,d242timer=null,d242attempt=0,d242gen=0;
+function d242Log(s){d242audit.push([new Date().toISOString(),String(s)]);if(d242audit.length>500)d242audit.shift();$('d242log').textContent=d242audit.slice(-6).map(x=>x.join(' · ')).join('\n');}
+const d24Msg=s=>{$('demostatus').textContent=s;d242Log(s);};
+function d242Cancel(){clearTimeout(d242timer);d242timer=null;d242secret=null;d242attempt=0;d242gen++;}
+function d242Schedule(){if(!d242secret||!$('d242auto').checked||!$('d24eligible').checked||d242timer!==null||d24Unknown())return;if(d242attempt>=5){d242Cancel();d24Msg('Cinco intentos de recuperación agotados. Reconecta manualmente; compras detenidas.');return;}const wait=Math.min(60000,2000*2**Math.min(d242attempt++,5));d24Msg('Recuperación de sesión DEMO en '+wait/1000+' s; compras detenidas.');d242timer=setTimeout(()=>{d242timer=null;if(D24.connecting||D24.busy||D24.monitor){d242Schedule();return;}if(d242secret&&$('d242auto').checked&&$('d24eligible').checked&&!d24Unknown())void d24Connect(d242secret);},wait);}
+
+const d24Open=()=>D24.ws?.readyState===WebSocket.OPEN;
+const d24Unknown=()=>D24.rows.some(r=>['ENVIANDO','INCIERTA'].includes(r.status));
+const d24Pending=()=>D24.rows.find(r=>r.status==='ABIERTA');
+function d24Save(){try{localStorage.setItem(D24.key,JSON.stringify(D24.rows));return true;}catch{D24.storage=false;D24.armed=false;d24Msg('Error de almacenamiento. Nuevas compras bloqueadas. Exporta el registro.');return false;}}
+function d24Draw(){const closed=D24.rows.filter(r=>r.status==='CERRADA');const day=new Date().toISOString().slice(0,10);const daily=closed.filter(r=>new Date(r.closed*1000).toISOString().slice(0,10)===day).reduce((s,r)=>s+r.profit,0);$('d24stats').textContent=`Saldo demo: ${D24.balance===null?'—':D24.balance.toFixed(2)+' USD'} · Cerradas: ${closed.length} · Ganadas: ${closed.filter(r=>r.profit>0).length} · Perdidas: ${closed.filter(r=>r.profit<0).length} · P/L confirmado: ${money(closed.reduce((s,r)=>s+r.profit,0))} · P/L hoy UTC: ${money(daily)} · ${D24.armed?'COMPRAS DEMO HABILITADAS':'COMPRAS DETENIDAS'}`;$('d24rows').innerHTML=D24.rows.slice(-60).reverse().map(r=>'<tr>'+[r.boundary?utc(r.boundary):'—',r.variant,r.side,r.contract||'—',r.status,r.profit??'—',r.note||''].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');$('d24arm').disabled=!d24Open()||!D24.storage||D24.armed||D24.busy||!proRunning||!netOpen()||d24Unknown()||!!d24Pending()||!$('d24eligible').checked;$('d24stop').disabled=!D24.armed&&!D24.busy;$('d24disconnect').disabled=D24.busy||(!D24.ws&&!D24.connecting&&!d242secret&&d242timer===null);$('d24variant').disabled=D24.armed||D24.busy;$('d24csv').disabled=false;$('democonnect').disabled=D24.connecting||D24.busy||D24.monitor||!!D24.ws;for(const k of ['appid','demoid','pat'])$(k).disabled=D24.connecting||!!D24.ws;}
+function d24Stop(s){D24.armed=false;D24.generation++;if(s)d24Msg(s);d24Draw();}
+function d24Drop(s,recover=false){if(!recover)d242Cancel();d24Stop(s);clearInterval(D24.beat);D24.beat=null;const ws=D24.ws;D24.ws=null;for(const p of D24.pending.values()){clearTimeout(p.timer);p.reject(Error('Conexión demo interrumpida'));}D24.pending.clear();if(ws)try{ws.close()}catch{}if(D24.release){D24.release();D24.release=null;}D24.balance=null;d24Draw();if(recover)d242Schedule();}
+function d24Req(body){return new Promise((resolve,reject)=>{const ws=D24.ws;if(!d24Open()||!ws||new URL(ws.url).pathname!=='/trading/v1/options/ws/demo')return reject(Error('Canal demo no disponible'));const req_id=++D24.seq;const timer=setTimeout(()=>{D24.pending.delete(req_id);reject(Error('Respuesta demo agotada'));},12000);D24.pending.set(req_id,{timer,resolve,reject});try{ws.send(JSON.stringify({...body,req_id}));}catch(e){clearTimeout(timer);D24.pending.delete(req_id);reject(Error('Envío no confirmado'));}});}
+async function d24Balance(){const r=await d24Req({balance:1});const b=r.balance;if(!b||b.currency!=='USD'||b.balance==null||!Number.isFinite(Number(b.balance))||Number(b.balance)<0)throw Error('Cuenta demo USD no verificada');D24.balance=Number(b.balance);return D24.balance;}
+async function d24Lock(id){if(!navigator.locks)throw Error('Chrome no ofrece bloqueo entre pestañas en este origen. Usa un servidor local seguro.');return new Promise((resolve,reject)=>{navigator.locks.request('superpatron-demo-'+id,{ifAvailable:true},lock=>{if(!lock){reject(Error('Otra pestaña tiene esta cuenta demo abierta'));return;}return new Promise(release=>{D24.release=release;resolve();});}).catch(reject);});}
+// V2.4.3: discover only active USD demo accounts via the official account-list endpoint.
+function d241ChooseDemo(body, requested='') {
+ if(!Array.isArray(body?.data))throw Error('Formato de lista de cuentas no reconocido. Conexión bloqueada.');
+ const ids=[...new Set(body.data.filter(a=>a?.account_type==='demo'&&a.status==='active'&&a.currency==='USD'&&typeof a.account_id==='string'&&/^[A-Za-z0-9_-]+$/.test(a.account_id)).map(a=>a.account_id))];
+ if(!ids.length)throw Error('Deriv no devolvió ninguna cuenta DEMO USD activa. Conexión bloqueada.');
+ if(requested){if(!ids.includes(requested))throw Error('El ID indicado no corresponde a una cuenta DEMO USD activa. Conexión bloqueada.');return requested;}
+ if(ids.length!==1)throw Error('Hay varias cuentas DEMO USD. Introduce uno de estos ID y vuelve a pegar el PAT: '+ids.join(', '));
+ return ids[0];
+}
+async function d241Discover(app,token,requested='') {
+ const r=await fetch('https://api.derivws.com/trading/v1/options/accounts',{method:'GET',headers:{Authorization:'Bearer '+token,'Deriv-App-ID':app},signal:AbortSignal.timeout(15000),redirect:'error',cache:'no-store',credentials:'omit'});
+ if(!r.ok)throw Error(r.status===403?'Deriv denegó el acceso (HTTP 403). No se intentará conectar ni comprar. Consulta soporte.': 'Consulta de cuentas: HTTP '+r.status+'. Revisa credenciales y autorización.');
+ return d241ChooseDemo(await r.json(),requested);
+}
+async function d24Connect(recovery=null){if(D24.connecting||D24.busy||D24.monitor||D24.ws)return;const auto=!!(recovery&&recovery.token);if(!auto)d242Cancel();const generation=d242gen;let token=auto?recovery.token:$('pat').value.trim();$('pat').value='';const app=auto?recovery.app:$('appid').value.trim(),requested=auto?recovery.id:$('demoid').value.trim();let id='';D24.connecting=true;D24.storage=true;d24Draw();try{if(!$('d24eligible').checked)throw Error('Confirma que Deriv autoriza tu acceso a la cuenta demo.');if(!app||!token)throw Error('Completa App ID y PAT. El ID demo puede quedar vacío.');$('demoid').value='';d24Msg('Consultando las cuentas autorizadas de Deriv…');id=await d241Discover(app,token,requested);if(generation!==d242gen||!$('d24eligible').checked)throw Error('Autorización cancelada o no confirmada.');$('demoid').value=id;d24Msg('Cuenta DEMO detectada. Verificando canal y saldo…');await d24Lock(id);if(generation!==d242gen)throw Error('Conexión cancelada');D24.account=id;D24.key='superpatron-v24-demo-'+id;const raw=localStorage.getItem(D24.key);const saved=raw?JSON.parse(raw):[];if(!Array.isArray(saved)||saved.some(r=>!r||!Number.isFinite(r.boundary)||!['ENVIANDO','INCIERTA','ABIERTA','CERRADA'].includes(r.status)||(r.status==='CERRADA'&&(!Number.isFinite(r.closed)||!Number.isFinite(r.profit)))||(r.status==='ABIERTA'&&!/^[0-9]+$/.test(String(r.contract)))))throw Error('Registro local no válido: no se puede operar');D24.rows=saved;for(const r of D24.rows)if(r.status==='ENVIANDO')r.status='INCIERTA';if(!d24Save())throw Error('Registro no disponible');const response=await fetch('https://api.derivws.com/trading/v1/options/accounts/'+encodeURIComponent(id)+'/otp',{method:'POST',headers:{Authorization:'Bearer '+token,'Deriv-App-ID':app},signal:AbortSignal.timeout(15000),redirect:'error'});if(generation!==d242gen)throw Error('Conexión cancelada');if(!response.ok)throw Error('Deriv REST respondió HTTP '+response.status+'; verifica permisos y elegibilidad.');const body=await response.json();if(generation!==d242gen)throw Error('Conexión cancelada');const ws=new WebSocket(demoUrl(body.data?.url));D24.ws=ws;ws.onmessage=e=>{if(D24.ws!==ws)return;let r;try{r=JSON.parse(e.data)}catch{return}const p=D24.pending.get(r.req_id);if(!p)return;clearTimeout(p.timer);D24.pending.delete(r.req_id);if(r.error)p.reject(Error('Deriv rechazó la solicitud: '+String(r.error.code||'error')));else p.resolve(r);};await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Apertura demo agotada')),15000);ws.onopen=()=>{clearTimeout(t);resolve();};ws.onerror=ws.onclose=()=>{clearTimeout(t);reject(Error('No se abrió el canal demo'));};});ws.onclose=e=>{if(D24.ws===ws)d24Drop('Canal DEMO cerrado · código '+e.code+'; compras detenidas, sin reenvío.',[1001,1006,1012,1013].includes(e.code));};ws.onerror=()=>{if(D24.ws===ws)d24Drop('Error de transporte DEMO; compras detenidas.',true);};await d24Balance();if(generation!==d242gen||!$('d24eligible').checked)throw Error('Autorización de acceso no confirmada.');if($('d242auto').checked){d242secret={app,token,id};d242attempt=0;}else d242secret=null;token='';D24.beat=setInterval(d24Monitor,5000);d24Msg(d24Unknown()?'Compra incierta en el registro. Nuevas compras bloqueadas; revisa historial oficial de Deriv.':(auto?'Sesión DEMO recuperada y saldo verificado. Compras detenidas; reactivar manualmente.':'Cuenta DEMO USD verificada. Compras desactivadas.'));await d24Monitor();}catch(e){const transient=auto&&generation===d242gen&&(/HTTP 5[0-9]{2}|Apertura demo agotada|No se abrió el canal demo|Respuesta demo agotada|Failed to fetch|TimeoutError/.test(e.message)||e.name==='TimeoutError');d24Drop(e.message==='Failed to fetch'?'REST inaccesible desde este navegador (CORS/red/permisos). No se compró nada.':e.message,transient);}finally{token='';D24.connecting=false;d24Draw();}}
+async function d24Monitor(){if(!d24Open()||D24.monitor||D24.busy)return;D24.monitor=true;try{const r=d24Pending();if(r){const x=(await d24Req({proposal_open_contract:1,contract_id:r.contract})).proposal_open_contract;if(!x||String(x.contract_id)!==String(r.contract))throw Error('Contrato no confirmado');if(Number(x.is_sold)===1){const profit=Number(x.profit);if(x.profit==null||x.profit===''||!Number.isFinite(profit))throw Error('Liquidación sin beneficio confirmado');r.status='CERRADA';r.profit=profit;r.closed=Number(x.sell_time||x.date_expiry)||Math.floor(Date.now()/1000);r.note='Liquidación confirmada por Deriv';d24Save();void v30Notify('DEMO · EUR/JPY '+r.side+' · contrato '+r.contract+' · resultado '+money(profit)+' USD');await d24Balance();}}else{await d24Req({ping:1});await d24Balance();}if(D24.armed&&!proRunning)d24Stop('Simulador detenido. Compras demo desactivadas.');}catch(e){d24Drop('Seguimiento demo interrumpido: '+e.message+'; compras detenidas.',/Respuesta demo agotada|Conexión demo interrumpida|Canal demo no disponible|Envío no confirmado/.test(e.message));}finally{D24.monitor=false;d24Draw();}}
+function d24Risk(now){const day=new Date(now*1000).toISOString().slice(0,10);const closed=D24.rows.filter(r=>r.status==='CERRADA'&&new Date(r.closed*1000).toISOString().slice(0,10)===day);const profit=closed.reduce((s,r)=>s+r.profit,0);return profit-1 < -5||D24.rows.filter(r=>new Date(r.boundary*1000).toISOString().slice(0,10)===day).length>=10;}
+async function d24Signal(symbol,boundary,side){if(!D24.armed||D24.busy||!D24.storage||!d24Open()||!netOpen()||!proRunning||d24Unknown()||d24Pending()||symbol!==proId||!['CALL','PUT'].includes(side)||!$('d24eligible').checked)return;if(boundary<=D24.last||D24.rows.some(r=>r.boundary===boundary))return;D24.last=boundary;const v=BASE_VARIANTS.find(x=>x.id===D24.selected);if(!v||variantReason(v,side,boundary))return;D24.busy=true;const gen=D24.generation;let row=null;const alive=()=>D24.armed&&D24.generation===gen&&d24Open()&&netOpen()&&proRunning&&D24.storage&&$('d24eligible').checked;try{const clock=await serverTime();if(!alive()||!proWindow(clock,boundary))return;if(d24Risk(clock)){d24Stop('Límite demo: 10 compras o pérdida neta diaria de $5.');return;}if(await d24Balance()<1||!alive())return;const q=await d24Req(proProposal(symbol,side,3));const t=await serverTime();if(!alive()||!proWindow(t,boundary))return;const p=proQuote(q,t,boundary);if(p.price>1||!q.proposal?.id)throw Error('Propuesta fuera del importe permitido');const min=Number($('v30min').value);if(!Number.isFinite(min)||min<0||min>100||$('v30min').value.trim()===''){d24Stop('Pago mínimo inválido. Compras detenidas.');return;}if(p.net<min){d24Msg('Señal DEMO omitida por pago neto inferior a '+min+'%.');return;}row={boundary,variant:v.id,side,status:'ENVIANDO',note:'Compra única; no se reintenta si se desconoce el resultado'};D24.rows.push(row);if(!d24Save())return;if(!alive()){D24.rows.pop();d24Save();return;}const b=(await d24Req({buy:String(q.proposal.id),price:1})).buy;if(!b||b.contract_id==null||!/^[0-9]+$/.test(String(b.contract_id)))throw Error('Identificador de compra no confirmado');row.contract=String(b.contract_id);row.status='ABIERTA';row.note='Compra demo confirmada por Deriv';d24Save();d24Msg('Contrato DEMO confirmado. Se supervisa hasta liquidación.');void v30Notify('DEMO · EUR/JPY '+side+' · contrato '+row.contract+' · $1 · pago neto '+p.net.toFixed(1)+'%');}catch(e){if(row&&row.status==='ENVIANDO'){row.status='INCIERTA';row.note='Compra no confirmada; revisar historial de Deriv. Nunca se reintenta.';d24Save();}d24Stop('Compras detenidas: '+e.message);}finally{D24.busy=false;d24Draw();}}
+$('democonnect').onclick=d24Connect;
+$('d24disconnect').onclick=()=>{if(!$('d24disconnect').disabled)d24Drop('Desconectado manualmente. Los contratos confirmados se recuperan al reconectar.');};$('d242auto').onchange=()=>{if(!$('d242auto').checked)d242Cancel();};$('d242logcsv').onclick=()=>adaptDownload('superpatron_v30_demo_diagnostico.csv',['hora_utc,evento\n',...d242audit.map(x=>x.map(adaptQuote).join(',')+'\n')]);
+$('d24stop').onclick=()=>d24Stop('Compras demo detenidas. Se sigue supervisando el contrato abierto.');
+$('d24eligible').onchange=()=>{if(!$('d24eligible').checked)d24Drop('Autorización de acceso no confirmada');d24Draw();};
+$('d24arm').onclick=()=>{if($('d24arm').disabled)return;if(!confirm('¿Habilitar compras exclusivamente DEMO de $1, sin martingala?'))return;D24.selected=$('d24variant').value;D24.last=Math.floor(Date.now()/300000)*300;D24.armed=true;D24.generation++;d24Msg('Compras DEMO habilitadas desde el próximo cierre M5.');d24Draw();};
+$('d24csv').onclick=()=>adaptDownload('superpatron_v30_demo.csv',['senal_utc,variante,direccion,contrato,estado,beneficio_demo,nota\n',...D24.rows.map(r=>[utc(r.boundary),r.variant,r.side,r.contract,r.status,r.profit,r.note].map(adaptQuote).join(',')+'\n')]);
+const d24PriorControls=controls;controls=function(){d24PriorControls();if(!netOpen()||!proRunning){if(D24.armed){D24.armed=false;D24.generation++;d24Msg('Radar público detenido o desconectado. Compras demo pausadas; reactivar manualmente.');}}d24Draw();};
+window.addEventListener('pagehide',()=>{d242Cancel();D24.armed=false;if(D24.ws)D24.ws.close();});
+d24Draw();
+
+
+// V3.0: local interface and optional notifications. No real execution.
+let v30Due=0,v30Worker=null,v30WorkerURL=null;
+function v30CancelPoll(){clearTimeout(proTimer);proTimer=null;v30Due=0;}
+function v30Fire(){if(!v30Due||Date.now()<v30Due)return;v30CancelPoll();if(proRunning&&!proWorking&&netOpen())void proPoll();}
+function v30SchedulePoll(delay){v30CancelPoll();v30Due=Date.now()+delay;proTimer=setTimeout(v30Fire,delay+5);}
+try{v30WorkerURL=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(1),250)'],{type:'text/javascript'}));v30Worker=new Worker(v30WorkerURL);v30Worker.onmessage=v30Fire;v30Worker.onerror=()=>{v30Worker.terminate();v30Worker=null;};}catch{}
+let v30Wake=null,v30WakeBusy=false;
+async function v30KeepAwake(){const want=proRunning&&!document.hidden;if(v30WakeBusy)return;if(!want&&v30Wake){const w=v30Wake;v30Wake=null;try{await w.release()}catch{}}else if(want&&!v30Wake&&navigator.wakeLock){v30WakeBusy=true;try{const w=await navigator.wakeLock.request('screen');v30Wake=w;w.addEventListener('release',()=>{if(v30Wake===w)v30Wake=null;});if(!proRunning||document.hidden){v30Wake=null;await w.release();}}catch{}finally{v30WakeBusy=false;}}}
+const v30TGKey='superpatron-v30-telegram';let v30TG=null;
+function v30TGStatus(s){$('v30tgstatus').textContent=s;}
+function v30ValidTG(token,chat){return /^\d{5,}:[A-Za-z0-9_-]{20,}$/.test(token)&&/^-?\d{1,20}$/.test(chat);}
+function v30LoadTG(){try{const x=JSON.parse(localStorage.getItem(v30TGKey)||'null');if(x&&v30ValidTG(x.token,x.chat)){v30TG={token:x.token,chat:x.chat};$('v30tgchat').value=x.chat;$('v30tgremember').checked=true;v30TGStatus('Alertas activadas · configuración recordada en este navegador.');}}catch{v30TGStatus('No se pudo leer la configuración local.');}}
+$('v30tgimport').onclick=()=>{try{const token=localStorage.getItem('sp25_tg_token')||'',chat=localStorage.getItem('sp25_tg_chat')||'';if(!v30ValidTG(token,chat)){v30TGStatus('No se encontraron ajustes V2.7 en este origen. Introduce los datos una vez.');return;}$('v30tgtoken').value=token;$('v30tgchat').value=chat;v30TGStatus('Ajustes recuperados. Pulsa Guardar / activar alertas.');}catch{v30TGStatus('Chrome no permite leer los ajustes anteriores.');}};
+$('v30tgsave').onclick=()=>{const token=$('v30tgtoken').value.trim()||v30TG?.token||'',chat=$('v30tgchat').value.trim();if(!v30ValidTG(token,chat)){v30TGStatus('Introduce un token y un ID de chat válidos.');return;}v30TG={token,chat};$('v30tgtoken').value='';try{if($('v30tgremember').checked)localStorage.setItem(v30TGKey,JSON.stringify(v30TG));else localStorage.removeItem(v30TGKey);v30TGStatus('Alertas activadas · '+($('v30tgremember').checked?'recordadas en este navegador.':'solo durante esta sesión.'));}catch{v30TGStatus('Alertas activadas solo en memoria; no se pudo guardar.');}};
+$('v30tgclear').onclick=()=>{v30TG=null;$('v30tgtoken').value='';$('v30tgchat').value='';$('v30tgremember').checked=false;try{localStorage.removeItem(v30TGKey);v30TGStatus('Alertas desactivadas; configuración V3.0 borrada.');}catch{v30TGStatus('Alertas desactivadas en memoria; no se pudo borrar el almacenamiento.');}};
+async function v30Notify(msg,test=false){const cfg=v30TG;if(!cfg){if(test)v30TGStatus('Primero guarda la configuración de Telegram.');return false;}try{const r=await fetch('https://api.telegram.org/bot'+cfg.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cfg.chat,text:String(msg)}),redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});const x=await r.json();if(!r.ok||x.ok!==true)throw Error('Telegram rechazó la solicitud');if(test)v30TGStatus('Mensaje de prueba confirmado por Telegram.');return true;}catch{v30TGStatus('No se pudo enviar una alerta. Revisa Telegram y la conexión.');return false;}}
+$('v30tgtest').onclick=()=>void v30Notify('SuperPatrón Forex V3.0 · alerta de prueba DEMO',true);
+v30LoadTG();
+const v30Drops={public:{since:0,sent:false},demo:{since:0,sent:false}};let v30DemoExpected=false;
+$('d24disconnect').addEventListener('click',()=>{if(!$('d24disconnect').disabled)v30DemoExpected=false;},true);
+$('d24eligible').addEventListener('change',()=>{if(!$('d24eligible').checked)v30DemoExpected=false;});
+function v30CheckDrop(key,wanted,connected){const d=v30Drops[key];if(!wanted){d.since=0;d.sent=false;return;}if(connected){if(d.sent)void v30Notify('Conexión '+key+' recuperada. Compras DEMO requieren reactivación manual si estaban pausadas.');d.since=0;d.sent=false;return;}if(!d.since)d.since=Date.now();if(!d.sent&&Date.now()-d.since>=60000){d.sent=true;void v30Notify('SuperPatrón V3.0 · conexión '+key+' interrumpida más de 60 s. Revisa el panel. Compras no se reactivan automáticamente.');}}
+function v30Dashboard(){const closed=D24.rows.filter(r=>r.status==='CERRADA');const day=new Date().toISOString().slice(0,10);const daily=closed.filter(r=>new Date(r.closed*1000).toISOString().slice(0,10)===day).reduce((n,r)=>n+r.profit,0);$('v30bal').textContent=D24.balance===null?'—':'$'+D24.balance.toFixed(2);$('v30profit').textContent=money(daily);$('v30wl').textContent=closed.filter(r=>r.profit>0).length+' / '+closed.filter(r=>r.profit<0).length;$('v30armed').textContent=D24.armed?'Activas':'Detenidas';$('v30armed').className=D24.armed?'green':'';$('v30min').disabled=D24.armed||D24.busy;
+const a=activeMulti().find(x=>x.cfg==='A-MG0');const d=a?.diag;const m=a?tally(a):null;let text=!proRunning?'Prueba detenida':!netOpen()?'Esperando conexión':d?.ready?'Analizando EUR/JPY · último cierre válido: '+(a.last?utc(a.last)+' UTC':'—'):'Preparando datos / esperando cierre válido';if(m)text+=' · Evaluaciones acumuladas: '+m.evals;$('v30simple').textContent=text;if(d24Open())v30DemoExpected=true;v30CheckDrop('public',netWanted,netOpen());v30CheckDrop('demo',v30DemoExpected&&$('d24eligible').checked,d24Open());}
+const v30DrawPrior=d24Draw;d24Draw=function(){v30DrawPrior();v30Dashboard();};
+const v30Interval=setInterval(()=>{v30Dashboard();void v30KeepAwake();},5000);document.addEventListener('visibilitychange',()=>void v30KeepAwake());window.addEventListener('pagehide',()=>{clearInterval(v30Interval);v30CancelPoll();if(v30Worker)v30Worker.terminate();if(v30WorkerURL)URL.revokeObjectURL(v30WorkerURL);if(v30Wake)void v30Wake.release().catch(()=>{});v30TG=null;});v30Dashboard();
+</script></body></html>
