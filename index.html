@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SuperPatrón LIVE · EUR/JPY M5 (Deriv DEMO)</title>
+  <title>SuperPatrÃ³n LIVE Â· EUR/JPY M5 (Deriv DEMO)</title>
   <style>
     :root{color-scheme:dark;--bg:#0c101b;--panel:#151c2c;--line:#2c3549;--muted:#a7b2c8;--accent:#a78bfa;--green:#63e5b1;--red:#ff8b9a;--warn:#fbbf24}
     *{box-sizing:border-box}
@@ -37,48 +37,48 @@
 <main>
   <header>
     <div>
-      <h1><span class="accent">?</span> SUPERPATRÓN LIVE · EUR/JPY M5</h1>
-      <p class="note" style="margin:2px 0">BB 10/2 · EMA 150 · Estocástico 21/3/3 · CCI 20 · Mecha · ATR bajo · 3 min</p>
+      <h1><span class="accent">?</span> SUPERPATRÃ“N LIVE Â· EUR/JPY M5</h1>
+      <p class="note" style="margin:2px 0">BB 10/2 Â· EMA 150 Â· EstocÃ¡stico 21/3/3 Â· CCI 20 Â· Mecha Â· ATR bajo Â· 3 min</p>
     </div>
-    <span class="tag">V2.5 LIVE · SOLO DEMO · ANTI-THROTTLE</span>
+    <span class="tag">V2.5 LIVE Â· SOLO DEMO Â· ANTI-THROTTLE</span>
   </header>
 
   <div class="stats">
-    <div><small>Saldo DEMO</small><b id="st-bal">—</b></div>
-    <div><small>P/L Hoy (UTC)</small><b id="st-pnl">—</b></div>
+    <div><small>Saldo DEMO</small><b id="st-bal">â€”</b></div>
+    <div><small>P/L Hoy (UTC)</small><b id="st-pnl">â€”</b></div>
     <div><small>Operaciones (G/P)</small><b id="st-wl">0 / 0</b></div>
     <div><small>Estado Compras</small><b id="st-armed" class="warn">DETENIDAS</b></div>
   </div>
 
-  <!-- 1. CONEXIÓN PÚBLICA Y RADAR M5 -->
+  <!-- 1. CONEXIÃ“N PÃšBLICA Y RADAR M5 -->
   <div class="panel">
-    <h2>1. Datos públicos Deriv (EUR/JPY)</h2>
+    <h2>1. Datos pÃºblicos Deriv (EUR/JPY)</h2>
     <div class="controls">
       <button id="btn-pub-conn" class="primary">Conectar y arrancar radar M5</button>
       <button id="btn-pub-disc" disabled>Desconectar</button>
-      <label>Payout mínimo (%)<input id="min-payout" type="number" min="50" max="98" value="75" style="width:90px"></label>
+      <label>Payout mÃ­nimo (%)<input id="min-payout" type="number" min="50" max="98" value="75" style="width:90px"></label>
     </div>
-    <p class="note" id="pub-status">Sin conexión. Pulsa "Conectar y arrancar radar M5".</p>
-    <p class="note" id="live-clock">Reloj Deriv: esperando conexión…</p>
+    <p class="note" id="pub-status">Sin conexiÃ³n. Pulsa "Conectar y arrancar radar M5".</p>
+    <p class="note" id="live-clock">Reloj Deriv: esperando conexiÃ³nâ€¦</p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Par</th><th>Último cierre M5</th><th>CALL filtros</th><th>PUT filtros</th><th>Diagnóstico</th></tr></thead>
-        <tbody id="diag-row"><tr><td colspan="5" class="note">Esperando velas M5…</td></tr></tbody>
+        <thead><tr><th>Par</th><th>Ãšltimo cierre M5</th><th>CALL filtros</th><th>PUT filtros</th><th>DiagnÃ³stico</th></tr></thead>
+        <tbody id="diag-row"><tr><td colspan="5" class="note">Esperando velas M5â€¦</td></tr></tbody>
       </table>
     </div>
   </div>
 
-  <!-- 2. EJECUCIÓN DEMO DERIV -->
+  <!-- 2. EJECUCIÃ“N DEMO DERIV -->
   <div class="panel">
-    <h2>2. Ejecución DEMO Deriv (API Oficial OTP)</h2>
-    <p class="note">Cuenta REAL bloqueada. Importe fijo $1, sin martingala, máx. 10 compras/día, Stop Loss diario $5 UTC.</p>
+    <h2>2. EjecuciÃ³n DEMO Deriv (API Oficial OTP)</h2>
+    <p class="note">Cuenta REAL bloqueada. Importe fijo $1, sin martingala, mÃ¡x. 10 compras/dÃ­a, Stop Loss diario $5 UTC.</p>
     <div style="margin-bottom:10px">
       <label class="note"><input id="chk-eligible" type="checkbox"> Confirmo que Deriv autoriza mi acceso a la cuenta DEMO desde mi residencia.</label><br>
-      <label class="note"><input id="chk-auto" type="checkbox" checked> Reconectar sesión DEMO automáticamente (PAT solo en memoria; compras quedan pausadas tras corte).</label>
+      <label class="note"><input id="chk-auto" type="checkbox" checked> Reconectar sesiÃ³n DEMO automÃ¡ticamente (PAT solo en memoria; compras quedan pausadas tras corte).</label>
     </div>
     <div class="controls">
       <label>App ID<input id="appid" autocomplete="off" style="width:110px"></label>
-      <label>ID cuenta DEMO (opcional)<input id="demoid" autocomplete="off" placeholder="Automático" style="width:140px"></label>
+      <label>ID cuenta DEMO (opcional)<input id="demoid" autocomplete="off" placeholder="AutomÃ¡tico" style="width:140px"></label>
       <label>Token PAT<input id="pat" type="password" autocomplete="off" style="width:180px"></label>
       <button id="btn-demo-conn" class="primary">Detectar y conectar DEMO</button>
       <button id="btn-demo-disc" disabled>Desconectar DEMO</button>
@@ -86,10 +86,10 @@
     <div class="controls">
       <label>Variante
         <select id="variant">
-          <option value="A">A · CALL/PUT todo el día</option>
-          <option value="B">B · Solo CALL todo el día</option>
-          <option value="C">C · CALL/PUT 08–16 UTC</option>
-          <option value="D">D · Solo CALL 08–16 UTC</option>
+          <option value="A">A Â· CALL/PUT todo el dÃ­a</option>
+          <option value="B">B Â· Solo CALL todo el dÃ­a</option>
+          <option value="C">C Â· CALL/PUT 08â€“16 UTC</option>
+          <option value="D">D Â· Solo CALL 08â€“16 UTC</option>
         </select>
       </label>
       <button id="btn-arm" class="primary" disabled>Habilitar compras DEMO</button>
@@ -115,7 +115,7 @@
     <h2>4. Operaciones DEMO y Registro</h2>
     <div class="scroll">
       <table>
-        <thead><tr><th>Señal UTC</th><th>Var.</th><th>Dir.</th><th>Payout</th><th>Contrato</th><th>Estado</th><th>P/L USD</th><th>Nota</th></tr></thead>
+        <thead><tr><th>SeÃ±al UTC</th><th>Var.</th><th>Dir.</th><th>Payout</th><th>Contrato</th><th>Estado</th><th>P/L USD</th><th>Nota</th></tr></thead>
         <tbody id="demo-rows"><tr><td colspan="8" class="note">Sin operaciones registradas.</td></tr></tbody>
       </table>
     </div>
@@ -133,7 +133,7 @@ const money = n => (n >= 0 ? '+' : '-') + '$' + Math.abs(n).toFixed(2);
 
 const logs = [];
 function log(msg) {
-  logs.push(`${new Date().toISOString().slice(11, 19)} · ${msg}`);
+  logs.push(`${new Date().toISOString().slice(11, 19)} Â· ${msg}`);
   if (logs.length > 100) logs.shift();
   $('sys-log').textContent = logs.slice(-15).join('\n');
 }
@@ -157,19 +157,19 @@ async function sendTelegram(text) {
 }
 
 $('btn-tg-test').onclick = async () => {
-  $('tg-status').textContent = 'Enviando mensaje de prueba…';
-  await sendTelegram('?? *SuperPatrón LIVE V2.5* conectado correctamente a Telegram.');
+  $('tg-status').textContent = 'Enviando mensaje de pruebaâ€¦';
+  await sendTelegram('?? *SuperPatrÃ³n LIVE V2.5* conectado correctamente a Telegram.');
   $('tg-status').textContent = 'Prueba enviada. Revisa tu Telegram.';
 };
 
-// --- WAKE LOCK (EVITA SUSPENSIÓN) ---
+// --- WAKE LOCK (EVITA SUSPENSIÃ“N) ---
 let wakeLock = null;
 async function keepAwake(enable) {
   try {
     if (enable && 'wakeLock' in navigator && !wakeLock) {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
-      log('Wake Lock activado (pantalla protegida contra suspensión).');
+      log('Wake Lock activado (pantalla protegida contra suspensiÃ³n).');
     } else if (!enable && wakeLock) {
       await wakeLock.release(); wakeLock = null;
     }
@@ -191,7 +191,7 @@ const workerBlob = new Blob([`
 `], {type: 'application/javascript'});
 const clockWorker = new Worker(URL.createObjectURL(workerBlob));
 
-// --- MOTOR DE INDICADORES (IDÉNTICO A V2.4.3: LENTO M5 + ATR BAJO) ---
+// --- MOTOR DE INDICADORES (IDÃ‰NTICO A V2.4.3: LENTO M5 + ATR BAJO) ---
 const PROFILE = Object.freeze({bb: 10, ema: 150, k: 21, smooth: 3, d: 3, cci: 20});
 const BASE_VARIANTS = {
   A: {onlyCall: false, session: false},
@@ -199,7 +199,7 @@ const BASE_VARIANTS = {
   C: {onlyCall: false, session: true},
   D: {onlyCall: true, session: true}
 };
-const FILTER_NAMES = ['Pendiente EMA', 'Precio vs EMA', 'Color vela', 'Perforación BB', 'Estocástico K/D', 'CCI', 'ATR bajo'];
+const FILTER_NAMES = ['Pendiente EMA', 'Precio vs EMA', 'Color vela', 'PerforaciÃ³n BB', 'EstocÃ¡stico K/D', 'CCI', 'ATR bajo'];
 
 function normalize(rows, now) {
   const map = new Map();
@@ -287,16 +287,16 @@ function evaluateM5(candlesM1, boundary) {
   return {ready: true, side, call, put, reason: ''};
 }
 
-// --- CANAL PÚBLICO DERIV ---
+// --- CANAL PÃšBLICO DERIV ---
 const PUB_URL = 'wss://api.derivws.com/trading/v1/options/ws/public';
 const PUB = {ws: null, req: 0, pending: new Map(), wanted: false, running: false, busy: false, symbol: null, bars: [], lastBoundary: 0, attempt: 0, retry: null};
 
 function pubOpen() { return PUB.ws?.readyState === WebSocket.OPEN; }
 function pubReq(body) {
   return new Promise((resolve, reject) => {
-    if (!pubOpen()) return reject(Error('Sin conexión pública'));
+    if (!pubOpen()) return reject(Error('Sin conexiÃ³n pÃºblica'));
     const req_id = ++PUB.req;
-    const to = setTimeout(() => { PUB.pending.delete(req_id); reject(Error('Timeout público')); }, 12000);
+    const to = setTimeout(() => { PUB.pending.delete(req_id); reject(Error('Timeout pÃºblico')); }, 12000);
     PUB.pending.set(req_id, {resolve, reject, to});
     PUB.ws.send(JSON.stringify({...body, req_id}));
   });
@@ -304,14 +304,14 @@ function pubReq(body) {
 
 async function pubConnect() {
   if (PUB.ws || !PUB.wanted) return;
-  $('pub-status').textContent = 'Conectando a datos públicos Deriv…';
+  $('pub-status').textContent = 'Conectando a datos pÃºblicos Derivâ€¦';
   try {
     const ws = new WebSocket(PUB_URL);
     PUB.ws = ws;
     await new Promise((res, rej) => {
       const t = setTimeout(() => rej(Error('Timeout apertura')), 12000);
       ws.onopen = () => { clearTimeout(t); res(); };
-      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('Error WebSocket público')); };
+      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('Error WebSocket pÃºblico')); };
     });
     ws.onmessage = e => {
       let r; try { r = JSON.parse(e.data); } catch { return; }
@@ -319,20 +319,20 @@ async function pubConnect() {
       PUB.pending.delete(r.req_id); clearTimeout(p.to);
       r.error ? p.reject(Error(r.error.message || r.error.code)) : p.resolve(r);
     };
-    ws.onclose = () => pubDrop('Conexión pública cerrada');
-    ws.onerror = () => pubDrop('Error transporte público');
+    ws.onclose = () => pubDrop('ConexiÃ³n pÃºblica cerrada');
+    ws.onerror = () => pubDrop('Error transporte pÃºblico');
 
     const syms = await pubReq({active_symbols: 'brief'});
     const match = (syms.active_symbols || []).find(x => /FRXEURJPY|EUR\/JPY/i.test(x.symbol || x.underlying_symbol || x.display_name || ''));
-    if (!match) throw Error('EUR/JPY no disponible en catálogo Deriv');
+    if (!match) throw Error('EUR/JPY no disponible en catÃ¡logo Deriv');
     PUB.symbol = match.underlying_symbol || match.symbol;
     PUB.attempt = 0; PUB.running = true;
 
     const now = Number((await pubReq({time: 1})).time);
     const hist = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 2500, end: 'latest'});
     PUB.bars = normalize(hist.candles || [], now);
-    log(`Público conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 cargadas.`);
-    $('pub-status').textContent = `Conectado (${PUB.symbol}) · ${PUB.bars.length} velas M1 en memoria.`;
+    log(`PÃºblico conectado (${PUB.symbol}) Â· ${PUB.bars.length} velas M1 cargadas.`);
+    $('pub-status').textContent = `Conectado (${PUB.symbol}) Â· ${PUB.bars.length} velas M1 en memoria.`;
     clockWorker.postMessage('start');
     keepAwake(true);
     updateUI();
@@ -348,10 +348,10 @@ function pubDrop(reason) {
   PUB.running = false;
   clockWorker.postMessage('stop');
   if (DEMO.armed) {
-    demoStop('Radar público desconectado. Compras DEMO pausadas.');
-    sendTelegram('?? *ALERTA DERIV*: Se desconectó el radar público. Compras DEMO pausadas.');
+    demoStop('Radar pÃºblico desconectado. Compras DEMO pausadas.');
+    sendTelegram('?? *ALERTA DERIV*: Se desconectÃ³ el radar pÃºblico. Compras DEMO pausadas.');
   }
-  $('pub-status').textContent = reason + (PUB.wanted ? ' · Reconectando…' : '');
+  $('pub-status').textContent = reason + (PUB.wanted ? ' Â· Reconectandoâ€¦' : '');
   log(reason);
   updateUI();
   if (PUB.wanted && !PUB.retry) {
@@ -367,7 +367,7 @@ clockWorker.onmessage = async () => {
     const now = Number((await pubReq({time: 1})).time);
     const boundary = Math.floor(now / 300) * 300;
     const phase = now - boundary;
-    $('live-clock').textContent = `Reloj Deriv: ${utc(now)} UTC · Fase M5: ${phase}s · Velas M1: ${PUB.bars.length}`;
+    $('live-clock').textContent = `Reloj Deriv: ${utc(now)} UTC Â· Fase M5: ${phase}s Â· Velas M1: ${PUB.bars.length}`;
 
     if (phase >= 2 && phase <= 25 && boundary > PUB.lastBoundary) {
       const r = await pubReq({ticks_history: PUB.symbol, style: 'candles', granularity: 60, count: 15, end: 'latest'});
@@ -377,9 +377,9 @@ clockWorker.onmessage = async () => {
         PUB.lastBoundary = boundary;
         const d = evaluateM5(validBars, boundary);
         const failTxt = v => FILTER_NAMES.filter((_, i) => !v[i]).join(', ') || 'OK';
-        $('diag-row').innerHTML = `<tr><td>EUR/JPY</td><td>${utc(boundary)}</td><td>${d.call.filter(Boolean).length}/7</td><td>${d.put.filter(Boolean).length}/7</td><td style="white-space:normal">${d.ready ? (d.side ? `<b class="${d.side==='CALL'?'green':'red'}">SEÑAL ${d.side}</b>` : `CALL falta: ${failTxt(d.call)} | PUT falta: ${failTxt(d.put)}`) : esc(d.reason)}</td></tr>`;
+        $('diag-row').innerHTML = `<tr><td>EUR/JPY</td><td>${utc(boundary)}</td><td>${d.call.filter(Boolean).length}/7</td><td>${d.put.filter(Boolean).length}/7</td><td style="white-space:normal">${d.ready ? (d.side ? `<b class="${d.side==='CALL'?'green':'red'}">SEÃ‘AL ${d.side}</b>` : `CALL falta: ${failTxt(d.call)} | PUT falta: ${failTxt(d.put)}`) : esc(d.reason)}</td></tr>`;
         if (d.ready && d.side) {
-          log(`SEÑAL M5 DETECTADA: ${d.side} en ${utc(boundary)} UTC`);
+          log(`SEÃ‘AL M5 DETECTADA: ${d.side} en ${utc(boundary)} UTC`);
           void demoSignal(PUB.symbol, boundary, d.side);
         }
       }
@@ -425,7 +425,7 @@ function demoDrop(msg, recover = false) {
   DEMO.pending.clear();
   if (DEMO.release) { DEMO.release(); DEMO.release = null; }
   DEMO.balance = null;
-  if (wasArmed) sendTelegram(`?? *DESCONEXIÓN DEMO*\n${msg}\nReactiva las compras manualmente.`);
+  if (wasArmed) sendTelegram(`?? *DESCONEXIÃ“N DEMO*\n${msg}\nReactiva las compras manualmente.`);
   updateUI();
   if (recover && DEMO.secret && $('chk-auto').checked && $('chk-eligible').checked && !demoUnknown() && DEMO.attempt < 5) {
     const wait = Math.min(30000, 2000 * 2 ** DEMO.attempt++);
@@ -440,9 +440,9 @@ async function demoConnect(rec = null) {
   let token = rec ? rec.token : $('pat').value.trim();
   if (!rec) $('pat').value = '';
   try {
-    if (!$('chk-eligible').checked) throw Error('Marca la casilla de autorización de residencia.');
+    if (!$('chk-eligible').checked) throw Error('Marca la casilla de autorizaciÃ³n de residencia.');
     if (!app || !token) throw Error('Ingresa App ID y Token PAT.');
-    $('demo-status').textContent = 'Buscando cuenta DEMO USD…';
+    $('demo-status').textContent = 'Buscando cuenta DEMO USDâ€¦';
 
     const accResp = await fetch('https://api.derivws.com/trading/v1/options/accounts', {
       headers: {Authorization: 'Bearer ' + token, 'Deriv-App-ID': app}
@@ -450,14 +450,14 @@ async function demoConnect(rec = null) {
     if (!accResp.ok) throw Error(`Error cuentas HTTP ${accResp.status}`);
     const accData = (await accResp.json()).data || [];
     const demos = accData.filter(a => a.account_type === 'demo' && a.status === 'active' && a.currency === 'USD').map(a => a.account_id);
-    if (!demos.length) throw Error('No se encontró cuenta DEMO USD activa.');
-    const id = reqId ? (demos.includes(reqId) ? reqId : (() => { throw Error('ID DEMO no válido'); })()) : demos[0];
+    if (!demos.length) throw Error('No se encontrÃ³ cuenta DEMO USD activa.');
+    const id = reqId ? (demos.includes(reqId) ? reqId : (() => { throw Error('ID DEMO no vÃ¡lido'); })()) : demos[0];
     $('demoid').value = id;
 
     if (navigator.locks) {
       await new Promise((res, rej) => {
         navigator.locks.request('sp25-demo-' + id, {ifAvailable: true}, lock => {
-          if (!lock) return rej(Error('Esta cuenta DEMO ya está abierta en otra pestaña.'));
+          if (!lock) return rej(Error('Esta cuenta DEMO ya estÃ¡ abierta en otra pestaÃ±a.'));
           return new Promise(rel => { DEMO.release = rel; res(); });
         }).catch(rej);
       });
@@ -480,7 +480,7 @@ async function demoConnect(rec = null) {
     await new Promise((res, rej) => {
       const t = setTimeout(() => rej(Error('Timeout canal DEMO')), 12000);
       ws.onopen = () => { clearTimeout(t); res(); };
-      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('No abrió canal DEMO')); };
+      ws.onerror = ws.onclose = () => { clearTimeout(t); rej(Error('No abriÃ³ canal DEMO')); };
     });
     ws.onmessage = e => {
       let r; try { r = JSON.parse(e.data); } catch { return; }
@@ -496,7 +496,7 @@ async function demoConnect(rec = null) {
     if ($('chk-auto').checked) { DEMO.secret = {app, token, id}; DEMO.attempt = 0; }
     token = '';
     DEMO.beat = setInterval(demoMonitor, 5000);
-    $('demo-status').textContent = `Conectado a DEMO (${id}) · Saldo: $${DEMO.balance.toFixed(2)}. Compras detenidas.`;
+    $('demo-status').textContent = `Conectado a DEMO (${id}) Â· Saldo: $${DEMO.balance.toFixed(2)}. Compras detenidas.`;
     log(`DEMO conectado: ${id} ($${DEMO.balance.toFixed(2)})`);
     updateUI();
   } catch (e) {
@@ -520,7 +520,7 @@ async function demoMonitor() {
         DEMO.balance = Number((await demoReq({balance: 1})).balance.balance);
         const emoji = open.profit > 0 ? '? GANADA' : '? PERDIDA';
         log(`Cierre #${open.contract}: ${emoji} (${money(open.profit)})`);
-        sendTelegram(`?? *CIERRE EUR/JPY (${open.side})*\n• Resultado: *${emoji}*\n• P/L: *${money(open.profit)}*\n• Saldo DEMO: *$${DEMO.balance.toFixed(2)}*`);
+        sendTelegram(`?? *CIERRE EUR/JPY (${open.side})*\nâ€¢ Resultado: *${emoji}*\nâ€¢ P/L: *${money(open.profit)}*\nâ€¢ Saldo DEMO: *$${DEMO.balance.toFixed(2)}*`);
         updateUI();
       }
     } else {
@@ -537,15 +537,15 @@ async function demoSignal(symbol, boundary, side) {
 
   const vKey = $('variant').value, v = BASE_VARIANTS[vKey];
   const hour = new Date(boundary * 1000).getUTCHours();
-  if (v.session && (hour < 8 || hour >= 16)) return log(`Señal ${side} filtrada (fuera de 08–16 UTC).`);
-  if (v.onlyCall && side !== 'CALL') return log(`Señal PUT filtrada (Variante ${vKey} solo CALL).`);
+  if (v.session && (hour < 8 || hour >= 16)) return log(`SeÃ±al ${side} filtrada (fuera de 08â€“16 UTC).`);
+  if (v.onlyCall && side !== 'CALL') return log(`SeÃ±al PUT filtrada (Variante ${vKey} solo CALL).`);
 
   const today = new Date().toISOString().slice(0, 10);
   const todayRows = DEMO.rows.filter(r => new Date(r.boundary * 1000).toISOString().slice(0, 10) === today);
   const todayPnl = todayRows.filter(r => r.status === 'CERRADA').reduce((s, r) => s + r.profit, 0);
   if (todayRows.length >= 10 || todayPnl - 1 < -5) {
-    demoStop('Límite diario alcanzado (10 compras o -$5 UTC).');
-    sendTelegram('?? *LÍMITE DIARIO ALCANZADO*. Compras DEMO detenidas por hoy.');
+    demoStop('LÃ­mite diario alcanzado (10 compras o -$5 UTC).');
+    sendTelegram('?? *LÃMITE DIARIO ALCANZADO*. Compras DEMO detenidas por hoy.');
     return;
   }
 
@@ -559,11 +559,11 @@ async function demoSignal(symbol, boundary, side) {
     const minPay = Number($('min-payout').value) || 75;
 
     if (netPct < minPay) {
-      log(`Señal ${side} descartada: Payout ${netPct.toFixed(1)}% < mínimo ${minPay}%.`);
+      log(`SeÃ±al ${side} descartada: Payout ${netPct.toFixed(1)}% < mÃ­nimo ${minPay}%.`);
       return;
     }
 
-    row = {boundary, variant: vKey, side, net: netPct.toFixed(1) + '%', status: 'ENVIANDO', note: 'Enviando orden…'};
+    row = {boundary, variant: vKey, side, net: netPct.toFixed(1) + '%', status: 'ENVIANDO', note: 'Enviando ordenâ€¦'};
     DEMO.rows.push(row); demoSave(); updateUI();
 
     const b = (await demoReq({buy: String(p.id), price: 1})).buy;
@@ -572,7 +572,7 @@ async function demoSignal(symbol, boundary, side) {
     row.note = 'Confirmada';
     demoSave();
     log(`COMPRA DEMO #${row.contract} | ${side} | Payout ${row.net}`);
-    sendTelegram(`?? *NUEVA OPERACIÓN DEMO*\n• Par: *EUR/JPY* (M5)\n• Dirección: *${side}* (Var. ${vKey})\n• Expiración: *3 min*\n• Importe: *$1.00* (Payout ${row.net})`);
+    sendTelegram(`?? *NUEVA OPERACIÃ“N DEMO*\nâ€¢ Par: *EUR/JPY* (M5)\nâ€¢ DirecciÃ³n: *${side}* (Var. ${vKey})\nâ€¢ ExpiraciÃ³n: *3 min*\nâ€¢ Importe: *$1.00* (Payout ${row.net})`);
   } catch (e) {
     if (row && row.status === 'ENVIANDO') { row.status = 'INCIERTA'; row.note = e.message; demoSave(); }
     demoStop('Error en compra: ' + e.message);
@@ -587,7 +587,7 @@ function updateUI() {
   const daily = closed.filter(r => new Date(r.closed * 1000).toISOString().slice(0, 10) === today).reduce((s, r) => s + r.profit, 0);
   const w = closed.filter(r => r.profit > 0).length, l = closed.filter(r => r.profit <= 0).length;
 
-  $('st-bal').textContent = DEMO.balance === null ? '—' : '$' + DEMO.balance.toFixed(2);
+  $('st-bal').textContent = DEMO.balance === null ? 'â€”' : '$' + DEMO.balance.toFixed(2);
   $('st-pnl').textContent = money(daily);
   $('st-pnl').className = daily >= 0 ? 'green' : 'red';
   $('st-wl').textContent = `${w} / ${l}`;
@@ -605,8 +605,8 @@ function updateUI() {
   $('demo-rows').innerHTML = DEMO.rows.slice(-40).reverse().map(r => `
     <tr>
       <td>${utc(r.boundary)}</td><td>${esc(r.variant)}</td><td class="${r.side==='CALL'?'green':'red'}">${esc(r.side)}</td>
-      <td>${esc(r.net||'—')}</td><td>${esc(r.contract||'—')}</td><td>${esc(r.status)}</td>
-      <td class="${r.profit>0?'green':r.profit<0?'red':''}">${r.profit==null?'—':money(r.profit)}</td><td>${esc(r.note)}</td>
+      <td>${esc(r.net||'â€”')}</td><td>${esc(r.contract||'â€”')}</td><td>${esc(r.status)}</td>
+      <td class="${r.profit>0?'green':r.profit<0?'red':''}">${r.profit==null?'â€”':money(r.profit)}</td><td>${esc(r.note)}</td>
     </tr>`).join('') || '<tr><td colspan="8" class="note">Sin operaciones registradas.</td></tr>';
 }
 
@@ -615,7 +615,7 @@ $('btn-pub-conn').onclick = () => { PUB.wanted = true; PUB.attempt = 0; pubConne
 $('btn-pub-disc').onclick = () => { PUB.wanted = false; clearTimeout(PUB.retry); PUB.retry = null; pubDrop('Desconectado por usuario'); keepAwake(false); };
 $('btn-demo-conn').onclick = () => demoConnect();
 $('btn-demo-disc').onclick = () => demoDrop('Desconectado manualmente');
-$('btn-arm').onclick = () => { if (confirm('¿Habilitar compras DEMO de $1 en EUR/JPY?')) { DEMO.armed = true; $('demo-status').textContent = 'Compras DEMO ACTIVAS esperando señal M5.'; log('Compras DEMO habilitadas.'); updateUI(); } };
+$('btn-arm').onclick = () => { if (confirm('Â¿Habilitar compras DEMO de $1 en EUR/JPY?')) { DEMO.armed = true; $('demo-status').textContent = 'Compras DEMO ACTIVAS esperando seÃ±al M5.'; log('Compras DEMO habilitadas.'); updateUI(); } };
 $('btn-stop').onclick = () => demoStop('Compras detenidas manualmente.');
 $('btn-csv').onclick = () => {
   const lines = ['senal_utc,variante,direccion,payout,contrato,estado,profit_usd,nota', ...DEMO.rows.map(r => [utc(r.boundary), r.variant, r.side, r.net, r.contract, r.status, r.profit, r.note].map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(','))];
